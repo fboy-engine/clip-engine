@@ -58,7 +58,8 @@ def _num(x):
     return f"{x:g}"
 
 
-DONE_FILE = "campaigns/lauren-hamden/batch_done.json"
+REDO = os.environ.get("BATCH_REDO") == "1"      # redo round: try the earlier misses again under the looser gates, never a passed window
+DONE_FILE = "campaigns/lauren-hamden/batch_done_redo.json" if REDO else "campaigns/lauren-hamden/batch_done.json"
 _WIN = re.compile(r"stream (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?) s")
 
 
@@ -68,7 +69,10 @@ def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md")):
     for pth in paths:
         try:
             with open(pth, encoding="utf-8") as f:
-                out += [(float(a), float(b)) for a, b in _WIN.findall(f.read())]
+                for line in f:
+                    if REDO and "| PASS |" not in line:
+                        continue                      # redo: only windows that already passed count as done
+                    out += [(float(a), float(b)) for a, b in _WIN.findall(line)]
         except OSError:
             pass
     old = _json(DONE_FILE)

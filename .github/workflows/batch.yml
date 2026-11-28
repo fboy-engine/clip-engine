@@ -14,6 +14,10 @@ on:
         description: "Resume: comma list of window tags to render (e.g. s1800-w2,c9-dense). Empty = everything"
         type: string
         default: ""
+      redo:
+        description: "1 = try the earlier misses again (looser gates); windows that passed are never redone"
+        type: string
+        default: "0"
       round:
         description: "Round number. 0 = first batch; each finished round starts the next one by itself"
         type: string
@@ -34,6 +38,7 @@ jobs:
       - id: m
         env:
           BATCH_ROUND: ${{ inputs.round }}
+          BATCH_REDO: ${{ inputs.redo }}
         run: python3 -m clip_engine.batch finds
   plan:
     name: plan ${{ matrix.tag }}
@@ -77,6 +82,7 @@ jobs:
         env:
           BATCH_ONLY: ${{ inputs.only }}
           BATCH_ROUND: ${{ inputs.round }}
+          BATCH_REDO: ${{ inputs.redo }}
         run: python3 -m clip_engine.batch renders
       - uses: actions/upload-artifact@v4
         with:
@@ -169,11 +175,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ROUND: ${{ inputs.round }}
+          BATCH_REDO: ${{ inputs.redo }}
         run: |
           set +e
           python3 -m clip_engine.batch next
           rc=$?
-          cp campaigns/lauren-hamden/batch_done.json /tmp/batch_done.json 2>/dev/null
+          cp campaigns/lauren-hamden/batch_done*.json /tmp/ 2>/dev/null
           echo "$rc" > /tmp/next_rc
           nr=$((ROUND + 1))
           if [ "$rc" = "0" ] && [ "$nr" -le 8 ]; then echo "$nr" > /tmp/next_round; fi
@@ -189,7 +196,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p docs && cp /tmp/BATCH_RESULTS.md docs/BATCH_RESULTS.md
             git add docs/BATCH_RESULTS.md
-            [ -f /tmp/batch_done.json ] && cp /tmp/batch_done.json campaigns/lauren-hamden/batch_done.json && git add campaigns/lauren-hamden/batch_done.json
+            for f in /tmp/batch_done*.json; do [ -f "$f" ] && cp "$f" campaigns/lauren-hamden/ && git add "campaigns/lauren-hamden/$(basename $f)"; done
             git commit -q -m "Batch results (run ${{ github.run_id }})" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
           Claude-Session: https://claude.ai/code/session_01LaEs73ebVL5WCTZJAEYwuD" || { echo "nothing to commit"; exit 0; }
             git push -q origin HEAD:main && exit 0
@@ -200,9 +207,10 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
+          BATCH_REDO: ${{ inputs.redo }}
         run: |
           if [ -f /tmp/next_round ]; then
-            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" && echo "next round started"
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" && echo "next round started"
           else
             echo "no new windows (or round cap): chain ends here"
           fi

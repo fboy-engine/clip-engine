@@ -78,7 +78,8 @@ def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md")):
 
 
 def _overlaps(a, b, wins):
-    return any(a < d and c < b for c, d in wins)
+    """Mostly the same moment (more than 40% of the window already done); a neighbour that only touches is new."""
+    return any(min(b, d) - max(a, c) > 0.4 * (b - a) for c, d in wins)
 
 
 def renders(find_jobs, load, done=None, rnd=0):

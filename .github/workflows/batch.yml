@@ -86,7 +86,7 @@ jobs:
   render:
     name: render ${{ matrix.tag }}
     needs: list
-    if: ${{ !cancelled() && needs.list.result == 'success' }}
+    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.matrix != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -180,6 +180,7 @@ jobs:
           exit 0
       - name: Write docs/BATCH_RESULTS.md on main
         run: |
+          if [ "$(cat /tmp/next_rc 2>/dev/null)" = "3" ]; then echo "empty round: keep the earlier results file"; exit 0; fi
           cp batch_out/RESULTS.md /tmp/BATCH_RESULTS.md
           rm -rf arts batch_out plan.json
           git config user.name "fboy-engine"

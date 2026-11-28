@@ -32,7 +32,7 @@ def _round():
 def finds(campaign, rnd=None):
     rnd = _round() if rnd is None else rnd
     jobs = [{"tag": f"s{a}", "kind": "stream", "url": VOD, "start_sec": str(a), "end_sec": str(b), "cam_rect": "",
-             "top": str(TOP if rnd == 0 else 10 + 5 * rnd)} for a, b in SECTIONS]
+             "top": str(TOP if rnd == 0 else 30 + 10 * rnd)} for a, b in SECTIONS]
     if rnd:
         return jobs                                   # short clips and the regression window are round 0 only
     jobs += [{"tag": f"c{s['n']}", "kind": "clip", "url": s["url"], "start_sec": "0", "end_sec": "0",

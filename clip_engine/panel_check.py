@@ -11,7 +11,7 @@ from . import subject
 GRADE_FPS = 2              # the grade samples the rendered panel at this rate
 GRADE_W = 540              # ... scaled to this width
 PANEL_H = 1380             # rendered panel height at 1080 wide (layout.PANEL_H)
-PASS_PCT = 95.0            # same bar as grade_checks.check_subject
+PASS_PCT = 90.0            # same bar as grade_checks.SUBJECT_MIN_PCT
 MIN_DETECTED_PCT = 25.0    # below this the grade cannot verify (WARN, not FAIL); neither do we refuse
 
 

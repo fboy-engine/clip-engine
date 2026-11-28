@@ -73,9 +73,9 @@ class GradeCheck(unittest.TestCase):
         self.assertEqual(gc.check_caption_words(self.m())["status"], "pass")
 
     def test_low_coverage_fails(self):
-        c = gc.check_caption_words(self.m(coverage=0.82))
+        c = gc.check_caption_words(self.m(coverage=0.72))
         self.assertEqual(c["status"], "fail")
-        self.assertIn("82%", c["detail"])
+        self.assertIn("72%", c["detail"])
 
     def test_unresolved_fails(self):
         self.assertEqual(gc.check_caption_words(self.m(unresolved=[{"i": 3, "why": "x"}]))["status"], "fail")

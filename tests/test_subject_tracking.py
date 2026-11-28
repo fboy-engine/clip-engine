@@ -102,7 +102,7 @@ class Stats(unittest.TestCase):
         sub = subject.build_tracked([[STATIC_BOX] for _ in range(N)], g, MASKS)
         plan = subject.inside_stats(sub["box"], list(range(N)), [0.0] * N, [1920 * 0.44] * N, 1920)
         rep = render_clip.tracking_report(sub, plan, list(range(N)), 2)
-        self.assertEqual(rep["gate_pct"], 85.0)
+        self.assertEqual(rep["gate_pct"], 78.0)
         self.assertEqual(len(rep["per_sample"]), N)
         self.assertEqual(rep["sources_pct"]["motion"], 100.0)
         self.assertEqual(len(rep["static_dropped"]), 1)

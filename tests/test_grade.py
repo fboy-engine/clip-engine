@@ -80,13 +80,13 @@ class Checks(unittest.TestCase):
     def test_new_rules(self):
         self.assertEqual(status(mod(["video", "color_range"], "pc"), "video format"), gc.FAIL)
         self.assertEqual(status(mod(["video", "color_space"], None), "video format"), gc.FAIL)
-        bad = {"inside_pct": 90.0, "detected_pct": 80.0, "samples": 76, "cut_times": [3.5, 4.0], "unseen_times": []}
-        self.assertEqual(status(mod(["subject_out"], bad), "subject inside panel >= 95%"), gc.FAIL)
+        bad = {"inside_pct": 85.0, "detected_pct": 80.0, "samples": 76, "cut_times": [3.5, 4.0], "unseen_times": []}
+        self.assertEqual(status(mod(["subject_out"], bad), "subject inside panel >= 90%"), gc.FAIL)
         c = next(c for c in gc.run_all(mod(["subject_out"], bad)) if c["name"].startswith("subject"))
         self.assertIn("3.5s", c["detail"])
         low = {"inside_pct": 100.0, "detected_pct": 10.0, "samples": 76, "cut_times": [], "unseen_times": []}
-        self.assertEqual(status(mod(["subject_out"], low), "subject inside panel >= 95%"), gc.WARN)
-        self.assertEqual(status(mod(["subject_out"], {"error": "x"}), "subject inside panel >= 95%"), gc.WARN)
+        self.assertEqual(status(mod(["subject_out"], low), "subject inside panel >= 90%"), gc.WARN)
+        self.assertEqual(status(mod(["subject_out"], {"error": "x"}), "subject inside panel >= 90%"), gc.WARN)
         self.assertEqual(status(mod(["balance", "gap_db"], 18.0), "voice vs game audio"), gc.WARN)
         self.assertEqual(status(mod(["render", "layout"], "full"), "layout: cam on top, bigger gameplay below"), gc.WARN)
 

@@ -38,7 +38,7 @@ class Measure(unittest.TestCase):
         ok, text = pc.verdict(m)
         self.assertFalse(ok)
         self.assertIn("77.4%", text)
-        self.assertIn("needs >= 95%", text)
+        self.assertIn("needs >= 90%", text)
 
     def test_same_rule_as_the_grade_check(self):
         for plan in (["ok"] * 19 + ["cut"], ["ok"] * 18 + ["cut"] * 2, ["ok"] * 5 + ["unseen"] * 15):

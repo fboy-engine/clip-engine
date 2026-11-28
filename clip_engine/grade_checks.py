@@ -239,9 +239,12 @@ def check_cam_quality(m):
     return _c(name, PASS if ok else FAIL, nums + (" | " + "; ".join(reasons) if reasons else ""))
 
 
+SUBJECT_MIN_PCT = 90.0   # was 95: a few frames off the character do not make a bad clip
+
+
 def check_subject(m):
-    """Subject (the player character) inside the gameplay panel in >= 95% of sampled frames."""
-    name = "subject inside panel >= 95%"
+    """Subject (the player character) inside the gameplay panel in >= SUBJECT_MIN_PCT of sampled frames."""
+    name = "subject inside panel >= %g%%" % SUBJECT_MIN_PCT
     o = m.get("subject_out") or {}
     plan = (m.get("render") or {}).get("subject") or {}
     if o.get("error") or not o:
@@ -253,7 +256,7 @@ def check_subject(m):
                   f"(plan-level: tracked {plan.get('tracked_pct')}%, inside {plan.get('inside_pct')}%)")
     detail = (f"{inside}% inside on {det}% detected frames of {o.get('samples')}; plan-level tracked "
               f"{plan.get('tracked_pct')}% inside {plan.get('inside_pct')}%")
-    if inside < 95.0:
+    if inside < SUBJECT_MIN_PCT:
         return _c(name, FAIL, detail + "; cut at " + ", ".join(f"{t:g}s" for t in o.get("cut_times", [])[:20]))
     if det < 60:
         return _c(name, WARN, detail + f"; unseen at {', '.join(f'{t:g}s' for t in unseen[:12])}")

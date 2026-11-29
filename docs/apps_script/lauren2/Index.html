@@ -52,7 +52,11 @@ function render(s,force){
     card.appendChild(r);app.appendChild(card)})
 }
 var blobs={},idleM=null;
-function loadVideo(id,box){
+function loadVideo(id,box){      // nothing downloads until the clip is tapped, so a slow connection serves one clip at a time
+  if(blobs[id]){loadVideoNow(id,box);return}
+  var b=document.createElement('div');b.textContent='\u25B6  Tap to load this clip';b.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#111;color:#ddd;font-size:15px;cursor:pointer;text-align:center';
+  b.onclick=function(){box.textContent='';loadVideoNow(id,box)};box.appendChild(b)}
+function loadVideoNow(id,box){
   function show(u){box.textContent='';var vd=document.createElement('video');vd.src=u;vd.controls=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.preload='auto';vd.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';box.appendChild(vd)}
   if(blobs[id]){show(blobs[id]);return}
   var lab=el('div','msg','Loading clip 0%');lab.style.margin='40% 0';box.appendChild(lab);

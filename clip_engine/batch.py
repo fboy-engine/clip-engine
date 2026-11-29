@@ -62,6 +62,7 @@ REDO = os.environ.get("BATCH_REDO") == "1"      # redo round: try the earlier mi
 LEVEL = int(os.environ.get("BATCH_LEVEL", "0") or 0)    # gate level of this chain (0 = strict); its clips are tagged -L<n>
 LSUF = f"_L{LEVEL}" if LEVEL else ""
 DONE_FILE = f"campaigns/lauren-hamden/batch_done{'_redo' if REDO else ''}{LSUF}.json"
+PASS_FILE = "campaigns/lauren-hamden/batch_pass.json"    # every window / short that PASSED at any level: later levels never redo them
 _WIN = re.compile(r"stream (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?) s")
 
 
@@ -77,10 +78,15 @@ def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md") +
                     out += [(float(a), float(b)) for a, b in _WIN.findall(line)]
         except OSError:
             pass
-    old = _json(DONE_FILE)
-    if old:
-        out += [(float(a), float(b)) for a, b in old]
+    for fn in (DONE_FILE, PASS_FILE):
+        for w in _json(fn) or []:
+            if isinstance(w, list):
+                out.append((float(w[0]), float(w[1])))
     return out
+
+
+def passed_clips():
+    return {w for w in (_json(PASS_FILE) or []) if isinstance(w, str)}
 
 
 def _overlaps(a, b, wins):
@@ -103,6 +109,8 @@ def renders(find_jobs, load, done=None, rnd=0):
             continue
         if f["kind"] == "stream" and not dur:
             dur = float(f["end_sec"]) - float(f["start_sec"])
+        if f["kind"] == "clip" and f["tag"] in passed_clips():
+            continue                                  # this short already passed at an earlier level
         picks = cands[:1] if f["kind"] == "clip" else cands
         n = 0
         for i, c in enumerate(picks, 1):
@@ -313,6 +321,19 @@ def main(argv=None):
         os.makedirs(os.path.dirname(DONE_FILE), exist_ok=True)
         with open(DONE_FILE, "w") as f:
             json.dump(old + [list(w) for w in new if list(w) not in old], f)
+        got = []
+        for r in (_json(os.path.join(a.out, "results.json")) or {}).get("results", []):
+            if r.get("result") != "PASS":
+                continue
+            m = _WIN.search(r.get("source", ""))
+            if m:
+                got.append([float(m.group(1)), float(m.group(2))])
+            elif r.get("tag", "").startswith("c"):
+                got.append(r["tag"].split("-")[0])
+        if got:
+            have = _json(PASS_FILE) or []
+            with open(PASS_FILE, "w") as f:
+                json.dump(have + [g for g in got if g not in have], f)
         print("NEXT_ROUND", "yes" if new else "no", len(new))
         return 0 if new else 3
     plan = _json(a.plan)

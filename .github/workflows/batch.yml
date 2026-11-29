@@ -157,7 +157,10 @@ jobs:
           d = json.load(open("batch_out/results.json"))
           rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list)), [])
           subprocess.run("gh release view pool >/dev/null 2>&1 || gh release create pool --title pool --notes 'clip pool' --prerelease", shell=True)
-          for r in rows:
+          def key(r):                       # stream order: window start, shorts after the stream
+              m = re.search(r"stream (\d+(?:\.\d+)?)", r.get("source", ""))
+              return (0, float(m.group(1)), r.get("tag", "")) if m else (1, 0.0, r.get("tag", ""))
+          for r in sorted(rows, key=key):
               soft = False                      # rendered but refused only on a soft grade line: still goes to the page, marked
               if r.get("result") == "FAIL" and r.get("artifact") and "GRADE: FAIL" in (r.get("grade") or ""):
                   names = re.findall(r"FAIL\s+([^:]+):", r.get("gate") or "")
@@ -193,10 +196,12 @@ jobs:
           set +e
           python3 -m clip_engine.batch next
           rc=$?
-          cp campaigns/lauren-hamden/batch_done*.json /tmp/ 2>/dev/null
+          cp campaigns/lauren-hamden/batch_*.json /tmp/ 2>/dev/null
           echo "$rc" > /tmp/next_rc
           nr=$((ROUND + 1))
-          if [ "$rc" = "0" ] && [ "$nr" -le 8 ]; then echo "$nr" > /tmp/next_round; fi
+          lv="${{ inputs.level }}"; lv=${lv:-0}
+          if [ "$rc" = "0" ] && [ "$nr" -le 8 ]; then echo "$nr" > /tmp/next_round
+          elif [ "$lv" -lt 3 ]; then echo "$((lv + 1))" > /tmp/next_level; fi      # this level is out of new windows: the next, looser level starts by itself
           exit 0
       - name: Write docs/BATCH_RESULTS.md on main
         run: |
@@ -210,7 +215,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p docs && cp /tmp/BATCH_RESULTS.md "docs/BATCH_RESULTS$SUF.md"
             git add "docs/BATCH_RESULTS$SUF.md"
-            for f in /tmp/batch_done*.json; do [ -f "$f" ] && cp "$f" campaigns/lauren-hamden/ && git add "campaigns/lauren-hamden/$(basename $f)"; done
+            for f in /tmp/batch_*.json; do [ -f "$f" ] && cp "$f" campaigns/lauren-hamden/ && git add "campaigns/lauren-hamden/$(basename $f)"; done
             git commit -q -m "Batch results (run ${{ github.run_id }})" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
           Claude-Session: https://claude.ai/code/session_01LaEs73ebVL5WCTZJAEYwuD" || { echo "nothing to commit"; exit 0; }
             git push -q origin HEAD:main && exit 0
@@ -226,6 +231,8 @@ jobs:
         run: |
           if [ -f /tmp/next_round ]; then
             gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" -f level="${{ inputs.level }}" && echo "next round started"
+          elif [ -f /tmp/next_level ]; then
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round=0 -f redo="$BATCH_REDO" -f level="$(cat /tmp/next_level)" && echo "next level started"
           else
-            echo "no new windows (or round cap): chain ends here"
+            echo "last level done: chain ends here"
           fi

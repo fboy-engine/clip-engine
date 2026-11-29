@@ -5,7 +5,7 @@
  * next round. Delete = trash. New passing clips are copied in from the GitHub release "pool" (public, no secrets).
  */
 var SHEET_ID = '1VYtK6mm40NXyB6ixLRoMtsc5yDxFXX9u_FUCcLGLvh8';
-var POOL_NAME = 'ClipPool';
+var POOL_NAME = 'Lauren Hamden';
 var CAMP = 'Campaign', REVIEW = 'Review';
 var ROW_APPROVE = 7, ROW_LINK = 10, ROW_UNLOCK = 16;
 var GAP_MS = 150 * 60000;
@@ -17,7 +17,13 @@ function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index').setTitle('Clips')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
-function pool_() { var it = DriveApp.getFoldersByName(POOL_NAME); return it.hasNext() ? it.next() : DriveApp.createFolder(POOL_NAME); }
+function pool_() {
+  var it = DriveApp.getFoldersByName(POOL_NAME);
+  if (it.hasNext()) return it.next();
+  var old = DriveApp.getFoldersByName('ClipPool');        // the earlier name: renamed once, the clips stay in it
+  if (old.hasNext()) { var f = old.next(); f.setName(POOL_NAME); return f; }
+  return DriveApp.createFolder(POOL_NAME);
+}
 function props_() { return PropertiesService.getScriptProperties(); }
 function camp_() { return SpreadsheetApp.openById(SHEET_ID).getSheetByName(CAMP); }
 function cell_(row) { return camp_().getRange(row, 2).getValue(); }

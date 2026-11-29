@@ -59,11 +59,13 @@ def _num(x):
 
 
 REDO = os.environ.get("BATCH_REDO") == "1"      # redo round: try the earlier misses again under the looser gates, never a passed window
-DONE_FILE = "campaigns/lauren-hamden/batch_done_redo.json" if REDO else "campaigns/lauren-hamden/batch_done.json"
+LEVEL = int(os.environ.get("BATCH_LEVEL", "0") or 0)    # gate level of this chain (0 = strict); its clips are tagged -L<n>
+LSUF = f"_L{LEVEL}" if LEVEL else ""
+DONE_FILE = f"campaigns/lauren-hamden/batch_done{'_redo' if REDO else ''}{LSUF}.json"
 _WIN = re.compile(r"stream (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?) s")
 
 
-def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md")):
+def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md") + ((f"docs/BATCH_RESULTS{LSUF}.md",) if LEVEL else ())):
     """Absolute stream windows already rendered (earlier batches), so a later round never repeats one."""
     out = []
     for pth in paths:
@@ -121,6 +123,10 @@ def renders(find_jobs, load, done=None, rnd=0):
                              "end_sec": f["end_sec"], "render_start": _num(a), "render_end": _num(b),
                              "dense_cut": dense, "cam_rect": f["cam_rect"]})
     only = {t.strip() for t in os.environ.get("BATCH_ONLY", "").split(",") if t.strip()}
+    if LEVEL:                                  # a level chain has no regression job; every clip carries its level in the name
+        jobs = [j for j in jobs if j["tag"] != "regression"]
+        for j in jobs:
+            j["tag"] += f"-L{LEVEL}"
     if only:                                   # resume: render only these tags, never redo finished windows
         jobs = [j for j in jobs if j["tag"] in only]
     return jobs, skipped

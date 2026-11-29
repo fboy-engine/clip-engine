@@ -19,7 +19,8 @@ SILENCE_DB = -60.0         # dBFS per 25 ms frame; quiet speech in the real clip
 SILENCE_MIN_S = 0.20
 NONWORD_MIN_S = 0.50       # shorter stretches cannot be judged, they stay counted
 MOD_MAX = 0.35             # share of the loudness movement that is syllable rate (2-8 Hz); speech words measured 0.37-0.98
-MIN_RAW_COVERAGE = 0.50
+from . import levels
+MIN_RAW_COVERAGE = levels.pick(0.50, 0.45, 0.40, 0.35)
 JOIN = 0.40
 
 

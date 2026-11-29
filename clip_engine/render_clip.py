@@ -26,7 +26,8 @@ END_FADE = 0.15       # short fade out at the end (0.1-0.2 s is fine; no long fa
 MOTION_FPS = 20
 PICK_FPS = 10         # start picking samples the shown strip at the grade's rate
 DARK_LUMA = 50.0   # mean luma (0-255) of a sampled frame below which an undetected subject is not held against the clip
-TRACK_GATE_PCT = 78.0  # sampled frames with the subject fully inside the gameplay crop; below it the render refuses the clip
+from . import levels
+TRACK_GATE_PCT = levels.pick(78.0, 72.0, 66.0, 60.0)  # sampled frames with the subject fully inside the gameplay crop; below it the render refuses the clip
 START_RETRIES = 3     # dense mode: when the tracking or panel check fails, retry the cut on the next-best start (at most this many times)
 OPEN_TRIES = 3        # re-plan the cut at most this many times when the shown opening is frozen
 NOMINAL_CAM = layout.NOMINAL_CAM

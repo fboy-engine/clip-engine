@@ -18,6 +18,10 @@ on:
         description: "1 = try the earlier misses again (looser gates); windows that passed are never redone"
         type: string
         default: "0"
+      level:
+        description: "Gate level 0-3 (0 = strict). Levels only loosen quality numbers; block boundary, cam rule, loudness, hook and ending stay strict"
+        type: string
+        default: "0"
       round:
         description: "Round number. 0 = first batch; each finished round starts the next one by itself"
         type: string
@@ -25,7 +29,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: clip-engine-batch
+  group: clip-engine-batch-L${{ inputs.level }}
   cancel-in-progress: false
 jobs:
   prepare:
@@ -39,6 +43,7 @@ jobs:
         env:
           BATCH_ROUND: ${{ inputs.round }}
           BATCH_REDO: ${{ inputs.redo }}
+          BATCH_LEVEL: ${{ inputs.level }}
         run: python3 -m clip_engine.batch finds
   plan:
     name: plan ${{ matrix.tag }}
@@ -59,6 +64,7 @@ jobs:
       end_sec: ${{ matrix.end_sec }}
       cam_rect: ${{ matrix.cam_rect }}
       campaign: lauren-hamden
+      level: ${{ inputs.level }}
       warp: false
       dry_run: true
       find: true
@@ -83,6 +89,7 @@ jobs:
           BATCH_ONLY: ${{ inputs.only }}
           BATCH_ROUND: ${{ inputs.round }}
           BATCH_REDO: ${{ inputs.redo }}
+          BATCH_LEVEL: ${{ inputs.level }}
         run: python3 -m clip_engine.batch renders
       - uses: actions/upload-artifact@v4
         with:
@@ -139,6 +146,7 @@ jobs:
       - name: Collect every result
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BATCH_LEVEL: ${{ inputs.level }}
         run: python3 -m clip_engine.batch summary
       - name: Move passing clips to the pool (GitHub release "pool", copied into Drive by the review page)
         env:
@@ -180,6 +188,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ROUND: ${{ inputs.round }}
           BATCH_REDO: ${{ inputs.redo }}
+          BATCH_LEVEL: ${{ inputs.level }}
         run: |
           set +e
           python3 -m clip_engine.batch next
@@ -192,14 +201,15 @@ jobs:
       - name: Write docs/BATCH_RESULTS.md on main
         run: |
           if [ "$(cat /tmp/next_rc 2>/dev/null)" = "3" ]; then echo "empty round: keep the earlier results file"; exit 0; fi
+          SUF=""; [ "${{ inputs.level }}" != "0" ] && [ -n "${{ inputs.level }}" ] && SUF="_L${{ inputs.level }}"
           cp batch_out/RESULTS.md /tmp/BATCH_RESULTS.md
           rm -rf arts batch_out plan.json
           git config user.name "fboy-engine"
           git config user.email "240231847+fboy-engine@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p docs && cp /tmp/BATCH_RESULTS.md docs/BATCH_RESULTS.md
-            git add docs/BATCH_RESULTS.md
+            mkdir -p docs && cp /tmp/BATCH_RESULTS.md "docs/BATCH_RESULTS$SUF.md"
+            git add "docs/BATCH_RESULTS$SUF.md"
             for f in /tmp/batch_done*.json; do [ -f "$f" ] && cp "$f" campaigns/lauren-hamden/ && git add "campaigns/lauren-hamden/$(basename $f)"; done
             git commit -q -m "Batch results (run ${{ github.run_id }})" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
           Claude-Session: https://claude.ai/code/session_01LaEs73ebVL5WCTZJAEYwuD" || { echo "nothing to commit"; exit 0; }
@@ -212,9 +222,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BATCH_REDO: ${{ inputs.redo }}
+          BATCH_LEVEL: ${{ inputs.level }}
         run: |
           if [ -f /tmp/next_round ]; then
-            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" && echo "next round started"
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" -f level="${{ inputs.level }}" && echo "next round started"
           else
             echo "no new windows (or round cap): chain ends here"
           fi

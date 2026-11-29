@@ -93,6 +93,9 @@ on:
         default: false
   workflow_call:   # used by batch.yml; "tag" exists only here and keeps matrix jobs apart
     inputs:
+      level:
+        type: string
+        default: "0"
       url:
         type: string
         required: false
@@ -226,6 +229,8 @@ jobs:
     continue-on-error: ${{ !!inputs.tag }}   # in a batch a rejected window must not stop the others
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    env:
+      GATE_LEVEL: ${{ inputs.level }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

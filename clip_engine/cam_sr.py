@@ -41,7 +41,8 @@ B3_METHOD = "realesrgan"
 B3_FPS_TIERS = (20, 15, 12, 10, 8)    # highest that fits the budget; lowered automatically for long clips / slow runners
 BLEND_STEPS = (1.0, 0.85, 0.7, 0.55, 0.4, 0.25)   # SR share of the final picture (the rest is the lanczos upscale)
 BLEND_START = 0.7
-FIDELITY_MIN = 0.96             # shrunk-back block vs the untouched real crop (the face must stay the real face)
+from . import levels
+FIDELITY_MIN = levels.pick(0.96, 0.95, 0.94, 0.93)             # shrunk-back block vs the untouched real crop (the face must stay the real face)
 SR_FACTOR = 4                   # every upscaler hands over a 4x picture; the sub-pixel crop resamples it to the exact block
 
 HF = "https://huggingface.co/momoapps/optimix-models/resolve/main/realesr-general-x4v3.onnx"

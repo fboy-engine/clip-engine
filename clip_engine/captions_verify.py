@@ -15,7 +15,8 @@ P_KEEP = 0.75          # a base word at least this sure is kept against a lone s
 NEAR = 0.8             # spelling-level difference (Lusia/Lucia, plural): the base spelling stands
 OCR_MIN_LINE = 0.5     # an OCR line counts as this speech only when this share of its words line up
 MIN_WORD_S = 0.10      # shortest slot for a word that has to be placed into a gap
-MIN_COVERAGE = 0.80
+from . import levels
+MIN_COVERAGE = levels.pick(0.80, 0.72, 0.65, 0.55)
 PAD = 0.10             # tolerance when counting speech seconds that a caption covers
 
 

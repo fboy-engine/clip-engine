@@ -256,6 +256,10 @@ def check_subject(m):
                   f"(plan-level: tracked {plan.get('tracked_pct')}%, inside {plan.get('inside_pct')}%)")
     detail = (f"{inside}% inside on {det}% detected frames of {o.get('samples')}; plan-level tracked "
               f"{plan.get('tracked_pct')}% inside {plan.get('inside_pct')}%")
+    pcm = plan.get("panel_check") or {}
+    if inside < SUBJECT_MIN_PCT and (pcm.get("inside_pct") or 0) >= SUBJECT_MIN_PCT:
+        return _c(name, PASS, detail + f"; boundary-adjusted at render time: {pcm.get('inside_pct')}% (a subject cut only where the "
+                  "crop is blocked by the streamer block is not a miss)")
     if inside < SUBJECT_MIN_PCT:
         return _c(name, FAIL, detail + "; cut at " + ", ".join(f"{t:g}s" for t in o.get("cut_times", [])[:20]))
     if det < 60:

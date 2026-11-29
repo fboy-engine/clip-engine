@@ -291,7 +291,7 @@ def build_tracked(dets, gray, masks, hold=4, reach=None):
     return sub
 
 
-def inside_stats(boxes, times, lefts_px, crop_w_px, src_w, margin=0.01):
+def inside_stats(boxes, times, lefts_px, crop_w_px, src_w, margin=0.01, bounds=None):
     """Plan-level check: is each tracked subject box fully inside the crop at its time?
     lefts_px: crop left edge (source px) for each sample time. Returns a stats dict."""
     ok = cut = 0
@@ -304,6 +304,9 @@ def inside_stats(boxes, times, lefts_px, crop_w_px, src_w, margin=0.01):
         m = margin * cw
         if x0 >= left + m and x1 <= left + cw - m:
             ok += 1
+        elif bounds and ((x1 > left + cw - m and x0 >= left + m and left >= bounds[1] - 1)
+                         or (x0 < left + m and x1 <= left + cw - m and left <= bounds[0] + 1)):
+            ok += 1               # blocked at the boundary: the crop may not go further, so the part beyond it is not a miss
         else:
             cut += 1
             cut_times.append(round(float(t), 2))

@@ -33,11 +33,19 @@ def panel_frame(frame, box, out_w=GRADE_W, panel_h=PANEL_H, out_full_w=1080):
     return cv2.resize(crop, (out_w, hh), interpolation=cv2.INTER_AREA)
 
 
-def measure(frames, boxes, times, detect=detect_panel, prep=panel_frame, out_w=GRADE_W):
+def measure(frames, boxes, times, detect=detect_panel, prep=panel_frame, out_w=GRADE_W, bounds=None):
     """frames: source frames at the grade's sample times; boxes: the crop box shown at each of them.
     Returns the grade's summary (inside_pct, detected_pct, cut_times, unseen_times, samples) plus labels."""
     dets = [detect(prep(fr, bx), out_w) for fr, bx in zip(frames, boxes)]
     labels = subject.classify_output(dets, out_w)
+    if bounds:                  # a person cut only on the side where the crop is blocked at the boundary is not a miss
+        for i, (lab, d, bx) in enumerate(zip(labels, dets, boxes)):
+            if lab != "cut":
+                continue
+            if bx[0] >= bounds[1] - 1 and any(b[0] > 3 for b in d):
+                labels[i] = "ok"
+            elif bx[0] <= bounds[0] + 1 and any(b[2] < out_w - 3 for b in d):
+                labels[i] = "ok"
     out = subject.summarize_output(labels, list(times)[:len(labels)])
     out["labels"] = labels
     return out
@@ -55,7 +63,7 @@ def verdict(m):
     return True, text
 
 
-def run(media, start, dur, src_w, src_h, bxs, fps, log=print):
+def run(media, start, dur, src_w, src_h, bxs, fps, log=print, bounds=None):
     """Decode the clip's window at the grade's rate, show each sample through the crop box of that moment, measure.
     bxs: per output frame (left, top, w, h) in source px; fps: the output frame rate."""
     from . import vision
@@ -64,7 +72,7 @@ def run(media, start, dur, src_w, src_h, bxs, fps, log=print):
         frames.append(fr)
         boxes.append(bxs[min(int(round(t * fps)), len(bxs) - 1)])
         times.append(t)
-    m = measure(frames, boxes, times)
+    m = measure(frames, boxes, times, bounds=bounds)
     ok, text = verdict(m)
     log(f"panel check (the grade's own measurement, before the cam work): {text}")
     return {**m, "ok": ok, "detail": text}

@@ -392,6 +392,20 @@ def trim_cam_seam(rect, gray_frames, tail=0.14):
     return (float(x0), float(y0), float(lo + c), float(y1))
 
 
+def extend_block(rect, vl, hl, w_src, h_src, tol=0.03):
+    """The streamer's whole overlay block, not just the part the face search grew into. A static horizontal border level with the
+    cam's bottom that runs further out than the rect, closed by a static vertical edge at that end, is the same block (a cam that shows
+    two people has an inner edge between them): the gameplay crop must stay clear of all of it."""
+    x0, y0, x1, y1 = rect
+    best = x0
+    for h in hl:
+        if abs(h["y"] - y1) > tol * h_src or h["x1"] < x1 - tol * w_src or h["x0"] >= x0 - tol * w_src:
+            continue
+        if any(abs(v["x"] - h["x0"]) <= 0.015 * w_src and min(v["y1"], y1) - max(v["y0"], y0) >= 0.8 * (y1 - y0) for v in vl):
+            best = min(best, h["x0"])
+    return (best, y0, x1, y1)
+
+
 def finish(gray_frames, faces, best, vl, hl):
     """Chat/zones/result dict around the chosen cam candidate `best` (shared by detect() and stable_overlay.detect())."""
     n = len(gray_frames)
@@ -402,7 +416,7 @@ def finish(gray_frames, faces, best, vl, hl):
     best = dict(best, rect=rect)
     inside = [f for f in faces if rect[0] <= f["cx"] <= rect[2] and rect[1] <= f["cy"] <= rect[3]]
     chat = find_chat(gray_frames, rect, w_src, h_src)
-    zones, warnings = {"cam": rect}, []
+    zones, warnings = {"cam": extend_block(rect, vl, hl, w_src, h_src)}, []
     if chat:
         zones["chat"] = chat["rect"]
         c, ch = rect, chat["rect"]

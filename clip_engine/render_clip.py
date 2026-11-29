@@ -779,7 +779,7 @@ def _render(media, start, end, out_dir, hook_text="", cam_corner=None, cam_rect=
         stats["exclusion"] = excl
         idx = [min(int(round(tt * fps)), n - 1) for tt in smp["times"]]
         sub_plan = subject.inside_stats(sub["box"], smp["times"], [bxs[j][0] for j in idx],
-                                        [bxs[j][2] for j in idx], src_w)
+                                        [bxs[j][2] for j in idx], src_w, bounds=bounds)
         stats["subject"] = sub_plan
         trk = tracking_report(sub, sub_plan, smp["times"], vision.SAMPLE_FPS, src_w=src_w, lefts=[bxs[j][0] for j in idx],
                               widths=[bxs[j][2] for j in idx], bounds=bounds, cxs=cxs)
@@ -808,7 +808,7 @@ def _render(media, start, end, out_dir, hook_text="", cam_corner=None, cam_rect=
 
         # A2: the grade's own measurement (same detector, same 540 px panel, same ok/cut rule, 95%), BEFORE the cam work.
         # The tracking gate above only looks at the tracker's own boxes; this is what the post-render grade will say.
-        pc = panel_check.run(media, s_f, dur, src_w, src_h, bxs, fps, log=log)
+        pc = panel_check.run(media, s_f, dur, src_w, src_h, bxs, fps, log=log, bounds=bounds)
         trk["panel_check"] = {k: v for k, v in pc.items() if k != "labels"}
         sub_plan["panel_check"] = trk["panel_check"]
         with open(os.path.join(out_dir, "tracking.json"), "w") as f:

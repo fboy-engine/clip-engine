@@ -1,45 +1,83 @@
 # Batch results (dry run, nothing was uploaded)
 
-Run: https://github.com/fboy-engine/clip-engine/actions/runs/46243574122
+Run: https://github.com/fboy-engine/clip-engine/actions/runs/46258672469
 
-**PASS 2 / FAIL 21 / SKIP 0 / CRASH 0 / TIMEOUT 0** out of 23
+**PASS 5 / FAIL 47 / SKIP 1 / CRASH 0 / TIMEOUT 3** out of 56
 
-Regression window (must pass): **MISSING**
+Regression window (must pass): **PASS**
 
 Passing windows from overlapping stream times can be the same moment: watch them before using two.
 
 ## Not passed, by gate
 
-- cut planner: 10
-- captions: 7
-- cam benchmark: 2
-- cam quality: 1
+- cut planner: 21
+- captions: 13
+- cam enhance: 4
+- cam benchmark: 3
+- cam quality: 3
+- timeout: 3
+- find: 1
+- panel check: 1
+- too short: 1
 - tracking: 1
 
 ## Every window
 
 | job | source | window in file (s) | result | gate line | grade | artifact |
 |---|---|---|---|---|---|---|
-| s0-r1w3 | stream 190-254.9 s | 190-254.9 dense | PASS |  | GRADE: PASS (0 failed, 1 warnings, 20 passed) | clip-46243574122-s0-r1w3 |
-| s1200-r1w2 | stream 1572-1636 s | 372-436 dense | PASS |  | GRADE: PASS (0 failed, 2 warnings, 19 passed) | clip-46243574122-s1200-r1w2 |
-| s0-r1w7 | stream 467-532.5 s | 467-532.5 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 39% of the whole clip window with no exclusions (need 50%) |  | clip-46243574122-s0-r1w7 |
-| s1200-r1w1 | stream 1635-1698 s | 435-498 dense | FAIL | FAIL cam-bench: CamNotConfident: no confident cam: best candidate [0, 0, 1920, 1080] (no straight border found around the face (a face alone is not a cam); 4 of 4 sides have no border and no frame edge to stop at; rectangle covers 100.0% of the frame (a cam is 1.2-42%)): pass cam_rect \| stable-overlay fallback: no confident cam: best candidate [1347, 0, 1920, 1080] (3 of 4 sides have no stable edge and no frame edge to stop at): pass cam_rect |  | clip-46243574122-s1200-r1w1 |
-| s1200-r1w6 | stream 1258-1321.2 s | 58-121.2 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 63.2s): skip this moment |  | clip-46243574122-s1200-r1w6 |
-| s1200-r1w7 | stream 1316-1380.2 s | 116-180.2 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover 78% of the speech seconds (need 80%); captions cover only 13% of the whole clip window with no exclusions (need 50%) |  | clip-46243574122-s1200-r1w7 |
-| s1200-r1w8 | stream 1673-1740.6 s | 473-540.6 dense | FAIL | FAIL cam-bench: CamNotConfident: no confident cam: best candidate [1346, 0, 1920, 1080] (3 of 4 sides have no border and no frame edge to stop at): pass cam_rect \| stable-overlay fallback: no confident cam: best candidate [1348, 0, 1920, 1080] (3 of 4 sides have no stable edge and no frame edge to stop at): pass cam_rect |  | clip-46243574122-s1200-r1w8 |
-| s1800-r1w13 | stream 1800-1861.3 s | 0-61.3 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 37% of the whole clip window with no exclusions (need 50%) |  | clip-46243574122-s1800-r1w13 |
-| s1800-r1w2 | stream 2320-2383 s | 520-583 dense | FAIL | FAIL render: ValueError: dense cut: no start in 520-583s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 12, 'mid_word': 8, 'shown_strip_frozen': 4, 'silent': 0, 'no_speech': 0, 'valid': 0}) |  | clip-46243574122-s1800-r1w2 |
-| s1800-r1w4 | stream 1837-1899.7 s | 37-99.7 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 50% of the whole clip window with no exclusions (need 50%) |  | clip-46243574122-s1800-r1w4 |
-| s1800-r1w6 | stream 2001-2063.5 s | 201-263.5 dense | FAIL | FAIL render: ValueError: dense cut: no start in 201-263.5s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 41, 'mid_word': 32, 'shown_strip_frozen': 9, 'silent': 0, 'no_speech': 0, 'valid': 0}) |  | clip-46243574122-s1800-r1w6 |
-| s2100-r1w6 | stream 2639-2700 s | 539-600 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46243574122-s2100-r1w6 |
-| s2400-r1w12 | stream 2935-3000 s | 535-600 dense | FAIL | FAIL render: ValueError: cam quality gate failed in the benchmark: blockiness 1.0078 is not lower than plain lanczos 1.0078 |  | clip-46243574122-s2400-r1w12 |
-| s2400-r1w4 | stream 2789-2855 s | 389-455 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): 3 unresolved disagreement(s): ocr has ["he's", 'too', 'fucking', 'good', 'everything'] but the speech gap is 0.31 s; ocr has ['know'] but the speech gap is 0.10 s; ocr has ['can'] but the speech gap is 0.06 s |  | clip-46243574122-s2400-r1w4 |
-| s3000-r1w1 | stream 3318-3381.5 s | 318-381.5 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46243574122-s3000-r1w1 |
-| s3000-r1w6 | stream 3068-3132 s | 68-132 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): 1 unresolved disagreement(s): ocr has ['anyone', 'who'] but the speech gap is 0.07 s |  | clip-46243574122-s3000-r1w6 |
-| s3000-r1w9 | stream 3364-3427 s | 364-427 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 63.0s): skip this moment |  | clip-46243574122-s3000-r1w9 |
-| s3172-r1w10 | stream 3666-3729.5 s | 494-557.5 dense | FAIL | FAIL render: ValueError: dense cut: no start in 494-557.5s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 8, 'mid_word': 4, 'shown_strip_frozen': 4, 'silent': 0, 'no_speech': 0, 'valid': 0}) |  | clip-46243574122-s3172-r1w10 |
-| s600-r1w10 | stream 1038-1103 s | 438-503 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 8 valid starts (window ends 65.0s): skip this moment |  | clip-46243574122-s600-r1w10 |
-| s600-r1w2 | stream 1079-1142 s | 479-542 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46243574122-s600-r1w2 |
-| s600-r1w3 | stream 695-757 s | 95-157 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 7 valid starts (window ends 62.0s): skip this moment |  | clip-46243574122-s600-r1w3 |
-| s600-r1w8 | stream 1117-1184.4 s | 517-584.4 dense | FAIL | FAIL render: ValueError: tracking gate failed: subject inside the panel in 34.0% of sampled frames (needs >= 78%); sources {'person': 16.4, 'vehicle': 7.3, 'motion': 36.4, 'none': 40.0}; cut at [4.5, 5.0, 11.0, 15.0, 15.5, 17.0, 17.5, 20.5, 22.0, 22.5, 23.0, 23.5] (out/tracking.json has every sample) |  | clip-46243574122-s600-r1w8 |
-| s600-r1w9 | stream 750-813 s | 150-213 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 41% of the whole clip window with no exclusions (need 50%) |  | clip-46243574122-s600-r1w9 |
+| c1-dense | clip #1 | 0-37.6 dense | PASS |  | GRADE: PASS (0 failed, 2 warnings, 19 passed) | clip-46258672469-c1-dense |
+| regression | stream 2465-2519 s (known passing window) | 365-419 dense | PASS |  | GRADE: PASS (0 failed, 0 warnings, 21 passed) | clip-46258672469-regression |
+| s0-w4 | stream 264-327 s | 264-327 dense | PASS |  | GRADE: PASS (0 failed, 1 warnings, 20 passed) | clip-46258672469-s0-w4 |
+| s1200-w5 | stream 1527-1590.5 s | 327-390.5 dense | PASS |  | GRADE: PASS (0 failed, 1 warnings, 20 passed) | clip-46258672469-s1200-w5 |
+| s600-w2 | stream 629-691.9 s | 29-91.9 dense | PASS |  | GRADE: PASS (0 failed, 1 warnings, 20 passed) | clip-46258672469-s600-w2 |
+| c1-plain | clip #1 | 0-37.6 | FAIL | FAIL render: ValueError: cam quality gate failed in the benchmark: edge strength 15.88 is not higher than plain lanczos 16.78 |  | clip-46258672469-c1-plain |
+| c3-dense | clip #3 | 0-60 dense | FAIL | FAIL render: ValueError: cam quality gate failed in the benchmark: edge strength 9.23 is not higher than plain lanczos 9.23 |  | clip-46258672469-c3-dense |
+| c3-plain | clip #3 | 0-60 | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover 67% of the speech seconds (need 80%); captions cover only 47% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-c3-plain |
+| c5-dense | clip #5 | 0-55.6 dense | FAIL | FAIL render: ValueError: cam enhance: in-between frames show double edges with both the optical-flow and the nearest-frame mode (flow: keyframe fidelity 0.9707, in-between mean 0.9591 (min 0.8094); allowed drop 0.03 mean, 0.08 worst; nearest: keyframe fidelity 0.9707, in-between mean 0.9765 (min 0.8605); allowed drop 0.03 mean, 0.08 worst): refusing the clip |  | clip-46258672469-c5-dense |
+| c5-plain | clip #5 | 0-55.6 | FAIL | FAIL render: ValueError: panel check failed (the grade's own measurement, so this clip would fail the grade): 71.4% inside on 98.6% detected frames of 71 (needs >= 90%); cut at 1.5s, 2s, 2.5s, 3s, 3.5s, 5.5s, 6s, 6.5s, 7s, 7.5s, 8s, 8.5s (out/tracking.json has the numbers; the render-time tracker said 100.0%) |  | clip-46258672469-c5-plain |
+| c6-dense | clip #6 | 0-30 dense | FAIL | FAIL render: ValueError: dense cut: no start in 0-29.95s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 0, 'mid_word': 0, 'shown_strip_frozen': 0, 'silent': 0, 'no_speech': 0, 'valid': 0}) |  | clip-46258672469-c6-dense |
+| c6-plain | clip #6 | 0-30 | FAIL | FAIL render: ValueError: no start in 0-29.95s where the shown strip moves and speech or a loud peak follows with 25 s left: skip this moment ({'start_s': None, 'candidates': 50, 'mid_word': 0, 'shown_strip_frozen': 0, 'silent': 50, 'no_speech_or_peak': 0}) |  | clip-46258672469-c6-plain |
+| c7-dense | clip #7 | 0-60 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 8 valid starts (window ends 60.0s): skip this moment |  | clip-46258672469-c7-dense |
+| c7-plain | clip #7 | 0-60 | FAIL | FAIL render: ValueError: tracking gate failed: subject inside the panel in 69.4% of sampled frames (needs >= 78%); sources {'person': 60.0, 'vehicle': 9.2, 'motion': 27.7, 'none': 3.1}; cut at [0.5, 1.0, 3.0, 4.0, 6.0, 6.5, 7.0, 8.5, 10.5, 11.5, 12.0, 12.5] (out/tracking.json has every sample) |  | clip-46258672469-c7-plain |
+| c9-dense | clip #9 | 0-45 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover 76% of the speech seconds (need 80%); captions cover only 33% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-c9-dense |
+| c9-plain | clip #9 | 0-45 | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 31% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-c9-plain |
+| s0-w1 | stream 371-433 s | 371-433 dense | FAIL | FAIL render: ValueError: cam quality gate failed (the enhanced cam block does not beat plain lanczos): face fidelity 0.9490 is below 0.96 (the enhanced block drifts from the real face) |  | clip-46258672469-s0-w1 |
+| s0-w2 | stream 398-461 s | 398-461 dense | FAIL | FAIL render: ValueError: cam enhance: super-resolution takes 2.60 s per frame, too slow for a 29.9 s clip even at 8 fps (budget 720 s): refusing the clip, plain lanczos is not shipped |  | clip-46258672469-s0-w2 |
+| s0-w5 | stream 535-600 s | 535-600 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 4 valid starts (window ends 65.0s): skip this moment |  | clip-46258672469-s0-w5 |
+| s1200-w1 | stream 1402-1467.6 s | 202-267.6 dense | FAIL | FAIL cam-bench: CamNotConfident: no confident cam: best candidate [1347, 0, 1920, 1080] (3 of 4 sides have no border and no frame edge to stop at): pass cam_rect \| stable-overlay fallback: no confident cam: best candidate [1347, 0, 1920, 1080] (3 of 4 sides have no stable edge and no frame edge to stop at): pass cam_rect |  | clip-46258672469-s1200-w1 |
+| s1200-w2 | stream 1200-1261.1 s | 0-61.1 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46258672469-s1200-w2 |
+| s1200-w3 | stream 1472-1537 s | 272-337 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 43% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s1200-w3 |
+| s1200-w4 | stream 1427-1493.3 s | 227-293.3 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 38% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s1200-w4 |
+| s1800-w1 | stream 2121-2182.5 s | 321-382.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 61.5s): skip this moment |  | clip-46258672469-s1800-w1 |
+| s1800-w2 | stream 1938-1999.9 s | 138-199.9 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 42% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s1800-w2 |
+| s1800-w3 | stream 2074-2139.5 s | 274-339.5 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 38% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s1800-w3 |
+| s1800-w4 | stream 2054-2114.9 s | 254-314.9 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 27% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s1800-w4 |
+| s1800-w5 | stream 2158-2221 s | 358-421 dense | FAIL | FAIL cam-bench: CamNotConfident: no confident cam: best candidate [0, 0, 1920, 1080] (no straight border found around the face (a face alone is not a cam); 4 of 4 sides have no border and no frame edge to stop at; rectangle covers 100.0% of the frame (a cam is 1.2-42%)): pass cam_rect \| stable-overlay fallback: no confident cam: best candidate [1346, 0, 1920, 1080] (3 of 4 sides have no stable edge and no frame edge to stop at): pass cam_rect |  | clip-46258672469-s1800-w5 |
+| s2100-w1 | stream 2121-2183 s | 21-83 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 62.0s): skip this moment |  | clip-46258672469-s2100-w1 |
+| s2100-w2 | stream 2443-2505.5 s | 343-405.5 dense | FAIL | FAIL cam-bench: CamNotConfident: no confident cam: best candidate [0, 0, 1920, 1080] (no straight border found around the face (a face alone is not a cam); 4 of 4 sides have no border and no frame edge to stop at; rectangle covers 100.0% of the frame (a cam is 1.2-42%)): pass cam_rect \| stable-overlay fallback: no confident cam: best candidate [1347, 0, 1920, 1080] (3 of 4 sides have no stable edge and no frame edge to stop at): pass cam_rect |  | clip-46258672469-s2100-w2 |
+| s2100-w3 | stream 2553-2614.5 s | 453-514.5 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): 1 unresolved disagreement(s): ocr has ['a'] but the speech gap is 0.06 s |  | clip-46258672469-s2100-w3 |
+| s2100-w4 | stream 2404-2471.5 s | 304-371.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 2 valid starts (window ends 67.5s): skip this moment |  | clip-46258672469-s2100-w4 |
+| s2100-w5 | stream 2372-2432.3 s | 272-332.3 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 3 valid starts (window ends 60.3s): skip this moment |  | clip-46258672469-s2100-w5 |
+| s2400-w1 | stream 2734-2797 s | 334-397 dense | FAIL | FAIL render: ValueError: dense cut: no start in 334-397s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 16, 'mid_word': 13, 'shown_strip_frozen': 0, 'silent': 3, 'no_speech': 0, 'valid': 0}) |  | clip-46258672469-s2400-w1 |
+| s2400-w2 | stream 2856-2920.5 s | 456-520.5 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46258672469-s2400-w2 |
+| s2400-w3 | stream 2550-2614.5 s | 150-214.5 dense | FAIL | FAIL render: ValueError: cam enhance: in-between frames show double edges with both the optical-flow and the nearest-frame mode (flow: keyframe fidelity 0.9212, in-between mean 0.8398 (min 0.6417); allowed drop 0.03 mean, 0.08 worst; nearest: keyframe fidelity 0.9212, in-between mean 0.9028 (min 0.7553); allowed drop 0.03 mean, 0.08 worst): refusing the clip |  | clip-46258672469-s2400-w3 |
+| s2400-w4 | stream 2404-2470 s | 4-70 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 3 valid starts (window ends 66.0s): skip this moment |  | clip-46258672469-s2400-w4 |
+| s2400-w5 | stream 2445-2506 s | 45-106 dense | FAIL | FAIL render: ValueError: envelope 83.1-106s is shorter than 25 s |  | clip-46258672469-s2400-w5 |
+| s3000-w1 | stream 3204-3271.5 s | 204-271.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 2 valid starts (window ends 67.5s): skip this moment |  | clip-46258672469-s3000-w1 |
+| s3000-w2 | stream 3463-3525.5 s | 463-525.5 dense | FAIL | FAIL render: ValueError: dense cut: no other valid start left after the tracking retries: skip this moment |  | clip-46258672469-s3000-w2 |
+| s3000-w3 | stream 3497-3557.5 s | 497-557.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 11 valid starts (window ends 60.5s): skip this moment |  | clip-46258672469-s3000-w3 |
+| s3000-w4 | stream 3109-3171.7 s | 109-171.7 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 47% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s3000-w4 |
+| s3000-w5 | stream 3537-3598 s | 537-598 dense | FAIL | FAIL render: ValueError: dense cut: no start in 537-598s where the shown strip moves and speech follows with 25 s left: skip this moment ({'candidates': 17, 'mid_word': 9, 'shown_strip_frozen': 8, 'silent': 0, 'no_speech': 0, 'valid': 0}) |  | clip-46258672469-s3000-w5 |
+| s3172-w1 | stream 3204-3270 s | 32-98 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 66.0s): skip this moment |  | clip-46258672469-s3172-w1 |
+| s3172-w2 | stream 3468-3528.5 s | 296-356.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 60.5s): skip this moment |  | clip-46258672469-s3172-w2 |
+| s3172-w3 | stream 3497-3557.5 s | 325-385.5 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 10 valid starts (window ends 60.5s): skip this moment |  | clip-46258672469-s3172-w3 |
+| s3172-w4 | stream 3609-3675 s | 437-503 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 5 valid starts (window ends 66.0s): skip this moment |  | clip-46258672469-s3172-w4 |
+| s3172-w5 | stream 3543-3606.6 s | 371-434.6 dense | FAIL | FAIL render: ValueError: dense cut: no word-end cut point 25-30 s after any of 1 valid starts (window ends 63.6s): skip this moment |  | clip-46258672469-s3172-w5 |
+| s600-w1 | stream 948-1011.5 s | 348-411.5 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 42% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s600-w1 |
+| s600-w3 | stream 652-710 s | 52-110 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 41% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s600-w3 |
+| s600-w4 | stream 600-665.1 s | 0-65.1 dense | FAIL | FAIL render: ValueError: cam enhance: in-between frames show double edges with both the optical-flow and the nearest-frame mode (flow: keyframe fidelity 0.8769, in-between mean 0.8674 (min 0.7316); allowed drop 0.03 mean, 0.08 worst; nearest: keyframe fidelity 0.8769, in-between mean 0.9182 (min 0.7885); allowed drop 0.03 mean, 0.08 worst): refusing the clip |  | clip-46258672469-s600-w4 |
+| s600-w5 | stream 855-921 s | 255-321 dense | FAIL | FAIL render: ValueError: captions check failed (out/captions_check.json has every word): captions cover only 12% of the whole clip window with no exclusions (need 50%) |  | clip-46258672469-s600-w5 |
+| c8 | clip #8 | - | SKIP | find gave no candidate window |  |  |
+| c4-dense | clip #4 | 0-35 dense | TIMEOUT | FAIL render: stage captions_check timed out after 10 min (budget for this stage) |  | clip-46258672469-c4-dense |
+| c4-plain | clip #4 | 0-35 | TIMEOUT | FAIL render: stage captions_check timed out after 10 min (budget for this stage) |  | clip-46258672469-c4-plain |
+| s0-w3 | stream 286-350.8 s | 286-350.8 dense | TIMEOUT | FAIL render: stage captions_check timed out after 10 min (budget for this stage) |  | clip-46258672469-s0-w3 |

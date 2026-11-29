@@ -214,8 +214,10 @@ def parse_loudnorm(text):
     return {k: float(d[k]) for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}
 
 
-def loudnorm_filter(dur, m, fade_out=FADE, ceil_db=None):
+def loudnorm_filter(dur, m, fade_out=FADE, ceil_db=None, gain_db=0.0):
     lim = LIMITER if ceil_db is None else limiter(ceil_db)
+    if gain_db:                      # lift after loudnorm when its peak headroom left the clip under target; the limiter still caps peaks
+        lim = f"volume={gain_db:.2f}dB," + lim
     return (f"{audio_pre(dur, fade_out)},loudnorm=I={config.TARGET_LUFS:g}:TP={config.TRUE_PEAK:g}:LRA={config.LRA:g}"
             f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
             f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,{lim}")
@@ -236,24 +238,32 @@ def final_true_peak(media, start, dur, out_path, ln, log=print, measure=None, ru
     if measure is None:
         from . import grade_clip
         measure = grade_clip.loudness
-    ceil, passes = config.LIMITER_CEIL_DB, []
+    ceil, passes, gain = config.LIMITER_CEIL_DB, [], 0.0
     for k in range(config.TP_PASSES + 1):
         L = measure(out_path)
         tp = L.get("tp")
-        passes.append({"ceil_db": ceil, "tp": tp, "i": L.get("i")})
+        passes.append({"ceil_db": ceil, "tp": tp, "i": L.get("i"), "gain_db": gain})
         log(f"true peak check: {tp} dBFS (limit {config.TRUE_PEAK:g}), limiter ceiling {ceil:g} dBFS")
-        if tp is not None and tp <= config.TRUE_PEAK:
-            return {"ok": True, "tp": tp, "limit": config.TRUE_PEAK, "ceil_db": ceil, "passes": passes}
+        i = L.get("i")
+        low = i is not None and i < config.TARGET_LUFS - 0.7 and gain < 4.0     # loudnorm could not reach -14 (peak headroom)
+        peak_ok = tp is not None and tp <= config.TRUE_PEAK
+        if peak_ok and not low:
+            return {"ok": True, "tp": tp, "limit": config.TRUE_PEAK, "ceil_db": ceil, "passes": passes, "gain_db": gain}
         if k == config.TP_PASSES:
             break
-        ceil -= 1.0
+        if low:
+            gain = min(gain + (config.TARGET_LUFS - i), 4.0)
+        if not peak_ok:
+            ceil -= 1.0
         tmp = out_path + ".tp.mp4"
-        p = run(remux_audio_cmd(media, start, dur, out_path, loudnorm_filter(dur, ln, END_FADE, ceil), tmp),
+        p = run(remux_audio_cmd(media, start, dur, out_path, loudnorm_filter(dur, ln, END_FADE, ceil, gain), tmp),
                 capture_output=True, text=True)
         if p.returncode != 0:
             raise RuntimeError("audio re-encode for the true-peak check failed: " + (p.stderr or "")[-400:])
         os.replace(tmp, out_path)
-    return {"ok": False, "tp": passes[-1]["tp"], "limit": config.TRUE_PEAK, "ceil_db": ceil, "passes": passes}
+    last = passes[-1]["tp"]
+    return {"ok": last is not None and last <= config.TRUE_PEAK, "tp": last, "limit": config.TRUE_PEAK, "ceil_db": ceil,
+            "passes": passes, "gain_db": gain}
 
 
 # ---- ffmpeg commands -----------------------------------------------------

@@ -145,17 +145,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, glob, os, subprocess, datetime
+          import json, glob, os, re, subprocess, datetime
           d = json.load(open("batch_out/results.json"))
           rows = d if isinstance(d, list) else next((v for v in d.values() if isinstance(v, list)), [])
           subprocess.run("gh release view pool >/dev/null 2>&1 || gh release create pool --title pool --notes 'clip pool' --prerelease", shell=True)
           for r in rows:
-              if r.get("result") != "PASS" or not r.get("artifact"):
+              soft = False                      # rendered but refused only on a soft grade line: still goes to the page, marked
+              if r.get("result") == "FAIL" and r.get("artifact") and "GRADE: FAIL" in (r.get("grade") or ""):
+                  names = re.findall(r"FAIL\s+([^:]+):", r.get("gate") or "")
+                  soft = bool(names) and all(n.strip().lower().startswith(("loudness", "ending", "caption")) for n in names)
+              if (r.get("result") != "PASS" and not soft) or not r.get("artifact"):
                   continue
               fs = sorted(glob.glob("arts/%s/**/*.mp4" % r["artifact"], recursive=True), key=os.path.getsize)
               if not fs:
                   print("no mp4 for", r["artifact"]); continue
-              name = "%s.mp4" % r["artifact"]
+              name = "%s%s.mp4" % (r["artifact"], "-LOOK" if soft else "")
               os.replace(fs[-1], name)
               subprocess.run(["gh", "release", "upload", "pool", name, "--clobber"], check=False)
               print("pooled", name)

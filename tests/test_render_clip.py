@@ -201,3 +201,25 @@ class CaptionSeam(unittest.TestCase):
     def test_no_cam_keeps_bottom_lane(self):
         _, lane, _ = rc.build_ass(self.WORDS, "", False, None)
         self.assertIsNone(lane["seam_y"])
+
+
+class LoudnessLift(unittest.TestCase):
+    def test_low_loudness_gets_a_measured_lift_then_passes(self):
+        meas, cmds = iter([{"tp": -2.9, "i": -16.9}, {"tp": -2.5, "i": -14.2}]), []
+
+        class P:
+            returncode, stderr = 0, ""
+
+        def run(cmd, **k):
+            cmds.append(cmd)
+            open(cmd[-1], "w").close()
+            return P()
+
+        d = tempfile.mkdtemp()
+        out = os.path.join(d, "o.mp4")
+        open(out, "w").close()
+        r = rc.final_true_peak("m.mp4", 1.0, 30.0, out, TruePeak.LN, log=lambda s: None, measure=lambda p: next(meas), run=run)
+        self.assertTrue(r["ok"])
+        self.assertEqual(len(cmds), 1)
+        self.assertIn("volume=2.90dB", " ".join(cmds[0]))
+        self.assertAlmostEqual(r["gain_db"], 2.9)

@@ -77,7 +77,8 @@ function syncPool() {
       if (r.getResponseCode() !== 200) return {ok: true, added: 0};
       var assets = (JSON.parse(r.getContentText()).assets || []).sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; });
       var done = JSON.parse(p.getProperty('IMPORTED') || '[]');
-      for (var i = 0; i < assets.length && n < 3; i++) {
+      var t0 = Date.now();
+      for (var i = 0; i < assets.length && n < 40 && Date.now() - t0 < 200000; i++) {
         var a = assets[i];
         if (done.indexOf(a.id) >= 0 || !/\.mp4$/i.test(a.name)) continue;
         var res = UrlFetchApp.fetch(a.browser_download_url, {muteHttpExceptions: true});
@@ -111,7 +112,11 @@ function getState() {
   if (last) return {phase: 'link', link: last, clips: [], now: now, unlock: unlock};
   if (appr) return {phase: 'waiting', clips: [], now: now, unlock: unlock};
   var files = videos_(), shown = [], hidden = 0, fresh = [], lastPost = num_('LAST_POST');
-  if (open && !files.some(function (f) { return f.getDescription() === 'shown'; })) {   // new round: bring in new + kept clips
+  var anyShown = files.some(function (f) { return f.getDescription() === 'shown'; });
+  if (!(open && !anyShown) && (open || anyShown)) {     // a round is on: clips that just arrived join it right away
+    files.forEach(function (f) { if ((f.getDescription() || '') === '') f.setDescription('shown'); });
+  }
+  if (open && !anyShown) {   // new round: bring in new + kept clips
     files.forEach(function (f) {
       var d = f.getDescription() || '', h = heldTs_(d);
       if (d === '' || (h >= 0 && h < lastPost)) f.setDescription('shown');

@@ -43,7 +43,7 @@ function render(s,force){
     pv.forEach(function(c){var card=el('div','card'),n=el('div','name');n.appendChild(el('span',null,c.name+' (new)'));card.appendChild(n);
       var v=el('div','vid');loadVideo(c.id,v);card.appendChild(v);app.appendChild(card)});return}
   s.clips.forEach(function(c){
-    var card=el('div','card'),n=el('div','name');n.appendChild(el('span',null,c.name));card.appendChild(n);
+    var card=el('div','card'),n=el('div','name');n.appendChild(el('span',null,c.name.replace(/-LOOK$/,'')));if(/-LOOK$/.test(c.name)){var bg=el('span',null,'  needs a look');bg.style.color='#f5c542';n.appendChild(bg)}card.appendChild(n);
     var v=el('div','vid');loadVideo(c.id,v);card.appendChild(v);
     var r=el('div','row');
     if(s.open)r.appendChild(btn('Approve','ok',c,'approve','Tap again to approve'));

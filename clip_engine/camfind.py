@@ -394,16 +394,34 @@ def trim_cam_seam(rect, gray_frames, tail=0.14):
 
 def extend_block(rect, vl, hl, w_src, h_src, tol=0.03):
     """The streamer's whole overlay block, not just the part the face search grew into. A static horizontal border level with the
-    cam's bottom that runs further out than the rect, closed by a static vertical edge at that end, is the same block (a cam that shows
-    two people has an inner edge between them): the gameplay crop must stay clear of all of it."""
+    cam's bottom that runs further out than the rect (its dark stretch may be missing: the line can start well inside the block),
+    plus a static vertical edge near that end that covers most of the block's height, is the same block (a cam showing two
+    people has an inner edge between them): the gameplay crop must stay clear of all of it."""
     x0, y0, x1, y1 = rect
     best = x0
     for h in hl:
         if abs(h["y"] - y1) > tol * h_src or h["x1"] < x1 - tol * w_src or h["x0"] >= x0 - tol * w_src:
             continue
-        if any(abs(v["x"] - h["x0"]) <= 0.015 * w_src and min(v["y1"], y1) - max(v["y0"], y0) >= 0.8 * (y1 - y0) for v in vl):
-            best = min(best, h["x0"])
+        for v in vl:
+            if h["x0"] - 0.1 * w_src <= v["x"] <= h["x0"] + 0.015 * w_src and v["x"] < x0 - tol * w_src \
+                    and min(v["y1"], y1) - max(v["y0"], y0) >= 0.8 * (y1 - y0):
+                best = min(best, v["x"])
     return (best, y0, x1, y1)
+
+
+def trim_cam_end(rect, hl, w_src, h_src, tol=0.02):
+    """A cam at the frame edge whose picture stops short of it (the strip beyond is not camera): two or more static horizontal
+    borders in the cam's lower part that all end at the same x, 15 px to 8% of the width short of the rect's edge, give the true edge."""
+    x0, y0, x1, y1 = rect
+    ends = [h["x1"] for h in hl if y0 + 0.85 * (y1 - y0) - tol * h_src <= h["y"] <= y1 + tol * h_src
+            and h["x0"] <= x0 + 0.15 * (x1 - x0) and x1 - 0.08 * w_src <= h["x1"] <= x1 - 15]
+    if x1 >= 0.98 * w_src and len(ends) >= 2 and max(ends) - min(ends) <= 8:
+        x1 = max(ends)
+    ends = [h["x0"] for h in hl if y0 + 0.85 * (y1 - y0) - tol * h_src <= h["y"] <= y1 + tol * h_src
+            and h["x1"] >= x1 - 0.15 * (x1 - x0) and x0 + 15 <= h["x0"] <= x0 + 0.08 * w_src]
+    if x0 <= 0.02 * w_src and len(ends) >= 2 and max(ends) - min(ends) <= 8:
+        x0 = min(ends)
+    return (x0, y0, x1, y1)
 
 
 def finish(gray_frames, faces, best, vl, hl):
@@ -413,6 +431,7 @@ def finish(gray_frames, faces, best, vl, hl):
     rect = best["rect"]
     rect = trim_cam_edges(rect, vl, w_src, gray_frames)
     rect = trim_cam_seam(rect, gray_frames)
+    rect = trim_cam_end(rect, hl, w_src, h_src)
     best = dict(best, rect=rect)
     inside = [f for f in faces if rect[0] <= f["cx"] <= rect[2] and rect[1] <= f["cy"] <= rect[3]]
     chat = find_chat(gray_frames, rect, w_src, h_src)

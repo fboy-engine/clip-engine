@@ -31,11 +31,11 @@ jobs:
           print("missing previews:", len(todo))
           for n in todo:
               pv = n[:-4] + ".pv.mp4"
-              if subprocess.run(["gh", "release", "download", "pool", "-p", n, "--clobber"]).returncode != 0:
+              if subprocess.run(["gh", "release", "download", "pool", "-R", os.environ["GITHUB_REPOSITORY"], "-p", n, "--clobber"]).returncode != 0:
                   continue
               if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", n, "-vf", "scale=240:-2", "-r", "12", "-c:v", "libx264",
                                  "-preset", "veryfast", "-crf", "40", "-c:a", "aac", "-b:a", "24k", "-ac", "1", "-movflags", "+faststart", pv]).returncode == 0:
-                  subprocess.run(["gh", "release", "upload", "pool", pv, "--clobber"])
+                  subprocess.run(["gh", "release", "upload", "pool", pv, "-R", os.environ["GITHUB_REPOSITORY"], "--clobber"])
                   print("preview", pv, os.path.getsize(pv))
               for f in (n, pv):
                   try: os.remove(f)

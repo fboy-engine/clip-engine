@@ -2,6 +2,10 @@ name: previews
 # Small preview copies (name.pv.mp4) of every clip in the "pool" release, for the review page only. The full clips are never changed.
 on:
   workflow_dispatch:
+    inputs:
+      redo:
+        description: "1 = remake every preview (after changing their quality)"
+        default: "0"
   schedule:
     - cron: "*/30 * * * *"
 permissions:
@@ -17,19 +21,20 @@ jobs:
       - name: Make the missing previews
         env:
           GH_TOKEN: ${{ github.token }}
+          REDO: ${{ inputs.redo }}
         run: |
           python3 - <<'PY'
           import subprocess, os
           out = subprocess.run("gh api --paginate repos/${GITHUB_REPOSITORY}/releases/tags/pool --jq '.assets[].name'", shell=True, capture_output=True, text=True).stdout.split()
           have = set(out)
-          todo = [n for n in out if n.endswith(".mp4") and not n.endswith(".pv.mp4") and n[:-4] + ".pv.mp4" not in have][:40]
+          todo = [n for n in out if n.endswith(".mp4") and not n.endswith(".pv.mp4") and (os.environ.get("REDO") == "1" or n[:-4] + ".pv.mp4" not in have)][:60]
           print("missing previews:", len(todo))
           for n in todo:
               pv = n[:-4] + ".pv.mp4"
               if subprocess.run(["gh", "release", "download", "pool", "-p", n, "--clobber"]).returncode != 0:
                   continue
-              if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", n, "-vf", "scale=360:-2", "-r", "24", "-c:v", "libx264",
-                                 "-preset", "veryfast", "-crf", "34", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", pv]).returncode == 0:
+              if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", n, "-vf", "scale=240:-2", "-r", "12", "-c:v", "libx264",
+                                 "-preset", "veryfast", "-crf", "40", "-c:a", "aac", "-b:a", "24k", "-ac", "1", "-movflags", "+faststart", pv]).returncode == 0:
                   subprocess.run(["gh", "release", "upload", "pool", pv, "--clobber"])
                   print("preview", pv, os.path.getsize(pv))
               for f in (n, pv):

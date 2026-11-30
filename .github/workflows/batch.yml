@@ -173,8 +173,8 @@ jobs:
               name = "%s%s.mp4" % (r["artifact"], "-LOOK" if soft else "")
               os.replace(fs[-1], name)
               pv = name[:-4] + ".pv.mp4"      # small copy for the review page only; the full clip is what gets posted
-              if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", name, "-vf", "scale=360:-2", "-r", "24", "-c:v", "libx264",
-                                 "-preset", "veryfast", "-crf", "34", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", pv]).returncode == 0:
+              if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", name, "-vf", "scale=240:-2", "-r", "12", "-c:v", "libx264",
+                                 "-preset", "veryfast", "-crf", "40", "-c:a", "aac", "-b:a", "24k", "-ac", "1", "-movflags", "+faststart", pv]).returncode == 0:
                   subprocess.run(["gh", "release", "upload", "pool", pv, "--clobber"], check=False)
               subprocess.run(["gh", "release", "upload", "pool", name, "--clobber"], check=False)
               print("pooled", name)

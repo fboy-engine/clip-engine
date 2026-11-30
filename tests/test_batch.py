@@ -148,3 +148,11 @@ class Sweep(unittest.TestCase):
         self.assertEqual(none, [])
         zero, _ = batch.renders(f, lambda j: ([{"start": 100, "end": 135}], 900), done=[(0.0, 300.0)], rnd=0, regression=False)
         self.assertFalse([j for j in zero if "g" in j["tag"].split("-")[-1]])
+
+
+class LevelReachesTheRender(unittest.TestCase):
+    def test_both_clip_calls_pass_the_level(self):
+        t = read(".github", "workflows", "batch.yml")
+        i = t.index("  render:")
+        self.assertIn("level: ${{ inputs.level }}", t[i:t.index("  summary:")])        # the render job is where the gates run
+        self.assertIn("GATE_LEVEL: ${{ inputs.level }}", read(".github", "workflows", "clip.yml"))

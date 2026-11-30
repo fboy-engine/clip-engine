@@ -119,6 +119,7 @@ jobs:
       dense_cut: ${{ matrix.dense_cut }}
       cam_rect: ${{ matrix.cam_rect }}
       campaign: lauren-hamden
+      level: ${{ inputs.level }}
       warp: false
       dry_run: true
       render: true

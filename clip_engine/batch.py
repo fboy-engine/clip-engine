@@ -111,6 +111,37 @@ def _same(a, b, wins):
     return _overlaps(a, b, wins) or any(c - NEAR_S <= mid <= d + NEAR_S for c, d in wins)
 
 
+def _gaps(lo, hi, wins, min_gap=40.0):
+    """Stretches of [lo, hi] that no window covers (and that are long enough to hold a moment)."""
+    cur, out = lo, []
+    for c, d in sorted(w for w in wins if w[1] > lo and w[0] < hi):
+        if c - cur >= min_gap:
+            out.append((cur, min(c, hi)))
+        cur = max(cur, d)
+    if hi - cur >= min_gap:
+        out.append((cur, hi))
+    return out
+
+
+def _gap_jobs(f, dur, rnd, seen, picked):
+    """Sweep: tile every stretch of the section that no earlier window covered, so no part of the stream is skipped just because
+    the finder did not rank it. Tiles are about 50 s of stream (plus the usual padding)."""
+    off = float(f["start_sec"])
+    out = []
+    for g0, g1 in _gaps(off, off + dur, sorted(seen + picked)):
+        n = max(1, round((g1 - g0) / 50.0))
+        step = (g1 - g0) / n
+        for k in range(n):
+            a, b = window(g0 + k * step - off, g0 + (k + 1) * step - off, dur)
+            if _overlaps(off + a, off + b, seen):
+                continue
+            picked.append((off + a, off + b))
+            out.append({"tag": f"{f['tag']}-r{rnd}g{len(out) + 1}", "source": f"stream {off + a:g}-{off + b:g} s", "url": f["url"],
+                        "start_sec": f["start_sec"], "end_sec": f["end_sec"], "render_start": _num(a), "render_end": _num(b),
+                        "dense_cut": True, "cam_rect": f["cam_rect"]})
+    return out
+
+
 def renders(find_jobs, load, done=None, rnd=0, regression=True):
     """load(job) -> (candidates best first or None, file duration or None). Returns (render jobs, skipped rows)."""
     jobs, skipped = ([dict(REGRESSION)] if regression and not rnd else []), []
@@ -123,6 +154,8 @@ def renders(find_jobs, load, done=None, rnd=0, regression=True):
             why = "find gave no candidate window" if cands is not None else "find did not finish (see its job)"
             skipped.append({"tag": f["tag"], "source": label, "window": "-", "result": "SKIP" if cands is not None else "CRASH",
                             "gate": "find", "detail": why, "grade": "", "artifact": ""})
+            if f["kind"] == "stream" and rnd and cands is not None:
+                jobs += _gap_jobs(f, dur or float(f["end_sec"]) - float(f["start_sec"]), rnd, seen, picked)
             continue
         if f["kind"] == "stream" and not dur:
             dur = float(f["end_sec"]) - float(f["start_sec"])
@@ -147,6 +180,8 @@ def renders(find_jobs, load, done=None, rnd=0, regression=True):
                 jobs.append({"tag": tag, "source": src, "url": f["url"], "start_sec": f["start_sec"],
                              "end_sec": f["end_sec"], "render_start": _num(a), "render_end": _num(b),
                              "dense_cut": dense, "cam_rect": f["cam_rect"]})
+        if f["kind"] == "stream" and rnd:
+            jobs += _gap_jobs(f, dur, rnd, seen, picked)
     only = {t.strip() for t in os.environ.get("BATCH_ONLY", "").split(",") if t.strip()}
     if LEVEL:                                  # a level chain has no regression job; every clip carries its level in the name
         jobs = [j for j in jobs if j["tag"] != "regression"]

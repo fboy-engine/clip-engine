@@ -115,8 +115,9 @@ class Rounds(unittest.TestCase):
         jobs, _ = batch.renders(f, lambda j: (cands, 600), done=[(90, 135)], rnd=1)
         tags = [j["tag"] for j in jobs]
         self.assertNotIn("regression", tags)
-        self.assertEqual(len(jobs), 1)                   # first is done, third overlaps the second
-        self.assertTrue(tags[0].startswith("s0-r1"))
+        picks = [j for j in jobs if "w" in j["tag"].split("-")[-1]]            # the sweep tiles (g) are tested separately
+        self.assertEqual(len(picks), 1)                  # first is done, third overlaps the second
+        self.assertTrue(picks[0]["tag"].startswith("s0-r1"))
 
 
 class NoSameMoment(unittest.TestCase):
@@ -133,3 +134,17 @@ class StreamOnly(unittest.TestCase):
         self.assertEqual([f["kind"] for f in batch.finds(camp)], ["stream"] * len(batch.SECTIONS))
         jobs, _ = batch.renders([], lambda f: (None, None), regression=False)
         self.assertEqual(jobs, [])
+
+
+class Sweep(unittest.TestCase):
+    def test_uncovered_stretches_are_tiled_from_round_one(self):
+        f = [{"tag": "s0", "kind": "stream", "url": "u", "start_sec": "0", "end_sec": "900", "cam_rect": "", "top": "40"}]
+        jobs, _ = batch.renders(f, lambda j: ([{"start": 100, "end": 135}], 900), done=[(0.0, 300.0)], rnd=1, regression=False)
+        tiles = [j for j in jobs if "g" in j["tag"].split("-")[-1]]
+        self.assertGreater(len(tiles), 8)
+        self.assertTrue(all(float(j["render_start"]) >= 280 for j in tiles))
+        self.assertGreaterEqual(max(float(j["render_end"]) for j in tiles), 880)
+        none, _ = batch.renders(f, lambda j: ([], 900), done=[(0.0, 900.0)], rnd=1, regression=False)
+        self.assertEqual(none, [])
+        zero, _ = batch.renders(f, lambda j: ([{"start": 100, "end": 135}], 900), done=[(0.0, 300.0)], rnd=0, regression=False)
+        self.assertFalse([j for j in zero if "g" in j["tag"].split("-")[-1]])

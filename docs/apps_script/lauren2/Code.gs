@@ -35,8 +35,17 @@ function inPool_(id) {
 }
 function videos_() {
   var out = [], it = pool_().getFiles();
-  while (it.hasNext()) { var f = it.next(); if (String(f.getMimeType()).indexOf('video/') === 0) out.push(f); }
+  while (it.hasNext()) { var f = it.next(); if (String(f.getMimeType()).indexOf('video/') === 0 && !/\.pv\.mp4$/i.test(f.getName())) out.push(f); }
   return out;
+}
+function pvMap_() {                                       // small preview copies (name.pv.mp4): what the page plays, so a slow connection loads fast
+  var m = {}, it = pool_().getFiles();
+  while (it.hasNext()) { var f = it.next(), n = f.getName(); if (/\.pv\.mp4$/i.test(n)) m[n.replace(/\.pv\.mp4$/i, '')] = f.getId(); }
+  return m;
+}
+function trashPv_(f) {
+  var it = pool_().getFilesByName(f.getName().replace(/\.[^.]+$/, '') + '.pv.mp4');
+  while (it.hasNext()) it.next().setTrashed(true);
 }
 function lastPostMs_() {                                  // real post time: newest POSTED row's column E (written by the engine)
   var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(REVIEW), best = 0;
@@ -103,7 +112,7 @@ function getState() {
   if (appr) {
     var rv = reviewRow_(appr);
     if (rv && rv.state === 'POSTED' && LINK_RE.test(rv.link)) {                // the engine posted it: the link is in the Review tab
-      try { DriveApp.getFileById(appr).setTrashed(true); } catch (e) {}
+      try { var af = DriveApp.getFileById(appr); trashPv_(af); af.setTrashed(true); } catch (e) {}
       p.setProperty('LAST_LINK', rv.link); p.deleteProperty('APPROVED_ID');
       var pt = (rv.time && !isNaN(rv.time)) ? rv.time : now;
       p.setProperty('LAST_POST', String(pt)); p.setProperty('NEXT_OK', String(pt + GAP_MS));
@@ -117,7 +126,7 @@ function getState() {
   var last = p.getProperty('LAST_LINK');
   if (last) return {phase: 'link', link: last, clips: [], now: now, unlock: unlock};
   if (appr) return {phase: 'waiting', clips: [], now: now, unlock: unlock};
-  var files = videos_(), shown = [], hidden = 0, fresh = [], lastPost = num_('LAST_POST');
+  var files = videos_(), shown = [], hidden = 0, fresh = [], lastPost = num_('LAST_POST'), pvm = pvMap_();
   var anyShown = files.some(function (f) { return f.getDescription() === 'shown'; });
   if (!(open && !anyShown) && (open || anyShown)) {     // a round is on: clips that just arrived join it right away
     files.forEach(function (f) { if ((f.getDescription() || '') === '') f.setDescription('shown'); });
@@ -136,9 +145,9 @@ function getState() {
   });
   fresh.sort(function (a, b) { return b.ts - a.ts; });
   shown.sort(function (a, b) { return b.ts - a.ts; });
-  return {phase: shown.length ? 'list' : 'idle', clips: shown.map(function (c) { return {id: c.id, name: c.name}; }),
+  return {phase: shown.length ? 'list' : 'idle', clips: shown.map(function (c) { return {id: c.id, name: c.name, pv: pvm[c.name] || ''}; }),
           open: open, unlock: unlock, now: now, saved: hidden,
-          preview: (shown.length || open) ? [] : fresh.map(function (c) { return {id: c.id, name: c.name}; })};   // new clips: watch only until the timer ends
+          preview: (shown.length || open) ? [] : fresh.map(function (c) { return {id: c.id, name: c.name, pv: pvm[c.name] || ''}; })};   // new clips: watch only until the timer ends
 }
 
 function decide(id, action) {
@@ -147,7 +156,7 @@ function decide(id, action) {
     if (st.phase !== 'list') return {ok: false, message: 'Nothing to decide right now.', state: st};
     var f = inPool_(id);
     if (f.getDescription() !== 'shown') return {ok: false, message: 'That clip already has a decision.', state: getState()};
-    if (action === 'delete') f.setTrashed(true);
+    if (action === 'delete') { trashPv_(f); f.setTrashed(true); }
     else if (action === 'keep') f.setDescription('held:' + Date.now());
     else if (action === 'approve') {
       if (!st.open) return {ok: false, message: 'Approve is not open yet.', state: st};

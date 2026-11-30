@@ -32,11 +32,11 @@ class Plan(unittest.TestCase):
         self.assertEqual(batch.window(0, 30, 37.66), (0, 37.6))
 
     def test_jobs(self):
-        cands = [{"start": 100, "end": 135}] * 7
+        cands = [{"start": 100 + 80 * i, "end": 135 + 80 * i} for i in range(3)]   # three different moments (same moment twice is now one window)
         jobs, skipped = batch.renders(self.finds, lambda f: (None, None) if f["tag"] == "c6" else
                                       ([], 20) if f["tag"] == "c7" else (cands, 600))
         self.assertEqual(jobs[0], batch.REGRESSION)
-        self.assertEqual(len(jobs), 1 + 8 * 5 + 6 * 2)
+        self.assertEqual(len(jobs), 1 + 8 * 3 + 6 * 2 - 1)   # one window of the short section 3000-3172 runs into its neighbour: the same moment, so it is dropped
         self.assertEqual(len({j["tag"] for j in jobs}), len(jobs))
         self.assertTrue(all(j["dense_cut"] for j in jobs if j["tag"].startswith("s")))
         self.assertEqual([(s["tag"], s["result"]) for s in skipped], [("c6", "CRASH"), ("c7", "SKIP")])
@@ -115,3 +115,11 @@ class Rounds(unittest.TestCase):
         self.assertNotIn("regression", tags)
         self.assertEqual(len(jobs), 1)                   # first is done, third overlaps the second
         self.assertTrue(tags[0].startswith("s0-r1"))
+
+
+class NoSameMoment(unittest.TestCase):
+    def test_close_candidates_and_done_windows_are_one_moment(self):
+        f = [{"tag": "s0", "kind": "stream", "url": "u", "start_sec": "0", "end_sec": "900", "cam_rect": "", "top": "5"}]
+        cands = [{"start": 100, "end": 135}, {"start": 112, "end": 147}, {"start": 400, "end": 435}]
+        jobs, _ = batch.renders(f, lambda j: (cands, 900), done=[(350.0, 480.0)])
+        self.assertEqual([j["render_start"] for j in jobs if "render_start" in j and j["tag"] != "regression"], ["86"])

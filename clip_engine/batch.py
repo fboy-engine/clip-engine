@@ -85,6 +85,14 @@ def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md") +
     return out
 
 
+def soft_fail(r):
+    """Rendered but refused only on loudness / ending / captions: it goes to the page marked, so it counts as done too."""
+    if r.get("result") != "FAIL" or not r.get("artifact") or "GRADE: FAIL" not in (r.get("grade") or ""):
+        return False
+    names = re.findall(r"FAIL\s+([^:]+):", r.get("gate") or "")
+    return bool(names) and all(n.strip().lower().startswith(("loudness", "ending", "caption")) for n in names)
+
+
 def passed_clips():
     return {w for w in (_json(PASS_FILE) or []) if isinstance(w, str)}
 
@@ -117,7 +125,7 @@ def renders(find_jobs, load, done=None, rnd=0):
             a, b = window(c["start"], c["end"], dur)
             if f["kind"] == "stream":
                 off = float(f["start_sec"])
-                if n >= TOP or _overlaps(off + a, off + b, seen if rnd else []) or (rnd and _overlaps(off + a, off + b, picked)):
+                if n >= TOP or _overlaps(off + a, off + b, seen) or _overlaps(off + a, off + b, picked):
                     continue                          # already rendered in an earlier round, or enough for this section
                 picked.append((off + a, off + b))
                 n += 1
@@ -323,7 +331,7 @@ def main(argv=None):
             json.dump(old + [list(w) for w in new if list(w) not in old], f)
         got = []
         for r in (_json(os.path.join(a.out, "results.json")) or {}).get("results", []):
-            if r.get("result") != "PASS":
+            if r.get("result") != "PASS" and not soft_fail(r):
                 continue
             m = _WIN.search(r.get("source", ""))
             if m:

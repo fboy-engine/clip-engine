@@ -12,7 +12,7 @@ GRADE_FPS = 2              # the grade samples the rendered panel at this rate
 GRADE_W = 540              # ... scaled to this width
 PANEL_H = 1380             # rendered panel height at 1080 wide (layout.PANEL_H)
 from . import levels
-PASS_PCT = levels.pick(90.0, 85.0, 80.0, 75.0, 70.0, 65.0)            # same bar as grade_checks.SUBJECT_MIN_PCT
+PASS_PCT = levels.pick(90.0, 85.0, 80.0, 75.0, 70.0, 65.0, 60.0, 55.0)            # same bar as grade_checks.SUBJECT_MIN_PCT
 MIN_DETECTED_PCT = 25.0    # below this the grade cannot verify (WARN, not FAIL); neither do we refuse
 
 

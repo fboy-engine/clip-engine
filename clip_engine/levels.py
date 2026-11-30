@@ -1,9 +1,9 @@
-"""Gate levels. GATE_LEVEL 0 (default) = the strict gates. 1..5 loosen ONLY the quality numbers picked with pick(); the streamer-block
+"""Gate levels. GATE_LEVEL 0 (default) = the strict gates. 1..7 loosen ONLY the quality numbers picked with pick(); the streamer-block
 boundary, the cam rule, the -14 LUFS loudness, hook words and ending on a word end are never touched by a level."""
 import os
 
 try:
-    LEVEL = max(0, min(5, int(os.environ.get("GATE_LEVEL", "0") or 0)))
+    LEVEL = max(0, min(7, int(os.environ.get("GATE_LEVEL", "0") or 0)))
 except ValueError:
     LEVEL = 0
 

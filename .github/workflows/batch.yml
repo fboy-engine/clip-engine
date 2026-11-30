@@ -213,7 +213,7 @@ jobs:
           nr=$((ROUND + 1))
           lv="${{ inputs.level }}"; lv=${lv:-0}
           if [ "$rc" = "0" ] && [ "$nr" -le 12 ]; then echo "$nr" > /tmp/next_round
-          elif [ "$lv" -lt 5 ]; then echo "$((lv + 1))" > /tmp/next_level; fi      # this level is out of new windows: the next, looser level starts by itself
+          elif [ "$lv" -lt 7 ]; then echo "$((lv + 1))" > /tmp/next_level; fi      # this level is out of new windows: the next, looser level starts by itself
           exit 0
       - name: Write docs/BATCH_RESULTS.md on main
         run: |

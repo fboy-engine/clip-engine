@@ -41,16 +41,20 @@ function render(s,force){
     upd();tick=setInterval(upd,1000);
     if(s.saved)app.appendChild(el('div','msg',s.saved+' saved for the next round'));
     pv.forEach(function(c){var card=el('div','card'),n=el('div','name');n.appendChild(el('span',null,c.name+' (new)'));card.appendChild(n);
-      var v=el('div','vid');loadVideo(c.pv||c.id,v);card.appendChild(v);app.appendChild(card)});return}
+      var v=el('div','vid');loadVideo(c.pv||c.id,v);card.appendChild(v);dlLink(c,card);app.appendChild(card)});return}
   s.clips.forEach(function(c){
     var card=el('div','card'),n=el('div','name');var lv=/-L(\d)(-LOOK)?$/.exec(c.name);n.appendChild(el('span',null,c.name.replace(/-LOOK$/,'').replace(/-L\d$/,'')));if(lv){var lb=el('span',null,'  level '+lv[1]);lb.style.color='#8ab4ff';n.appendChild(lb)}if(/-LOOK$/.test(c.name)){var bg=el('span',null,'  needs a look');bg.style.color='#f5c542';n.appendChild(bg)}card.appendChild(n);
-    var v=el('div','vid');loadVideo(c.pv||c.id,v);card.appendChild(v);
+    var v=el('div','vid');loadVideo(c.pv||c.id,v);card.appendChild(v);dlLink(c,card);
     var r=el('div','row');
     if(s.open)r.appendChild(btn('Approve','ok',c,'approve','Tap again to approve'));
     r.appendChild(btn('Keep','keep',c,'keep'));
     r.appendChild(btn('Delete','del',c,'delete','Tap again to delete'));
     card.appendChild(r);app.appendChild(card)})
 }
+function dlLink(c,card){      // saves the small PREVIEW file only (never the original); shown only when the clip has a preview
+  if(!c.pv)return;var a=document.createElement('a');a.textContent='\u2B07 Download preview';
+  a.href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(c.pv);a.target='_blank';a.rel='noopener';
+  a.style.cssText='display:inline-block;margin:4px 0 6px;font-size:12px;color:#8ab4ff;text-decoration:underline';card.appendChild(a)}
 var blobs={},idleM=null;
 function loadVideo(id,box){      // nothing downloads until the clip is tapped, so a slow connection serves one clip at a time
   if(blobs[id]){loadVideoNow(id,box);return}

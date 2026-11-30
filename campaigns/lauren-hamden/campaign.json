@@ -26,6 +26,8 @@
     "composio": "COMPOSIO_API_KEY",
     "gemini": "GEMINI_API_KEY"
   },
+  "use_shorts": false,
+  "regression": false,
   "sources": [
     {"n": 1, "kind": "clip", "url": "https://m.twitch.tv/laurenhamdenn/clip/GoldenSincereHamburgerHeyGuys-Zo31y1z1tLdwRScS"},
     {"n": 3, "kind": "clip", "url": "https://m.twitch.tv/laurenhamdenn/clip/MuddyTardyClipzFeelsBadMan-Qb1_guoZe76pMLRY"},

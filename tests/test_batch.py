@@ -17,7 +17,9 @@ def read(*p):
 
 class Plan(unittest.TestCase):
     def setUp(self):
-        self.finds = batch.finds(json.loads(read(*batch.CAMPAIGN.split("/"))))
+        camp = json.loads(read(*batch.CAMPAIGN.split("/")))
+        camp.pop("use_shorts", None)            # these tests cover the shorts too; the real campaign has them switched off
+        self.finds = batch.finds(camp)
 
     def test_every_section_and_every_clip_is_searched(self):
         self.assertEqual([f["tag"] for f in self.finds],
@@ -123,3 +125,11 @@ class NoSameMoment(unittest.TestCase):
         cands = [{"start": 100, "end": 135}, {"start": 112, "end": 147}, {"start": 400, "end": 435}]
         jobs, _ = batch.renders(f, lambda j: (cands, 900), done=[(350.0, 480.0)])
         self.assertEqual([j["render_start"] for j in jobs if "render_start" in j and j["tag"] != "regression"], ["86"])
+
+
+class StreamOnly(unittest.TestCase):
+    def test_shorts_and_regression_can_be_switched_off(self):
+        camp = {"use_shorts": False, "sources": [{"n": 1, "kind": "clip", "url": "u"}]}
+        self.assertEqual([f["kind"] for f in batch.finds(camp)], ["stream"] * len(batch.SECTIONS))
+        jobs, _ = batch.renders([], lambda f: (None, None), regression=False)
+        self.assertEqual(jobs, [])

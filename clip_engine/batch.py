@@ -33,7 +33,7 @@ def finds(campaign, rnd=None):
     rnd = _round() if rnd is None else rnd
     jobs = [{"tag": f"s{a}", "kind": "stream", "url": VOD, "start_sec": str(a), "end_sec": str(b), "cam_rect": "",
              "top": str(TOP if rnd == 0 else 30 + 10 * rnd)} for a, b in SECTIONS]
-    if rnd:
+    if rnd or campaign.get("use_shorts") is False:
         return jobs                                   # short clips and the regression window are round 0 only
     jobs += [{"tag": f"c{s['n']}", "kind": "clip", "url": s["url"], "start_sec": "0", "end_sec": "0",
               "cam_rect": s.get("cam_rect", ""), "top": str(TOP)}
@@ -111,9 +111,9 @@ def _same(a, b, wins):
     return _overlaps(a, b, wins) or any(c - NEAR_S <= mid <= d + NEAR_S for c, d in wins)
 
 
-def renders(find_jobs, load, done=None, rnd=0):
+def renders(find_jobs, load, done=None, rnd=0, regression=True):
     """load(job) -> (candidates best first or None, file duration or None). Returns (render jobs, skipped rows)."""
-    jobs, skipped = ([dict(REGRESSION)] if not rnd else []), []
+    jobs, skipped = ([dict(REGRESSION)] if regression and not rnd else []), []
     seen = list(done or [])
     picked = []
     for f in find_jobs:
@@ -321,7 +321,7 @@ def main(argv=None):
             if pr.get("duration") and pr["duration"] < 25:
                 return [], pr["duration"]
             return None, pr.get("duration")
-        jobs, skipped = renders(finds(campaign), load, done_windows(), _round())
+        jobs, skipped = renders(finds(campaign), load, done_windows(), _round(), campaign.get("regression", True))
         with open(a.plan, "w") as f:
             json.dump({"jobs": jobs, "skipped": skipped}, f, indent=1)
         _output("matrix", jobs)
@@ -351,6 +351,16 @@ def main(argv=None):
             have = _json(PASS_FILE) or []
             with open(PASS_FILE, "w") as f:
                 json.dump(have + [g for g in got if g not in have], f)
+        wins = sorted((float(c), float(d)) for c, d in (_json(DONE_FILE) or []) + (_json(PASS_FILE) or []) if not isinstance(c, str))
+        cov, end = 0.0, 0.0
+        for c, d in wins:                                 # share of the whole stream that some window already covered
+            cov += max(0.0, d - max(c, end))
+            end = max(end, d)
+        msg = f"COVERAGE {100 * cov / VOD_LEN:.0f}% of the stream has been looked at by this level ({len(wins)} windows)"
+        print(msg)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                f.write("\n" + msg + "\n")
         print("NEXT_ROUND", "yes" if new else "no", len(new))
         return 0 if new else 3
     plan = _json(a.plan)

@@ -98,6 +98,7 @@ function syncPool() {
         if (done.indexOf(a.id) >= 0 || !/\.mp4$/i.test(a.name)) continue;
         var res = UrlFetchApp.fetch(a.browser_download_url, {muteHttpExceptions: true});
         if (res.getResponseCode() !== 200) continue;
+        if (/\.pv\.mp4$/i.test(a.name)) { var old = pool_().getFilesByName(a.name); while (old.hasNext()) old.next().setTrashed(true); }   // a remade preview replaces the earlier one
         pool_().createFile(res.getBlob().setName(a.name).setContentType('video/mp4'));
         done.push(a.id); n++;
       }

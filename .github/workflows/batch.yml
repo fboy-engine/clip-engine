@@ -148,6 +148,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BATCH_LEVEL: ${{ inputs.level }}
         run: python3 -m clip_engine.batch summary
+      - name: Install ffmpeg (for the small preview copies)
+        continue-on-error: true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Move passing clips to the pool (GitHub release "pool", copied into Drive by the review page)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -173,8 +176,12 @@ jobs:
               name = "%s%s.mp4" % (r["artifact"], "-LOOK" if soft else "")
               os.replace(fs[-1], name)
               pv = name[:-4] + ".pv.mp4"      # small copy for the review page only; the full clip is what gets posted
-              if subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", name, "-vf", "scale=240:-2", "-r", "12", "-c:v", "libx264",
-                                 "-preset", "veryfast", "-crf", "40", "-c:a", "aac", "-b:a", "24k", "-ac", "1", "-movflags", "+faststart", pv]).returncode == 0:
+              try:
+                  ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", name, "-vf", "scale=240:-2", "-r", "12", "-c:v", "libx264",
+                                 "-preset", "veryfast", "-crf", "40", "-c:a", "aac", "-b:a", "24k", "-ac", "1", "-movflags", "+faststart", pv]).returncode == 0
+              except OSError:
+                  ok = False                # no ffmpeg: the clip is pooled anyway, the backup job makes its preview later
+              if ok:
                   subprocess.run(["gh", "release", "upload", "pool", pv, "--clobber"], check=False)
               subprocess.run(["gh", "release", "upload", "pool", name, "--clobber"], check=False)
               print("pooled", name)

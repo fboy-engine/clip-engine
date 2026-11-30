@@ -10,4 +10,5 @@ class Levels(unittest.TestCase):
     def test_levels_only_loosen_quality_numbers(self):
         self.assertEqual(self.run_py("0"), ["0.8", "78.0", "90.0"])
         self.assertEqual(self.run_py("3"), ["0.55", "60.0", "75.0"])
-        self.assertEqual(self.run_py("9"), ["0.55", "60.0", "75.0"])
+        self.assertEqual(self.run_py("5"), ["0.45", "50.0", "65.0"])
+        self.assertEqual(self.run_py("9"), ["0.45", "50.0", "65.0"])

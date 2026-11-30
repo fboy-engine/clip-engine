@@ -102,6 +102,15 @@ def _overlaps(a, b, wins):
     return any(min(b, d) - max(a, c) > 0.4 * (b - a) for c, d in wins)
 
 
+NEAR_S = 20.0           # a window whose middle lies this close to a done window is the same scene, not a new one
+
+
+def _same(a, b, wins):
+    """Same moment: mostly overlapping a done window, or its middle within NEAR_S seconds of one (a neighbour showing the same scene)."""
+    mid = (a + b) / 2
+    return _overlaps(a, b, wins) or any(c - NEAR_S <= mid <= d + NEAR_S for c, d in wins)
+
+
 def renders(find_jobs, load, done=None, rnd=0):
     """load(job) -> (candidates best first or None, file duration or None). Returns (render jobs, skipped rows)."""
     jobs, skipped = ([dict(REGRESSION)] if not rnd else []), []
@@ -125,7 +134,7 @@ def renders(find_jobs, load, done=None, rnd=0):
             a, b = window(c["start"], c["end"], dur)
             if f["kind"] == "stream":
                 off = float(f["start_sec"])
-                if n >= TOP or _overlaps(off + a, off + b, seen) or _overlaps(off + a, off + b, picked):
+                if n >= TOP or _same(off + a, off + b, seen) or _same(off + a, off + b, picked):
                     continue                          # already rendered in an earlier round, or enough for this section
                 picked.append((off + a, off + b))
                 n += 1

@@ -240,7 +240,7 @@ def check_cam_quality(m):
 
 
 from . import levels
-SUBJECT_MIN_PCT = levels.pick(90.0, 85.0, 80.0, 75.0)   # was 95: a few frames off the character do not make a bad clip
+SUBJECT_MIN_PCT = levels.pick(90.0, 85.0, 80.0, 75.0, 70.0, 65.0)   # was 95: a few frames off the character do not make a bad clip
 
 
 def check_subject(m):

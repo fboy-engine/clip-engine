@@ -111,7 +111,7 @@ def _same(a, b, wins):
     return _overlaps(a, b, wins) or any(c - NEAR_S <= mid <= d + NEAR_S for c, d in wins)
 
 
-def _gaps(lo, hi, wins, min_gap=40.0):
+def _gaps(lo, hi, wins, min_gap=20.0):
     """Stretches of [lo, hi] that no window covers (and that are long enough to hold a moment)."""
     cur, out = lo, []
     for c, d in sorted(w for w in wins if w[1] > lo and w[0] < hi):

@@ -43,3 +43,10 @@ jobs:
                   try: os.remove(f)
                   except OSError: pass
           PY
+      - name: Update the pool index
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${GITHUB_REPOSITORY}/releases/tags/pool --jq '[.assets[] | select(.name | endswith(".mp4")) | {id, name, created_at, browser_download_url}]' > pool-index.json
+          gh release upload pool pool-index.json -R "$GITHUB_REPOSITORY" --clobber

@@ -193,6 +193,13 @@ jobs:
               if datetime.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ") < cut:
                   subprocess.run("gh api -X DELETE repos/${GITHUB_REPOSITORY}/releases/assets/%s" % i, shell=True)
           PY
+      - name: Update the pool index (a plain download file the review page falls back on if GitHub's API refuses it)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${GITHUB_REPOSITORY}/releases/tags/pool --jq '[.assets[] | select(.name | endswith(".mp4")) | {id, name, created_at, browser_download_url}]' > pool-index.json
+          gh release upload pool pool-index.json --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: batch-results

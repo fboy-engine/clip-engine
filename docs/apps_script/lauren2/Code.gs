@@ -83,29 +83,52 @@ function withLock_(fn) {
   try { return fn(); } finally { l.releaseLock(); }
 }
 
-/** Copy new passing clips from the GitHub release "pool" into ClipPool (called by the page every few minutes). */
+/** Pool listing: GitHub's API first; if it refuses (shared Google addresses hit its limit), the plain download file pool-index.json. */
+function listAssets_(log) {
+  var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/releases/tags/pool', {muteHttpExceptions: true, headers: {Accept: 'application/vnd.github+json'}});
+  log.api = r.getResponseCode();
+  if (log.api === 200) return JSON.parse(r.getContentText()).assets || [];
+  var m = UrlFetchApp.fetch('https://github.com/' + REPO + '/releases/download/pool/pool-index.json', {muteHttpExceptions: true, followRedirects: true});
+  log.index = m.getResponseCode();
+  return m.getResponseCode() === 200 ? JSON.parse(m.getContentText()) : null;
+}
+
+/** Copy new passing clips from the GitHub release "pool" into the pool folder. Runs from the page and from a timer (installSync). Progress is saved after every file and every error is kept (see syncStatus). */
 function syncPool() {
   return withLock_(function () {
-    var p = props_(), n = 0;
+    var p = props_(), n = 0, log = {t: new Date().toISOString(), added: 0, errors: []};
     try {
-      var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/releases/tags/pool', {muteHttpExceptions: true, headers: {Accept: 'application/vnd.github+json'}});
-      if (r.getResponseCode() !== 200) return {ok: true, added: 0};
-      var assets = (JSON.parse(r.getContentText()).assets || []).sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; });
-      var done = JSON.parse(p.getProperty('IMPORTED') || '[]');
-      var t0 = Date.now();
-      for (var i = 0; i < assets.length && n < 40 && Date.now() - t0 < 200000; i++) {
-        var a = assets[i];
-        if (done.indexOf(a.id) >= 0 || !/\.mp4$/i.test(a.name)) continue;
-        var res = UrlFetchApp.fetch(a.browser_download_url, {muteHttpExceptions: true});
-        if (res.getResponseCode() !== 200) continue;
-        if (/\.pv\.mp4$/i.test(a.name)) { var old = pool_().getFilesByName(a.name); while (old.hasNext()) old.next().setTrashed(true); }   // a remade preview replaces the earlier one
-        pool_().createFile(res.getBlob().setName(a.name).setContentType('video/mp4'));
-        done.push(a.id); n++;
+      var assets = listAssets_(log);
+      if (!assets) log.err = 'could not list the pool';
+      else {
+        assets.sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; });
+        var done = JSON.parse(p.getProperty('IMPORTED') || '[]'), t0 = Date.now();
+        for (var i = 0; i < assets.length && n < 40 && Date.now() - t0 < 200000; i++) {
+          var a = assets[i];
+          if (done.indexOf(a.id) >= 0 || !/\.mp4$/i.test(a.name)) continue;
+          try {
+            var res = UrlFetchApp.fetch(a.browser_download_url, {muteHttpExceptions: true});
+            if (res.getResponseCode() !== 200) { log.errors.push(a.name + ' http ' + res.getResponseCode()); continue; }
+            if (/\.pv\.mp4$/i.test(a.name)) { var old = pool_().getFilesByName(a.name); while (old.hasNext()) old.next().setTrashed(true); }   // a remade preview replaces the earlier one
+            pool_().createFile(res.getBlob().setName(a.name).setContentType('video/mp4'));
+            done.push(a.id); n++;
+            p.setProperty('IMPORTED', JSON.stringify(done.slice(-400)));
+          } catch (e) { log.errors.push(a.name + ': ' + e); }
+        }
       }
-      p.setProperty('IMPORTED', JSON.stringify(done.slice(-400)));
-    } catch (e) {}
+    } catch (e) { log.err = String(e); }
+    log.added = n; log.errors = log.errors.slice(0, 5);
+    p.setProperty('SYNC_LAST', JSON.stringify(log));
     return {ok: true, added: n};
   });
+}
+function syncStatus() { return props_().getProperty('SYNC_LAST') || 'never ran'; }
+/** Run once: makes syncPool run by itself every 5 minutes, even when the page is closed. */
+function installSync() {
+  var ts = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < ts.length; i++) if (ts[i].getHandlerFunction() === 'syncPool') return 'already installed';
+  ScriptApp.newTrigger('syncPool').timeBased().everyMinutes(5).create();
+  return 'installed';
 }
 
 function getState() {

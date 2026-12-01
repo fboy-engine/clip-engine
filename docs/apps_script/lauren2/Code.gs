@@ -158,7 +158,7 @@ function getState() {
   if (open && !anyShown) {   // new round: bring in new + kept clips
     files.forEach(function (f) {
       var d = f.getDescription() || '', h = heldTs_(d);
-      if (d === '' || (h >= 0 && h < lastPost)) f.setDescription('shown');
+      if (d === '' || h >= 0) f.setDescription('shown');   // timer is up: new clips and every kept clip come back
     });
   }
   files.forEach(function (f) {

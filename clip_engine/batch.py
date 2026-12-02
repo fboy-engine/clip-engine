@@ -15,6 +15,14 @@ import urllib.request
 VOD = "https://m.twitch.tv/videos/2934045907"
 VOD_LEN = 3772
 SECTIONS = [(0, 600), (600, 1200), (1200, 1800), (1800, 2400), (2100, 2700), (2400, 3000), (3000, 3600), (3172, VOD_LEN)]
+SRC = os.environ.get("BATCH_SRC", "").strip()      # another stream of the same campaign: its own sections, records and results
+if SRC:
+    VOD = f"https://m.twitch.tv/videos/{SRC}"
+    VOD_LEN = int(os.environ.get("BATCH_LEN") or 0)
+    if VOD_LEN < 60:
+        raise SystemExit("BATCH_SRC needs BATCH_LEN (the stream length in seconds)")
+    SECTIONS = [(a, min(a + 600, VOD_LEN)) for a in range(0, VOD_LEN, 600)]      # the whole stream, 10 min at a time
+SSUF = f"_v{SRC}" if SRC else ""
 CAMPAIGN = "campaigns/lauren-hamden/campaign.json"
 PAD, MIN_WINDOW, TOP = 14, 54, 5
 REGRESSION = {"tag": "regression", "source": "stream 2465-2519 s (known passing window)", "url": VOD,
@@ -61,12 +69,12 @@ def _num(x):
 REDO = os.environ.get("BATCH_REDO") == "1"      # redo round: try the earlier misses again under the looser gates, never a passed window
 LEVEL = int(os.environ.get("BATCH_LEVEL", "0") or 0)    # gate level of this chain (0 = strict); its clips are tagged -L<n>
 LSUF = f"_L{LEVEL}" if LEVEL else ""
-DONE_FILE = f"campaigns/lauren-hamden/batch_done{'_redo' if REDO else ''}{LSUF}.json"
-PASS_FILE = "campaigns/lauren-hamden/batch_pass.json"    # every window / short that PASSED at any level: later levels never redo them
+DONE_FILE = f"campaigns/lauren-hamden/batch_done{SSUF}{'_redo' if REDO else ''}{LSUF}.json"
+PASS_FILE = f"campaigns/lauren-hamden/batch_pass{SSUF}.json"    # every window / short that PASSED at any level: later levels never redo them
 _WIN = re.compile(r"stream (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?) s")
 
 
-def done_windows(paths=("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md") + ((f"docs/BATCH_RESULTS{LSUF}.md",) if LEVEL else ())):
+def done_windows(paths=(() if SRC else ("docs/BATCH_RESULTS.md", "docs/BATCH_RESULTS_run1.md")) + ((f"docs/BATCH_RESULTS{SSUF}{LSUF}.md",) if LEVEL or SRC else ())):
     """Absolute stream windows already rendered (earlier batches), so a later round never repeats one."""
     out = []
     for pth in paths:

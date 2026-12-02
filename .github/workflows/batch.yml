@@ -26,10 +26,21 @@ on:
         description: "Round number. 0 = first batch; each finished round starts the next one by itself"
         type: string
         default: "0"
+      src:
+        description: "Another stream of this campaign: the Twitch video id (empty = the first stream). It has its own records and results"
+        type: string
+        default: ""
+      len:
+        description: "Length of that stream in seconds (needed with src)"
+        type: string
+        default: ""
+env:
+  BATCH_SRC: ${{ inputs.src }}
+  BATCH_LEN: ${{ inputs.len }}
 permissions:
   contents: read
 concurrency:
-  group: clip-engine-batch-L${{ inputs.level }}
+  group: clip-engine-batch-${{ inputs.src || 'v1' }}-L${{ inputs.level }}
   cancel-in-progress: false
 jobs:
   prepare:
@@ -225,7 +236,7 @@ jobs:
       - name: Write docs/BATCH_RESULTS.md on main
         run: |
           if [ "$(cat /tmp/next_rc 2>/dev/null)" = "3" ]; then echo "empty round: keep the earlier results file"; exit 0; fi
-          SUF=""; [ "${{ inputs.level }}" != "0" ] && [ -n "${{ inputs.level }}" ] && SUF="_L${{ inputs.level }}"
+          SUF=""; [ -n "${{ inputs.src }}" ] && SUF="_v${{ inputs.src }}"; [ "${{ inputs.level }}" != "0" ] && [ -n "${{ inputs.level }}" ] && SUF="${SUF}_L${{ inputs.level }}"
           cp batch_out/RESULTS.md /tmp/BATCH_RESULTS.md
           rm -rf arts batch_out plan.json
           git config user.name "fboy-engine"
@@ -249,9 +260,9 @@ jobs:
           BATCH_LEVEL: ${{ inputs.level }}
         run: |
           if [ -f /tmp/next_round ]; then
-            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" -f level="${{ inputs.level }}" && echo "next round started"
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" -f level="${{ inputs.level }}" -f src="$BATCH_SRC" -f len="$BATCH_LEN" && echo "next round started"
           elif [ -f /tmp/next_level ]; then
-            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round=0 -f redo="$BATCH_REDO" -f level="$(cat /tmp/next_level)" && echo "next level started"
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round=0 -f redo="$BATCH_REDO" -f level="$(cat /tmp/next_level)" -f src="$BATCH_SRC" -f len="$BATCH_LEN" && echo "next level started"
           else
             echo "last level done: chain ends here"
           fi

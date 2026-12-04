@@ -198,7 +198,7 @@ jobs:
               subprocess.run(["gh", "release", "upload", "pool", name, "--clobber"], check=False)
               print("pooled", name)
           out = subprocess.run("gh api repos/${GITHUB_REPOSITORY}/releases/tags/pool --jq '.assets[] | [.id,.created_at] | @tsv'", shell=True, capture_output=True, text=True).stdout
-          cut = datetime.datetime.utcnow() - datetime.timedelta(days=3)
+          cut = datetime.datetime.utcnow() - datetime.timedelta(days=30)      # a clip may wait for your approval for days; it must stay postable
           for line in out.splitlines():
               i, t = line.split("\t")
               if datetime.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ") < cut:

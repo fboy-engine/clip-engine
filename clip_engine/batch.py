@@ -41,10 +41,22 @@ def _round():
 
 
 def pick_window(p, level, duration=None):
-    """The window for one pick at one level. Each level reshapes it (wider, earlier, later) so a cut-planner miss gets a different cut space.
-    Variants only change where the planner may look; every gate and boundary still applies to the result."""
+    """The window for one pick at one level. Each level reshapes it so a cut-planner miss gets a different cut space.
+    A pick with "exact": true starts AT the given second (never earlier) and only grows later / shifts later per level, capped at "cap";
+    otherwise it is padded both sides. Variants only change where the planner may look; every gate and boundary still applies."""
     a, b = float(p["start"]), float(p["end"])
-    pad, minw, shift = [(14, 54, 0), (24, 90, 0), (14, 60, -8), (14, 60, 8), (30, 110, 0), (20, 80, -15), (20, 80, 15), (40, 130, 0)][level % 8]
+    lv = level % 8
+    if p.get("exact"):
+        length = [70, 90, 70, 110, 80, 120, 90, 130][lv]
+        shift = [0, 0, 4, 0, 8, 0, 12, 0][lv]
+        a = a + shift
+        b = a + length
+        if p.get("cap"):
+            b = min(b, float(p["cap"]))
+        if duration and b > duration:
+            b = duration
+        return int(a), int(b * 10) / 10
+    pad, minw, shift = [(14, 54, 0), (24, 90, 0), (14, 60, -8), (14, 60, 8), (30, 110, 0), (20, 80, -15), (20, 80, 15), (40, 130, 0)][lv]
     a, b = a - pad + shift, b + pad + shift
     if b - a < minw:
         e = (minw - (b - a)) / 2

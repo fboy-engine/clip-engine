@@ -34,13 +34,18 @@ on:
         description: "Length of that stream in seconds (needed with src)"
         type: string
         default: ""
+      picks:
+        description: "1 = picks mode: render only the scenes listed in the picks file, levels 0-7, each stops at its first pass"
+        type: string
+        default: ""
 env:
+  BATCH_PICKS: ${{ inputs.picks == '1' && '1' || '' }}
   BATCH_SRC: ${{ inputs.src }}
   BATCH_LEN: ${{ inputs.len }}
 permissions:
   contents: read
 concurrency:
-  group: clip-engine-batch-${{ inputs.src || 'v1' }}-L${{ inputs.level }}
+  group: clip-engine-batch-${{ inputs.src || 'v1' }}${{ inputs.picks == '1' && '-picks' || '' }}-L${{ inputs.level }}
   cancel-in-progress: false
 jobs:
   prepare:
@@ -231,12 +236,13 @@ jobs:
           nr=$((ROUND + 1))
           lv="${{ inputs.level }}"; lv=${lv:-0}
           if [ "$rc" = "0" ] && [ "$nr" -le 12 ]; then echo "$nr" > /tmp/next_round
+          elif [ "$rc" = "4" ]; then echo "all picks passed"
           elif [ "$lv" -lt 7 ]; then echo "$((lv + 1))" > /tmp/next_level; fi      # this level is out of new windows: the next, looser level starts by itself
           exit 0
       - name: Write docs/BATCH_RESULTS.md on main
         run: |
-          if [ "$(cat /tmp/next_rc 2>/dev/null)" = "3" ]; then echo "empty round: keep the earlier results file"; exit 0; fi
-          SUF=""; [ -n "${{ inputs.src }}" ] && SUF="_v${{ inputs.src }}"; [ "${{ inputs.level }}" != "0" ] && [ -n "${{ inputs.level }}" ] && SUF="${SUF}_L${{ inputs.level }}"
+          if [ "$(cat /tmp/next_rc 2>/dev/null)" = "3" ] && [ -z "${{ inputs.picks }}" ]; then echo "empty round: keep the earlier results file"; exit 0; fi
+          SUF=""; [ -n "${{ inputs.picks }}" ] && SUF="_picks"; [ -n "${{ inputs.src }}" ] && SUF="${SUF}_v${{ inputs.src }}"; [ "${{ inputs.level }}" != "0" ] && [ -n "${{ inputs.level }}" ] && SUF="${SUF}_L${{ inputs.level }}"
           cp batch_out/RESULTS.md /tmp/BATCH_RESULTS.md
           rm -rf arts batch_out plan.json
           git config user.name "fboy-engine"
@@ -262,7 +268,7 @@ jobs:
           if [ -f /tmp/next_round ]; then
             gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round="$(cat /tmp/next_round)" -f redo="$BATCH_REDO" -f level="${{ inputs.level }}" -f src="$BATCH_SRC" -f len="$BATCH_LEN" && echo "next round started"
           elif [ -f /tmp/next_level ]; then
-            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round=0 -f redo="$BATCH_REDO" -f level="$(cat /tmp/next_level)" -f src="$BATCH_SRC" -f len="$BATCH_LEN" && echo "next level started"
+            gh workflow run batch.yml -R "$GITHUB_REPOSITORY" -f round=0 -f redo="$BATCH_REDO" -f level="$(cat /tmp/next_level)" -f src="$BATCH_SRC" -f len="$BATCH_LEN" -f picks="${{ inputs.picks }}" && echo "next level started"
           else
             echo "last level done: chain ends here"
           fi

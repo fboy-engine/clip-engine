@@ -25,6 +25,9 @@ if SRC:
 SSUF = f"_v{SRC}" if SRC else ""
 CAMPAIGN = "campaigns/lauren-hamden/campaign.json"
 PAD, MIN_WINDOW, TOP = 14, 54, 5
+PICKS = os.environ.get("BATCH_PICKS") == "1"          # picks mode: render the scenes a person listed (picks file), levels 0 -> 7, stop at first pass
+PICKS_FILE = f"campaigns/lauren-hamden/picks{SSUF}.json"          # [{"id","start","end","cam":"A|B|auto|x0,y0,x1,y1","note"}] absolute stream seconds
+CAM_LAYOUTS = {"A": "0.757,0,1,0.42", "B": "0.679,0,1,0.393"}     # stream 2: borderless top-right cam, one person / two people
 REGRESSION = {"tag": "regression", "source": "stream 2465-2519 s (known passing window)", "url": VOD,
               "start_sec": "2100", "end_sec": "2700", "render_start": "365", "render_end": "419",
               "dense_cut": True, "cam_rect": ""}
@@ -37,8 +40,49 @@ def _round():
         return 0
 
 
+def pick_window(p, level, duration=None):
+    """The window for one pick at one level. Each level reshapes it (wider, earlier, later) so a cut-planner miss gets a different cut space.
+    Variants only change where the planner may look; every gate and boundary still applies to the result."""
+    a, b = float(p["start"]), float(p["end"])
+    pad, minw, shift = [(14, 54, 0), (24, 90, 0), (14, 60, -8), (14, 60, 8), (30, 110, 0), (20, 80, -15), (20, 80, 15), (40, 130, 0)][level % 8]
+    a, b = a - pad + shift, b + pad + shift
+    if b - a < minw:
+        e = (minw - (b - a)) / 2
+        a, b = a - e, b + e
+    if a < 0:
+        a, b = 0, b - a
+    if duration and b > duration:
+        a, b = max(0, a - (b - duration)), duration
+    return int(a), int(b * 10) / 10
+
+
+def pick_cams(p):
+    c = str(p.get("cam", "auto")).strip()
+    if c.upper() in ("AUTO", ""):
+        return [CAM_LAYOUTS["A"], CAM_LAYOUTS["B"]] if SRC else [""]      # borderless cam: a wrong rect fails the face check, the right one passes
+    return [CAM_LAYOUTS.get(c.upper(), c)]
+
+
+def pick_jobs(picks, level, vod_len, passed):
+    """Render jobs for the picks that have not passed yet at an earlier level (one job per cam rect to try)."""
+    jobs = []
+    for p in picks:
+        if p["id"] in passed:
+            continue
+        a, b = pick_window(p, level, vod_len)
+        for k, cam in enumerate(pick_cams(p)):
+            tag = f"p{p['id']}-c{k}" + (f"-L{level}" if level else "")
+            jobs.append({"tag": tag, "source": f"stream {a:g}-{b:g} s", "url": VOD, "start_sec": str(a), "end_sec": _num(b),
+                         "render_start": "0", "render_end": _num(b - a), "dense_cut": True, "cam_rect": cam, "pick": p["id"]})
+    return jobs
+
+
 def finds(campaign, rnd=None):
     rnd = _round() if rnd is None else rnd
+    if PICKS:     # one cheap find (its candidates are ignored): the plan job needs a matrix entry
+        pk = (_json(PICKS_FILE) or [{"start": 0, "end": 60}])[0]
+        a, b = int(float(pk["start"])) - 30, int(float(pk["end"])) + 30
+        return [{"tag": "s0", "kind": "stream", "url": VOD, "start_sec": str(max(a, 0)), "end_sec": str(b), "cam_rect": "", "top": "1"}]
     jobs = [{"tag": f"s{a}", "kind": "stream", "url": VOD, "start_sec": str(a), "end_sec": str(b), "cam_rect": "",
              "top": str(TOP if rnd == 0 else 30 + 10 * rnd)} for a, b in SECTIONS]
     if rnd or campaign.get("use_shorts") is False:
@@ -47,6 +91,10 @@ def finds(campaign, rnd=None):
               "cam_rect": s.get("cam_rect", ""), "top": str(TOP)}
              for s in campaign["sources"] if s.get("kind") == "clip"]
     return jobs
+
+
+def _passed_picks():
+    return {w for w in (_json(PASS_FILE) or []) if isinstance(w, str)}
 
 
 def window(start, end, duration):
@@ -70,7 +118,7 @@ REDO = os.environ.get("BATCH_REDO") == "1"      # redo round: try the earlier mi
 LEVEL = int(os.environ.get("BATCH_LEVEL", "0") or 0)    # gate level of this chain (0 = strict); its clips are tagged -L<n>
 LSUF = f"_L{LEVEL}" if LEVEL else ""
 DONE_FILE = f"campaigns/lauren-hamden/batch_done{SSUF}{'_redo' if REDO else ''}{LSUF}.json"
-PASS_FILE = f"campaigns/lauren-hamden/batch_pass{SSUF}.json"    # every window / short that PASSED at any level: later levels never redo them
+PASS_FILE = f"campaigns/lauren-hamden/batch_pass{SSUF}{'_picks' if PICKS else ''}.json"    # every window / short that PASSED at any level: later levels never redo them
 _WIN = re.compile(r"stream (\d+(?:\.\d+)?)-(\d+(?:\.\d+)?) s")
 
 
@@ -364,11 +412,30 @@ def main(argv=None):
             if pr.get("duration") and pr["duration"] < 25:
                 return [], pr["duration"]
             return None, pr.get("duration")
-        jobs, skipped = renders(finds(campaign), load, done_windows(), _round(), campaign.get("regression", True))
+        if PICKS:
+            jobs, skipped = pick_jobs(_json(PICKS_FILE) or [], LEVEL, VOD_LEN, _passed_picks()), []
+            only = {t.strip() for t in os.environ.get("BATCH_ONLY", "").split(",") if t.strip()}
+            jobs = [j for j in jobs if not only or j["tag"] in only]
+        else:
+            jobs, skipped = renders(finds(campaign), load, done_windows(), _round(), campaign.get("regression", True))
         with open(a.plan, "w") as f:
             json.dump({"jobs": jobs, "skipped": skipped}, f, indent=1)
         _output("matrix", jobs)
         return 0
+    if a.cmd == "next" and PICKS:                     # picks: record passed picks; rc 4 = every pick passed (chain ends), 3 = next level
+        plan = _json(a.plan) or {"jobs": []}
+        have = _json(PASS_FILE) or []
+        tags = {j["tag"]: j.get("pick") for j in plan["jobs"]}
+        for r in (_json(os.path.join(a.out, "results.json")) or {}).get("results", []):
+            pid = tags.get(r.get("tag"))
+            if pid and (r.get("result") == "PASS" or soft_fail(r)) and pid not in have:
+                have.append(pid)
+        os.makedirs(os.path.dirname(PASS_FILE), exist_ok=True)
+        with open(PASS_FILE, "w") as f:
+            json.dump(have, f)
+        left = [p["id"] for p in (_json(PICKS_FILE) or []) if p["id"] not in have]
+        print("PICKS PASSED", have, "LEFT", left)
+        return 3 if left else 4
     if a.cmd == "next":                               # after a round: record its windows, say whether another round has work
         plan = _json(a.plan) or {"jobs": []}
         new = []

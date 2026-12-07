@@ -1,0 +1,54 @@
+name: ox-clips
+# Oxillery clips: scan (candidates to look at), render (picked clips + gates), publish (approved ones to the pool). Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [scan, render, publish]
+        required: true
+      limit:
+        default: "30"
+      skip:
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: ox-clips
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q faster-whisper "opencv-contrib-python-headless>=4.9,<5" numpy
+      - name: Run stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ inputs.stage }}
+          LIMIT: ${{ inputs.limit }}
+          SKIP: ${{ inputs.skip }}
+        run: |
+          mkdir -p ox-out
+          rel() { gh release view "$1" >/dev/null 2>&1 || gh release create "$1" --title "$1" --notes "Oxillery clips" --latest=false; }
+          case "$STAGE" in
+            scan)
+              python -m oxillery.run scan "$LIMIT" "$SKIP"
+              rel oxillery-scan
+              gh release upload oxillery-scan ox-out/scan-* --clobber ;;
+            render)
+              python -m oxillery.run render
+              rel oxillery-render
+              gh release upload oxillery-render ox-out/ox-*.jpg ox-out/ox-*[0-9A-Za-z_-].mp4 ox-out/render.json --clobber ;;
+            publish)
+              gh release download oxillery-render -D ox-out --clobber
+              python -m oxillery.run publish
+              rel oxillery-pool
+              xargs -a ox-out/upload.txt gh release upload oxillery-pool --clobber ;;
+          esac

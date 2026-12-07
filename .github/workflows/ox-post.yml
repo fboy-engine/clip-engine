@@ -1,0 +1,33 @@
+name: ox-post
+# Posts only rows you approved on the Oxillery page. Stops itself after any Instagram error until you clear it on the page.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: ox-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          end=$((SECONDS + 3000))
+          while [ $SECONDS -lt $end ]; do
+            python -u -m oxillery.post || true
+            sleep 45
+          done
+      - if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ox-post.yml -R "$GITHUB_REPOSITORY" || true

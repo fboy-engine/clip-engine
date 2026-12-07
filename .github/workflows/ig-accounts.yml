@@ -1,12 +1,18 @@
 name: ig-accounts
+# Prints each ACTIVE Instagram connection of the repo COMPOSIO_API_KEY with its username (never keys).
 on:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   list:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: List connected Instagram accounts (usernames only, never keys)
-        env:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-        run: python3 scripts/ig_accounts.py
+        run: python scripts/ig_accounts.py

@@ -13,6 +13,8 @@ from . import caption as capmod, composio, config, poster
 
 CREATE, PUBLISH = "INSTAGRAM_POST_IG_USER_MEDIA", "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH"
 WHOAMI, GET_MEDIA = "INSTAGRAM_GET_USER_INFO", "INSTAGRAM_GET_IG_MEDIA"
+# lauren.clipx. Pinned: the same key also holds other campaigns' accounts, and "first active" is not Lauren.
+LAUREN_ACCOUNT_ID = "ca_P1jwniteGfPU"
 PERMALINK = re.compile(r"^https://(www\.)?instagram\.com/\S+$")
 
 
@@ -41,7 +43,7 @@ def release_url(item):
 
 class ComposioInstagramUploader:
     def __init__(self, client=None, real=False, resolve=resolve_url, sleep=time.sleep):
-        self.client = client or composio.Client(toolkit="instagram")
+        self.client = client or composio.Client(toolkit="instagram", account_id=LAUREN_ACCOUNT_ID)
         self.real, self.resolve, self.sleep = real, resolve, sleep
 
     def plan(self, item):

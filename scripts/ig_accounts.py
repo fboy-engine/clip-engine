@@ -27,3 +27,12 @@ for it in items:
     d = u.get('data', u) or {}
     d = d.get('data', d) if isinstance(d, dict) else {}
     print(cid, '|', uid, '|', d.get('username'), '|', d.get('account_type'), '|', d.get('followers_count'), '|', (d.get('biography') or '')[:60].replace('\n', ' '), '' if d.get('username') else str(u)[:200])
+
+# Read only: when each account was connected and its newest posts.
+for it in items:
+    cid, uid = it.get('id'), it.get('user_id')
+    m = call('POST', '/tools/execute/INSTAGRAM_GET_IG_USER_MEDIA', {'arguments': {'ig_user_id': 'me', 'fields': 'permalink,timestamp', 'limit': 5}, 'connected_account_id': cid, 'user_id': uid})
+    d = m.get('data', m)
+    while isinstance(d, dict) and 'data' in d:
+        d = d['data']
+    print('MEDIA', cid, 'connected', it.get('created_at'), [(x.get('timestamp'), x.get('permalink')) for x in d] if isinstance(d, list) else str(m)[:200])

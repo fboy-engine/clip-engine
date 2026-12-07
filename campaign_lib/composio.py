@@ -96,7 +96,11 @@ class Client:
     def discover(self):
         """Pick the ACTIVE connected account of the toolkit (no ids to copy by hand)."""
         if self.account_id:
+            if self.toolkit == "instagram" and not self.user_id:
+                self.user_id = self._call("GET", "/connected_accounts/%s" % self.account_id).get("user_id")
             return self.account_id
+        if self.toolkit == "instagram":   # several accounts share this key: posting must name one
+            raise ComposioError("instagram needs an explicit connected account id")
         r = self._call("GET", "/connected_accounts?toolkit_slugs=%s&statuses=ACTIVE&limit=10" % self.toolkit)
         items = r.get("items") or r.get("data") or []
         if not items:

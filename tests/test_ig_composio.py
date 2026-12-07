@@ -1,6 +1,7 @@
 import unittest
+from unittest import mock
 
-from campaign_lib import config, ig_composio, poster, states
+from campaign_lib import composio, config, ig_composio, poster, states
 
 
 class Fake:
@@ -39,6 +40,15 @@ class IgComposio(unittest.TestCase):
         u = ig_composio.ComposioInstagramUploader(Fake(fail=ig_composio.PUBLISH), real=True, resolve=lambda x: x, sleep=lambda s: None)
         with self.assertRaises(poster.UploadAmbiguous):
             u.post(item(), "t")
+
+    def test_lauren_account_is_pinned(self):
+        with mock.patch.dict("os.environ", {"COMPOSIO_API_KEY": "k", "COMPOSIO_CONNECTED_ACCOUNT_ID": "ca_other"}):
+            self.assertEqual(ig_composio.ComposioInstagramUploader().client.account_id, "ca_P1jwniteGfPU")
+
+    def test_instagram_never_guesses_an_account(self):
+        with mock.patch.dict("os.environ", {"COMPOSIO_CONNECTED_ACCOUNT_ID": ""}):
+            with self.assertRaises(composio.ComposioError):
+                composio.Client(api_key="k", toolkit="instagram").discover()
 
 
 if __name__ == "__main__":

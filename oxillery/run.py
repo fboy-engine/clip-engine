@@ -96,13 +96,12 @@ def content_rows(samples, face):
 
 
 def transcribe(model, path):
-    wav = path + ".wav"
-    sh("ffmpeg", "-y", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav)
-    segs, _ = model.transcribe(wav, word_timestamps=True, language="en", vad_filter=True)
-    out = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 3)}
-           for s in segs for w in (s.words or []) if w.word.strip()]
-    os.remove(wav)
-    return out
+    """tiny.en on raw 16 kHz audio decoded by ffmpeg (no PyAV: its newer versions break faster-whisper's reader)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    segs, _ = model.transcribe(np.frombuffer(raw, np.float32).copy(), word_timestamps=True, language="en", vad_filter=True)
+    return [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 3)}
+            for s in segs for w in (s.words or []) if w.word.strip()]
 
 
 def analyse(model, src):
@@ -171,6 +170,8 @@ def scan(limit, skip=0):
                     [cv2.IMWRITE_JPEG_QUALITY, 80])
     with open(os.path.join(OUT, "scan-%02d.json" % skip), "w") as f:
         json.dump(recs, f)
+    if recs and all(r["reject"] and r["reject"][0].startswith("error") for r in recs):
+        sys.exit("every candidate errored: " + recs[0]["reject"][0])
 
 
 def ebur(path):

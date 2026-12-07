@@ -81,4 +81,69 @@ function copy(t,b){var done=function(){b.textContent='Copied';setTimeout(functio
 function poll(){clearTimeout(timer);run('getState',[],function(s){render(s);timer=setTimeout(poll,s.phase==='waiting'?6000:60000)})}
 function sync(){run('syncPool',[],function(r){if(r&&r.added)poll()});setTimeout(sync,300000)}
 poll();sync();
-</script></body></html>
+</script><style>
+#sw{display:flex;gap:8px;margin:0 0 6px}#sw button{min-height:42px;background:#2c2557;color:var(--mut)}#sw button.on{background:var(--b);color:#fff}
+.acc{display:flex;justify-content:space-between;width:100%;align-items:center;background:var(--card);border:2px solid var(--line);margin-top:8px;padding:0 14px}
+.acc.sel{border-color:var(--g)}.acc:disabled{opacity:.5}.sheet{width:100%;border-radius:10px;margin-top:8px}.cap{white-space:pre-wrap;color:var(--mut);font-size:13px;margin-top:8px}
+</style>
+<script>
+(function(){
+var ox=el('div'),sel=null,order={},cache={},st=null,off=0,armedOx=null;
+ox.id='ox';ox.style.display='none';
+var sw=el('div');sw.id='sw';var bl=el('button','on','Lauren'),bo=el('button',null,'Oxillery');sw.appendChild(bl);sw.appendChild(bo);
+var h1=document.querySelector('h1');h1.parentNode.insertBefore(sw,h1.nextSibling);
+document.body.insertBefore(ox,document.getElementById('err').nextSibling);
+function tab(o){bo.className=o?'on':'';bl.className=o?'':'on';ox.style.display=o?'':'none';app.style.display=o?'none':'';errEl.style.display=o?'none':'';if(o)load()}
+bl.onclick=function(){tab(false)};bo.onclick=function(){tab(true)};
+function call(fn,a,cb){var r=google.script.run.withSuccessHandler(cb).withFailureHandler(function(e){say('Error: '+e.message)});r[fn].apply(r,a)}
+var msg=el('div','err');
+function say(t){msg.textContent=t}
+function load(){call('oxState',[],draw)}
+function file(name,type,cb){if(cache[name]){cb(cache[name]);return}call('oxFile',[name],function(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);cache[name]=URL.createObjectURL(new Blob([u],{type:type}));cb(cache[name])})}
+function left(t){return t-(Date.now()+off)}
+function draw(s){
+  st=s;off=s.now-Date.now();ox.textContent='';ox.appendChild(msg);
+  if(s.stop){var c=el('div','card');c.appendChild(el('div','err','Posting stopped: '+s.stop.state+' on '+s.stop.account));c.appendChild(el('div','cap',s.stop.note));
+    c.appendChild(el('div','cap','Open that account in Instagram and look before you continue.'));
+    var ok=el('button','del big','I checked, continue');ok.onclick=function(){call('oxClear',[],function(r){draw(r.state)})};c.appendChild(ok);ox.appendChild(c)}
+  s.recent.forEach(function(r){
+    if(r.state==='APPROVED'||r.state==='POSTING')ox.appendChild(el('div','msg','Posting to '+r.account+'...'));
+    if(r.state==='REFUSED'&&r===s.recent[0])ox.appendChild(el('div','err','Not posted: '+r.note));
+    if(r.link&&!r.submitted){var c=el('div','card');c.appendChild(el('div','name',r.account));
+      var t=el('div','msg','');t.style.margin='6px 0';t.dataset.until=r.posted+1800000;t.dataset.kind='whop';c.appendChild(t);
+      var a=el('a',null,r.link);a.href=r.link;a.target='_blank';a.style.color='#8ab4ff';c.appendChild(a);
+      c.appendChild(el('div','cap',r.note));
+      var row=el('div','row'),cp=el('button','ok','Copy link'),dn=el('button','keep','Submitted');
+      cp.onclick=function(){navigator.clipboard.writeText(r.link).then(function(){cp.textContent='Copied'})};
+      dn.onclick=function(){call('oxSubmitted',[r.n],draw)};row.appendChild(cp);row.appendChild(dn);c.appendChild(row);ox.appendChild(c)}});
+  s.accounts.forEach(function(a){var b=el('button','acc'+(sel===a.name?' sel':''));b.appendChild(el('span',null,a.name+'  ('+a.today+'/'+s.perDay+')'));
+    var t=el('span',null,'');t.dataset.until=a.free;t.dataset.kind=a.busy?'busy':'acc';b.appendChild(t);b.dataset.acc=a.name;
+    b.disabled=a.busy||left(a.free)>0||!!s.stop;if(b.disabled&&sel===a.name)sel=null;
+    b.onclick=function(){sel=a.name;say('');draw(st)};ox.appendChild(b)});
+  ox.appendChild(el('div','msg',s.clips.length+' clips ready. '+(sel?'Pick a clip for '+sel+'.':'Pick an account first.')));
+  s.clips.forEach(function(c){if(!(c.name in order))order[c.name]=Math.random()});
+  s.clips.slice().sort(function(a,b){return order[a.name]-order[b.name]}).forEach(function(c){
+    var card=el('div','card'),stem=c.name.replace(/\.mp4$/,'');
+    var n=el('div','name');n.appendChild(el('span',null,c.hook));n.appendChild(el('span','tag',c.dur+'s  score '+c.score));card.appendChild(n);
+    var v=el('div','vid'),play=el('button','keep','▶  Load clip');play.style.cssText='position:absolute;inset:0;width:100%';
+    function show(u){v.textContent='';var vd=document.createElement('video');vd.src=u;vd.controls=true;vd.playsInline=true;vd.style.cssText='position:absolute;inset:0;width:100%;height:100%';v.appendChild(vd)}
+    play.onclick=function(){play.textContent='Loading...';file(stem+'.pv.mp4','video/mp4',show)};
+    if(cache[stem+'.pv.mp4'])show(cache[stem+'.pv.mp4']);else v.appendChild(play);card.appendChild(v);
+    var fr=el('button','keep big','Show frames');fr.style.minHeight='40px';fr.onclick=function(){file(stem+'.jpg','image/jpeg',function(u){var i=el('img','sheet');i.src=u;card.replaceChild(i,fr)})};card.appendChild(fr);
+    card.appendChild(el('div','cap',c.caption));
+    if(sel){var ap=el('button','ok big','Approve for '+sel);ap.onclick=function(){
+      if(armedOx!==c.name+sel){armedOx=c.name+sel;ap.textContent='Tap again to post to '+sel;return}
+      armedOx=null;ap.disabled=true;call('oxApprove',[c.name,sel],function(r){say(r.ok?'':r.message);if(r.ok)sel=null;draw(r.state)})};card.appendChild(ap)}
+    ox.appendChild(card)});
+  clocks();
+}
+function clocks(){var again=false;ox.querySelectorAll('[data-kind]').forEach(function(t){var l=left(Number(t.dataset.until));
+  if(t.dataset.kind==='whop')t.textContent=l>0?'Submit in Whop within '+fmt(l):'30 minute window has passed';
+  else if(t.dataset.kind==='busy')t.textContent='posting';
+  else{t.textContent=l>0?fmt(l):'ready';var b=t.parentNode;if(l<=0&&b.disabled&&!st.stop){again=true}}});
+  if(again)load()}
+setInterval(function(){if(ox.style.display!=='none'&&st)clocks()},1000);
+setInterval(function(){if(ox.style.display==='none'||!st)return;if(st.recent.some(function(r){return r.state==='APPROVED'||r.state==='POSTING'}))load()},10000);
+})();
+</script>
+</body></html>

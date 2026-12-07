@@ -20,6 +20,23 @@ def speech_ok(words, dur):
     return len(words) / dur >= 1.0 and sum(w["p"] for w in words) / len(words) >= 0.55
 
 
+def apply_fixes(words, fixes):
+    """Correct misheard phrases [[heard, meant], ...], keeping the time span. Returns (words, phrases not found)."""
+    words, missing = list(words), []
+    for old, new in fixes:
+        o = old.split()
+        i = next((i for i in range(len(words) - len(o) + 1) if [w["w"] for w in words[i:i + len(o)]] == o), None)
+        if i is None:
+            missing.append(old)
+            continue
+        n = new.split()
+        a, b = words[i]["s"], words[i + len(o) - 1]["e"]
+        step = (b - a) / len(n)
+        words[i:i + len(o)] = [{"w": t, "s": round(a + k * step, 2), "e": round(a + (k + 1) * step, 2), "p": 1.0}
+                               for k, t in enumerate(n)]
+    return words, missing
+
+
 def trim(words, dur, start=None, end=None):
     strong = next((w for w in words if clean(w["w"]) not in FILLER), words[0])
     s = max(0.0, strong["s"] - 0.12) if start is None else start
@@ -148,14 +165,14 @@ LOUD = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
 
 def score(src, plays_all, dur, ratings):
-    """0-100: performance 35, hook 25, fit 20, length 10, edit potential 10. ratings = hook/fit/edit, 0-10."""
+    """0-100: performance 35, hook 25, fit 20, length 10, edit potential 10. ratings = hook_score/fit/edit, 0-10."""
     rank = sum(p <= src.get("plays", 0) for p in plays_all) / max(1, len(plays_all))
     length = 10 if 15 <= dur <= 25 else max(0, 10 - (15 - dur if dur < 15 else dur - 25))
-    return round(35 * rank + 2.5 * ratings.get("hook", 0) + 2.0 * ratings.get("fit", 0) + length + ratings.get("edit", 0), 1)
+    return round(35 * rank + 2.5 * ratings.get("hook_score", 0) + 2.0 * ratings.get("fit", 0) + length + ratings.get("edit", 0), 1)
 
 
 def post_caption(hook, handle="oxillery"):
-    line = hook.strip().capitalize()
+    line = hook.strip()[:1].upper() + hook.strip()[1:]
     cap = "%s @%s\nfollow @%s for more\n#%s #streamer" % (line, handle, handle, handle)
     if not line or not line.isascii() or BANNED.search(cap):
         raise ValueError("caption not allowed")

@@ -1,1 +1,222 @@
-{}
+{
+ "Dai2QuXB_QW": {
+  "hook": "Which Pokemon are Mexican?",
+  "hook_score": 9,
+  "fit": 8,
+  "edit": 8,
+  "top": 0.15,
+  "bottom": 0.52,
+  "fix": [
+   [
+    "Paluchia, Piccolo.",
+    "Hawlucha, Ludicolo."
+   ],
+   [
+    "Her furrow",
+    "Furfrou"
+   ],
+   [
+    "Gellarage Skellerages",
+    "Skeledirge. Skeledirge is"
+   ],
+   [
+    "Quavicle",
+    "Quaquaval"
+   ],
+   [
+    "karate on chat.",
+    "Koraidon, chat."
+   ],
+   [
+    "Marlaxes",
+    "Snorlax is"
+   ]
+  ]
+ },
+ "DaOtPrnBcx4": {
+  "hook": "Mexican families when Mexico wins",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 8,
+  "top": 0.17,
+  "bottom": 0.52,
+  "fix": [
+   [
+    "thirinos",
+    "terrenos"
+   ],
+   [
+    "thirinos.",
+    "terrenos."
+   ],
+   [
+    "thirinos",
+    "terrenos"
+   ]
+  ]
+ },
+ "DXPyN5NEkoL": {
+  "hook": "When a fake fan flexes his Pokemon card",
+  "hook_score": 8,
+  "fit": 7,
+  "edit": 6,
+  "top": 0.03,
+  "bottom": 0.54,
+  "fix": [
+   [
+    "$1 ,000 on her",
+    "$1,000 on a"
+   ],
+   [
+    "Brown Zenith",
+    "Crown Zenith"
+   ],
+   [
+    "president of",
+    "version of"
+   ],
+   [
+    "Grninja Gyarados.",
+    "Greninja Gyarados."
+   ],
+   [
+    "Grninja",
+    "Greninja"
+   ],
+   [
+    "weirdo -larping",
+    "weirdo larping"
+   ]
+  ]
+ },
+ "Df5D1pqBvEo": {
+  "hook": "Her weekend plans are so nerdy",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 6,
+  "top": 0.08,
+  "bottom": 0.49,
+  "fix": [
+   [
+    "Leagues World.",
+    "League Worlds."
+   ]
+  ]
+ },
+ "Dai14GpB85E": {
+  "hook": "My dad thinks Digimon is Pokemon",
+  "hook_score": 9,
+  "fit": 10,
+  "edit": 8,
+  "top": 0.11,
+  "bottom": 0.5,
+  "fix": [
+   [
+    "Pokemon show.",
+    "Pokemon shirt."
+   ],
+   [
+    "jars art.",
+    "characters."
+   ],
+   [
+    "ogemon,",
+    "Agumon,"
+   ],
+   [
+    "metal graemon, omnimon.",
+    "MetalGreymon, Omnimon."
+   ],
+   [
+    "ogemon,",
+    "Agumon,"
+   ]
+  ]
+ },
+ "Dd2eZj4tmH7": {
+  "hook": "Naruto got robbed",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 8,
+  "top": 0.03,
+  "bottom": 0.55,
+  "fix": [
+   [
+    "hokage",
+    "Hokage"
+   ]
+  ]
+ },
+ "DbJC_4vNEnz": {
+  "reject": "other people"
+ },
+ "DbUCtDjyZTO": {
+  "reject": "other people"
+ },
+ "DciNT0POKTE": {
+  "reject": "other people"
+ },
+ "Das6E9NyDny": {
+  "reject": "other people"
+ },
+ "Db82fH8vL5U": {
+  "reject": "other people, chat"
+ },
+ "DeiunVDySbN": {
+  "reject": "bikini"
+ },
+ "DeXAJyGtllf": {
+  "reject": "cleavage, no real speech"
+ },
+ "DabqedIOebw": {
+  "reject": "mirror edit, no real speech"
+ },
+ "DaD5ieqNzTt": {
+  "reject": "usernames, comment screenshots"
+ },
+ "DbTzmkmSays": {
+  "reject": "face hidden, chat"
+ },
+ "DeKmHxiSaOU": {
+  "reject": "full-screen chat usernames"
+ },
+ "DbmTCO2uCKr": {
+  "reject": "overlays"
+ },
+ "Dbqu_fYJghL": {
+  "reject": "meme overlay on punchline"
+ },
+ "DaBgDIwSeph": {
+  "reject": "cards cover the picture"
+ },
+ "Df5ElDTgML1": {
+  "reject": "gameplay full screen, topic"
+ },
+ "DeFHd8fPzap": {
+  "reject": "crude, card full screen"
+ },
+ "Df5ECHIBXwM": {
+  "reject": "fetish chat"
+ },
+ "DaBgtp0SHzt": {
+  "reject": "sexual topic"
+ },
+ "Ddt82PBhHsC": {
+  "reject": "sexual figurine"
+ },
+ "Da8Xi8WOlk6": {
+  "reject": "other footage and graphics"
+ },
+ "Dai2zRJhzhx": {
+  "reject": "censored adult image"
+ },
+ "Dgf8xUIzOJE": {
+  "reject": "unclear speech"
+ },
+ "Da3WUoPPvYx": {
+  "reject": "race topic, held back"
+ },
+ "DaRM2ucvjcq": {
+  "reject": "words unclear, captions would be wrong"
+ }
+}

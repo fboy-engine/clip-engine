@@ -190,9 +190,9 @@ def silences(path, dur):
 
 
 def render_clip(src_path, rec, pick, out):
-    words = rec["words"]
-    for i, text in pick.get("fix", {}).items():          # hand corrections of misheard words, by index
-        words[int(i)]["w"] = text
+    words, missing = edit.apply_fixes(rec["words"], pick.get("fix", []))
+    if missing:
+        print("fixes not found:", missing)
     s, e = edit.trim(words, rec["dur"], pick.get("start"), pick.get("end"))
     dur = e - s
     box = edit.crop_box(rec["w"], rec["h"], pick.get("content", rec["content"]), rec["face"],

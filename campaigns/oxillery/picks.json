@@ -223,5 +223,212 @@
  },
  "DaRM2ucvjcq": {
   "reject": "words unclear, captions would be wrong"
+ },
+ "De96a0FvLyn": {
+  "hook": "Pokemon cards or a house?",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 8,
+  "top": 0.0,
+  "bottom": 0.58,
+  "fix": []
+ },
+ "DfK1RmOPNKc": {
+  "hook": "Can you call in sleepy?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.6,
+  "fix": [
+   [
+    "talking about my friends",
+    "talking to my friends"
+   ]
+  ]
+ },
+ "DdzEyhUArHb": {
+  "hook": "Am I married now?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.57,
+  "fix": [
+   [
+    "I married now.",
+    "I'm married now."
+   ],
+   [
+    "and she's like,",
+    "and he's like,"
+   ]
+  ]
+ },
+ "Dd2eqJfP6uv": {
+  "hook": "She owns SIX Gyarados",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.56,
+  "fix": [
+   [
+    "kai bun,",
+    "Kaiba,"
+   ],
+   [
+    "garedos,",
+    "Gyarados,"
+   ],
+   [
+    "garedoses",
+    "Gyaradoses"
+   ],
+   [
+    "that same car.",
+    "that same card."
+   ],
+   [
+    "garedoses.",
+    "Gyaradoses."
+   ],
+   [
+    "garedoses.",
+    "Gyaradoses."
+   ]
+  ]
+ },
+ "Ddov9y1RWG_": {
+  "hook": "Luffy never worked hard?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.55,
+  "fix": [
+   [
+    "Rockley?",
+    "Rock Lee?"
+   ],
+   [
+    "Rockley's",
+    "Rock Lee's"
+   ],
+   [
+    "Cryed,",
+    "Cried,"
+   ],
+   [
+    "hockey and shit?",
+    "Haki and stuff?"
+   ],
+   [
+    "hockey?",
+    "Haki?"
+   ],
+   [
+    "hockey.",
+    "Haki."
+   ]
+  ]
+ },
+ "DaBiouQy--y": {
+  "hook": "Ace is NOT her favorite",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.58,
+  "fix": [
+   [
+    "caused white ace",
+    "cosplayed Ace"
+   ],
+   [
+    "double fruit",
+    "devil fruit"
+   ]
+  ],
+  "start": 1.7
+ },
+ "DboYnv5yo9R": {
+  "hook": "What's really in her DMs",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 7,
+  "top": 0.0,
+  "bottom": 0.55,
+  "fix": [],
+  "end": 11.0
+ },
+ "Dgin3amy1TD": {
+  "reject": "words unclear"
+ },
+ "DawDj3YPt-S": {
+  "reject": "words unclear, repeated song bit"
+ },
+ "DfSrJVbyKJ9": {
+  "reject": "key words unclear"
+ },
+ "DcsFdfjOdaA": {
+  "reject": "weak, words unclear"
+ },
+ "DaD4MtoTi_L": {
+  "reject": "chat overlays"
+ },
+ "Dai1VnIh09I": {
+  "reject": "weak topic"
+ },
+ "DbY2KHHv6u0": {
+  "reject": "innuendo"
+ },
+ "DaGXZzzJ-5k": {
+  "reject": "other footage and 69 graphic"
+ },
+ "DbG6K6CSbbj": {
+  "reject": "other people"
+ },
+ "DcpY3p9o-DP": {
+  "reject": "other people"
+ },
+ "DfDo_0vvJao": {
+  "reject": "other people"
+ },
+ "DcsFyU3OrWU": {
+  "reject": "chat username, mocks a real person"
+ },
+ "DaD38YpPy98": {
+  "reject": "cards cover picture, duplicate"
+ },
+ "Dcw8CYhI6JV": {
+  "reject": "Spanish and profanity"
+ },
+ "DfSrYojyYvw": {
+  "reject": "she leaves frame"
+ },
+ "DcswlE0uz7R": {
+  "reject": "toilet humor"
+ },
+ "DfSsQJoyXvS": {
+  "reject": "sensitive topic"
+ },
+ "DfKzzWzPRVx": {
+  "reject": "marry/kill, garbled"
+ },
+ "DboaFCdStmY": {
+  "reject": "face tiny"
+ },
+ "DbJCenHnRDm": {
+  "reject": "other people"
+ },
+ "DcCP__ANoNZ": {
+  "reject": "other person, cleavage"
+ },
+ "Dckr4RotnG3": {
+  "reject": "weak, words unclear"
+ },
+ "DbY9HAXyp8u": {
+  "reject": "cleavage, chat username"
  }
 }

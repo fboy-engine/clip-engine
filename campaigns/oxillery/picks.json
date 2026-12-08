@@ -31,7 +31,8 @@
     "Marlaxes",
     "Snorlax is"
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "DaOtPrnBcx4": {
   "hook": "Mexican families when Mexico wins",
@@ -53,7 +54,8 @@
     "thirinos",
     "terrenos"
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "DXPyN5NEkoL": {
   "hook": "When a fake fan flexes his Pokemon card",
@@ -87,7 +89,8 @@
     "weirdo -larping",
     "weirdo larping"
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "Df5D1pqBvEo": {
   "hook": "Her weekend plans are so nerdy",
@@ -101,7 +104,8 @@
     "Leagues World.",
     "League Worlds."
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "Dai14GpB85E": {
   "hook": "My dad thinks Digimon is Pokemon",
@@ -109,7 +113,7 @@
   "fit": 10,
   "edit": 8,
   "top": 0.11,
-  "bottom": 0.5,
+  "bottom": 0.48,
   "fix": [
    [
     "Pokemon show.",
@@ -145,7 +149,8 @@
     "hokage",
     "Hokage"
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "DbJC_4vNEnz": {
   "reject": "other people"

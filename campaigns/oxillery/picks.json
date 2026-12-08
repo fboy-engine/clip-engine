@@ -134,8 +134,21 @@
    [
     "ogemon,",
     "Agumon,"
+   ],
+   [
+    "Pokemon show,",
+    "Pokemon shirt,"
+   ],
+   [
+    "Agamon,",
+    "Agumon,"
+   ],
+   [
+    "Agamon.",
+    "Agumon."
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "Dd2eZj4tmH7": {
   "hook": "Naruto got robbed",
@@ -231,7 +244,8 @@
   "edit": 8,
   "top": 0.0,
   "bottom": 0.58,
-  "fix": []
+  "fix": [],
+  "final_ok": true
  },
  "DfK1RmOPNKc": {
   "hook": "Can you call in sleepy?",
@@ -245,7 +259,8 @@
     "talking about my friends",
     "talking to my friends"
    ]
-  ]
+  ],
+  "drop": "face cropped half the time (gate: face visible only 65%)"
  },
  "DdzEyhUArHb": {
   "hook": "Am I married now?",
@@ -263,7 +278,8 @@
     "and she's like,",
     "and he's like,"
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "Dd2eqJfP6uv": {
   "hook": "She owns SIX Gyarados",
@@ -297,7 +313,9 @@
     "garedoses.",
     "Gyaradoses."
    ]
-  ]
+  ],
+  "final_ok": true,
+  "note": "ok; a card fills the frame for about 1-2 s near 4 s"
  },
  "Ddov9y1RWG_": {
   "hook": "Luffy never worked hard?",
@@ -331,7 +349,8 @@
     "hockey.",
     "Haki."
    ]
-  ]
+  ],
+  "final_ok": true
  },
  "DaBiouQy--y": {
   "hook": "Ace is NOT her favorite",
@@ -350,7 +369,9 @@
     "devil fruit"
    ]
   ],
-  "start": 1.7
+  "start": 1.7,
+  "final_ok": true,
+  "note": "ok; beanie covers part of her face in the first seconds"
  },
  "DboYnv5yo9R": {
   "hook": "What's really in her DMs",
@@ -360,7 +381,8 @@
   "top": 0.0,
   "bottom": 0.55,
   "fix": [],
-  "end": 11.0
+  "end": 11.0,
+  "final_ok": true
  },
  "Dgin3amy1TD": {
   "reject": "words unclear"

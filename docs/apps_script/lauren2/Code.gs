@@ -5,7 +5,8 @@
  * next round. Delete = trash. New passing clips are copied in from the GitHub release "pool" (public, no secrets).
  */
 var SHEET_ID = '1VYtK6mm40NXyB6ixLRoMtsc5yDxFXX9u_FUCcLGLvh8';
-var POOL_NAME = 'Lauren Hamden';
+var POOL_NAME = 'Lauren';
+var POOL_OLD = ['Lauren Hamden', 'ClipPool'];                // earlier names of this same folder
 var CAMP = 'Campaign', REVIEW = 'Review';
 var ROW_APPROVE = 7, ROW_LINK = 10, ROW_UNLOCK = 16;
 var GAP_MS = 150 * 60000;
@@ -17,11 +18,19 @@ function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index').setTitle('Clips')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
+function named_(name) {                                   // every live Drive folder with exactly this name
+  var out = [], it = DriveApp.getFoldersByName(name);
+  while (it.hasNext()) out.push(it.next());
+  return out;
+}
 function pool_() {
-  var it = DriveApp.getFoldersByName(POOL_NAME);
-  if (it.hasNext()) return it.next();
-  var old = DriveApp.getFoldersByName('ClipPool');        // the earlier name: renamed once, the clips stay in it
-  if (old.hasNext()) { var f = old.next(); f.setName(POOL_NAME); return f; }
+  var now = named_(POOL_NAME);
+  if (now.length === 1) return now[0];
+  if (now.length > 1) throw new Error('Stopped: ' + now.length + ' Drive folders are named "' + POOL_NAME + '". Nothing was renamed. Ask before continuing.');
+  var old = [];                                           // an earlier name: renamed once, in place, the clips stay in it
+  POOL_OLD.forEach(function (n) { old = old.concat(named_(n)); });
+  if (old.length > 1) throw new Error('Stopped: ' + old.length + ' Drive folders carry an earlier pool name. Nothing was renamed. Ask before continuing.');
+  if (old.length === 1) { old[0].setName(POOL_NAME); return old[0]; }
   return DriveApp.createFolder(POOL_NAME);
 }
 function props_() { return PropertiesService.getScriptProperties(); }

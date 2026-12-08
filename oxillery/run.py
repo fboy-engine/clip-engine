@@ -174,6 +174,13 @@ def scan(limit, skip=0):
         sys.exit("every candidate errored: " + recs[0]["reject"][0])
 
 
+def contact_sheet(samples, label, n=8):
+    row = np.hstack([cv2.resize(samples[i], (270, 480)) for i in np.linspace(0, len(samples) - 1, n).astype(int)])
+    bar = np.zeros((34, row.shape[1], 3), np.uint8)
+    cv2.putText(bar, label, (8, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+    return np.vstack([bar, row])
+
+
 def ebur(path):
     err = sh("ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
     tail = err[err.rfind("Summary:"):]
@@ -247,9 +254,9 @@ def render():
             box, first_word, said = render_clip(os.path.join(OUT, code + ".src.mp4"), rec, pick, out)
             m, samples = measure(out, box, first_word, said, pick)
             bad = edit.gate_failures(m)
-            sheet = strip(samples, "%s  %.1fs  %s" % (code, m["dur"], "PASS" if not bad else "; ".join(bad)), n=8, width=270)
-            sheet_h = np.hstack([cv2.resize(samples[i], (270, 480)) for i in np.linspace(0, len(samples) - 1, 8).astype(int)])
-            cv2.imwrite(os.path.join(OUT, "ox-%s.jpg" % code), np.vstack([sheet[:34], sheet_h]), [cv2.IMWRITE_JPEG_QUALITY, 82])
+            cv2.imwrite(os.path.join(OUT, "ox-%s.jpg" % code), contact_sheet(
+                samples, "%s  %.1fs  %s" % (code, m["dur"], "PASS" if not bad else "; ".join(bad))),
+                [cv2.IMWRITE_JPEG_QUALITY, 82])
             sh("ffmpeg", "-y", "-v", "error", "-i", out, "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "30",
                "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", os.path.join(OUT, "ox-%s.pv.mp4" % code))
             report.append({"code": code, "name": name, "dur": round(m["dur"], 1), "hook": pick["hook"], "fail": bad,
@@ -262,6 +269,8 @@ def render():
             print(code, report[-1]["fail"][0])
     with open(os.path.join(OUT, "render.json"), "w") as f:
         json.dump(report, f, indent=1)
+    if report and not any("measure" in x for x in report):
+        sys.exit("every render errored: " + report[0]["fail"][0])
 
 
 def poolable(report, picks):

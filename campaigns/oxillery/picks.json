@@ -452,5 +452,122 @@
  },
  "DbY9HAXyp8u": {
   "reject": "cleavage, chat username"
+ },
+ "Dd2VWZpvpDc": {
+  "hook": "No house. But $30,000 Pokemon cards.",
+  "hook_score": 9,
+  "fit": 8,
+  "edit": 8,
+  "fix": [
+   [
+    "$20 ,000",
+    "$20,000"
+   ],
+   [
+    "$30 ,000",
+    "$30,000"
+   ],
+   [
+    "$30 ,000",
+    "$30,000"
+   ]
+  ],
+  "batch": "3"
+ },
+ "Dbo__DvzVa1": {
+  "hook": "Is a horse cheaper than a car?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "3"
+ },
+ "DbwRkopSbwv": {
+  "hook": "Clayface is stealing your girl",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "clay face.",
+    "Clayface."
+   ],
+   [
+    "clay face?",
+    "Clayface?"
+   ],
+   [
+    "Clay face shows",
+    "Clayface shows"
+   ],
+   [
+    "Clay face is",
+    "Clayface is"
+   ],
+   [
+    "because he's clay face,",
+    "because he's Clayface,"
+   ]
+  ],
+  "batch": "3"
+ },
+ "DbY8RbVSor_": {
+  "hook": "Is spring water just toilet water?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "rubrotto filter",
+    "Brita filter"
+   ]
+  ],
+  "batch": "3"
+ },
+ "Dfhv1iBsvvG": {
+  "hook": "Shut up, Jerry",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 7,
+  "fix": [
+   [
+    "running this",
+    "ruining this"
+   ],
+   [
+    "running this",
+    "ruining this"
+   ]
+  ],
+  "batch": "3"
+ },
+ "DbY8DtWBLTP": {
+  "hook": "Kuma deserves more love than Ace",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "one -piece",
+    "one-piece"
+   ],
+   [
+    "one -piece",
+    "one-piece"
+   ],
+   [
+    "in Kuma more than you should like Kuma more than Ace.",
+    "you should like Kuma more than Ace."
+   ]
+  ],
+  "batch": "3"
+ },
+ "DcsE2cPuL4d": {
+  "hook": "Does my dog have any thoughts?",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "3"
  }
 }

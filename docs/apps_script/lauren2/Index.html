@@ -116,7 +116,7 @@ function draw(s){
       var row=el('div','row'),cp=el('button','ok','Copy link'),dn=el('button','keep','Submitted');
       cp.onclick=function(){navigator.clipboard.writeText(r.link).then(function(){cp.textContent='Copied'})};
       dn.onclick=function(){call('oxSubmitted',[r.n],draw)};row.appendChild(cp);row.appendChild(dn);c.appendChild(row);ox.appendChild(c)}});
-  s.accounts.forEach(function(a){var b=el('button','acc'+(sel===a.name?' sel':''));b.appendChild(el('span',null,a.name+'  ('+a.today+'/'+s.perDay+')'));
+  s.accounts.forEach(function(a){var b=el('button','acc'+(sel===a.name?' sel':''));b.appendChild(el('span',null,a.name));
     var t=el('span',null,'');t.dataset.until=a.free;t.dataset.kind=a.busy?'busy':'acc';b.appendChild(t);b.dataset.acc=a.name;
     b.disabled=a.busy||left(a.free)>0||!!s.stop;if(b.disabled&&sel===a.name)sel=null;
     b.onclick=function(){sel=a.name;say('');draw(st)};ox.appendChild(b)});

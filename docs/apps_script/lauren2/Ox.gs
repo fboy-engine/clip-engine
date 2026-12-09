@@ -2,7 +2,8 @@
  *  a row in the "Oxillery" sheet tab; the ox-post workflow posts approved rows and re-checks every rule itself. */
 var OX_TAB = 'Oxillery';
 var OX_ACCOUNTS = ['oxillery.clip', 'oxillery.cilp', 'oxillery.cilps', 'oxillery.clix', 'oxillery.clixs'];
-var OX_GAP = 2 * 3600000, OX_PER_DAY = 12;
+var OX_GAP = 2 * 3600000;                                    // the only limit: 2 hours between posts on one account
+var OX_RESET = Date.parse('2026-12-09T17:20:00Z');          // posts before this moment no longer count toward the timer
 var OX_POOL = 'https://github.com/' + REPO + '/releases/download/oxillery-pool/';
 var OX_FOLDER = 'Oxillery';                                   // private Drive folder with the preview, frames and copy of each clip
 var OX_STOP = ['FAILED', 'UNCERTAIN', 'POSTED_ERROR'];
@@ -29,10 +30,10 @@ function oxPool_() {
 }
 function oxAccount_(name, rows, now) {
   var mine = rows.filter(function (r) { return r.account === name && OX_USED.indexOf(r.state) >= 0; });
-  var times = mine.map(function (r) { return r.posted || r.approved || now; }).sort(function (a, b) { return b - a; });
-  var today = times.filter(function (t) { return now - t < 86400000; });
+  var times = mine.map(function (r) { return Math.min(r.posted || r.approved || now, now); })
+    .filter(function (t) { return t >= OX_RESET; }).sort(function (a, b) { return b - a; });
   var free = times.length ? times[0] + OX_GAP : 0;
-  if (today.length >= OX_PER_DAY) free = Math.max(free, today[OX_PER_DAY - 1] + 86400000);
+  var today = times.filter(function (t) { return now - t < 86400000; });
   return {name: name, free: free, today: today.length, busy: mine.some(function (r) { return r.state === 'APPROVED' || r.state === 'POSTING'; })};
 }
 function oxState() {
@@ -41,7 +42,7 @@ function oxState() {
   rows.forEach(function (r) { if (OX_USED.indexOf(r.state) >= 0) used[r.clip] = 1; });
   var stop = rows.filter(function (r) { return OX_STOP.indexOf(r.state) >= 0; })[0] || null;
   return {
-    now: now, perDay: OX_PER_DAY,
+    now: now,
     accounts: OX_ACCOUNTS.map(function (a) { return oxAccount_(a, rows, now); }),
     clips: oxPool_().filter(function (c) { return !used[c.name]; }),
     stop: stop && {account: stop.account, clip: stop.clip, state: stop.state, note: stop.note, link: stop.link},

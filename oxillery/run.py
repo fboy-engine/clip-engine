@@ -150,17 +150,26 @@ def scan(limit, skip=0):
     from faster_whisper import WhisperModel
     model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
     picks = load("picks.json")
+    seen = set(load("seen.json"))                    # every reel already looked at in an earlier batch: never scanned twice
+    used = load("used.json")                         # code -> what was said, for every clip rendered, approved or posted
+    texts = dict(used)
     recs, rows = [], []
     for src in load("sources.json")[skip:]:
         if len(rows) >= limit:
             break
-        if src["code"] in picks:
+        if src["code"] in picks or src["code"] in seen or src["code"] in used:
             continue
         try:
             rec, samples = analyse(model, src)
         except Exception as e:                       # one broken file never stops the batch
             recs.append({"code": src["code"], "reject": ["error %s: %s" % (type(e).__name__, str(e)[:120])]})
             continue
+        said = " ".join(x["w"] for x in rec["words"])
+        twin = edit.duplicate_of(said, texts) if said else None
+        if twin:
+            rec["reject"].append("duplicate of " + twin)
+        elif not rec["reject"]:
+            texts[src["code"]] = said                # two candidates in one batch that say the same thing: only the first
         recs.append(rec)
         print(src["code"], rec["dur"], "face", rec["face_ratio"], "REJECT " + ", ".join(rec["reject"]) if rec["reject"] else "ok")
         if not rec["reject"]:
@@ -218,7 +227,7 @@ def render_clip(src_path, rec, pick, out):
         m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]))
     af = "%s,%s,aresample=48000,afade=t=out:st=%.3f:d=0.25" % (edit.AUDIO_PRE, loud, max(0, dur - 0.25))
     sh(*head, "-filter_complex", edit.video_graph(box, anchor, dur, punch, ass_path, FONTS), "-map", "[v]", "-map", "0:a",
-       "-af", af, "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k",
+       "-af", af, *edit.ENC, "-c:a", "aac", "-b:a", "192k",
        "-movflags", "+faststart", "-t", "%.3f" % dur, out)
     os.remove(ass_path)
     first_word = next((w["s"] - s for w in words if w["s"] >= s - 0.05), 99)
@@ -243,9 +252,12 @@ def render():
     model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
     sources = {s["code"]: s for s in load("sources.json")}
     plays = [s["plays"] for s in sources.values()]
+    batch = os.environ.get("OX_BATCH", "")
+    old = os.path.join(OUT, "render.json")
+    keep = json.load(open(old)) if batch and os.path.exists(old) else []    # earlier clips stay in the report untouched
     report = []
     for code, pick in load("picks.json").items():
-        if "hook" not in pick:
+        if "hook" not in pick or (batch and str(pick.get("batch", "")) != batch):
             continue
         name = "ox-%s.mp4" % code
         out = os.path.join(OUT, name)
@@ -257,8 +269,7 @@ def render():
             cv2.imwrite(os.path.join(OUT, "ox-%s.jpg" % code), contact_sheet(
                 samples, "%s  %.1fs  %s" % (code, m["dur"], "PASS" if not bad else "; ".join(bad))),
                 [cv2.IMWRITE_JPEG_QUALITY, 82])
-            sh("ffmpeg", "-y", "-v", "error", "-i", out, "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "30",
-               "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", os.path.join(OUT, "ox-%s.pv.mp4" % code))
+            sh("ffmpeg", "-y", "-v", "error", "-i", out, *edit.PREVIEW, os.path.join(OUT, "ox-%s.pv.mp4" % code))
             report.append({"code": code, "name": name, "dur": round(m["dur"], 1), "hook": pick["hook"], "fail": bad,
                            "score": edit.score(sources[code], plays, m["dur"], pick), "said": said, "measure": m,
                            "caption": edit.post_caption(pick["hook"]), "source": "https://www.instagram.com/reel/%s/" % code})
@@ -267,8 +278,9 @@ def render():
             detail = getattr(e, "stderr", "") or str(e)
             report.append({"code": code, "fail": ["error %s: %s" % (type(e).__name__, str(detail)[-400:])]})
             print(code, report[-1]["fail"][0])
+    redone = {x["code"] for x in report}
     with open(os.path.join(OUT, "render.json"), "w") as f:
-        json.dump(report, f, indent=1)
+        json.dump([x for x in keep if x["code"] not in redone] + report, f, indent=1)
     if report and not any("measure" in x for x in report):
         sys.exit("every render errored: " + report[0]["fail"][0])
 
@@ -285,8 +297,10 @@ def publish():
         items = poolable(json.load(f), load("picks.json"))
     with open(os.path.join(OUT, "index.json"), "w") as f:
         json.dump(items, f)
-    with open(os.path.join(OUT, "upload.txt"), "w") as f:
-        for it in items:
+    batch = os.environ.get("OX_BATCH", "")
+    fresh = [it for it in items if not batch or str(load("picks.json")[it["code"]].get("batch", "")) == batch]
+    with open(os.path.join(OUT, "upload.txt"), "w") as f:      # earlier clips in the pool are left exactly as they are
+        for it in fresh:
             stem = it["name"][:-4]
             f.write("".join(os.path.join(OUT, stem + ext) + "\n" for ext in (".mp4", ".pv.mp4", ".jpg")))
         f.write(os.path.join(OUT, "index.json") + "\n")

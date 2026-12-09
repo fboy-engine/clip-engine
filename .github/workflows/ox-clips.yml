@@ -7,6 +7,9 @@ on:
         type: choice
         options: [scan, render, publish]
         required: true
+      batch:
+        description: "render/publish only picks.json entries with this batch number (empty = all)"
+        default: ""
       limit:
         default: "30"
       skip:
@@ -34,6 +37,7 @@ jobs:
           STAGE: ${{ inputs.stage }}
           LIMIT: ${{ inputs.limit }}
           SKIP: ${{ inputs.skip }}
+          OX_BATCH: ${{ inputs.batch }}
         run: |
           mkdir -p ox-out
           rel() { gh release view "$1" >/dev/null 2>&1 || gh release create "$1" --title "$1" --notes "Oxillery clips" --latest=false; }
@@ -43,6 +47,7 @@ jobs:
               rel oxillery-scan
               gh release upload oxillery-scan ox-out/scan-* --clobber ;;
             render)
+              gh release download oxillery-render -p render.json -D ox-out --clobber || true
               python -m oxillery.run render
               rel oxillery-render
               gh release upload oxillery-render ox-out/ox-*.jpg ox-out/ox-*[0-9A-Za-z_-].mp4 ox-out/render.json --clobber ;;

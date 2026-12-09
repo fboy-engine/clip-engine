@@ -88,5 +88,22 @@ class Edit(unittest.TestCase):
             edit.post_caption("my onlyfans")
 
 
+class DuplicateAndGraphTests(unittest.TestCase):
+    USED = {"A": "what pokemon are mexican well the first one is hawlucha and then ludicolo for sure and more"}
+
+    def test_same_words_other_code_is_a_duplicate(self):
+        self.assertEqual(edit.duplicate_of("What Pokemon are Mexican? Well, the first one is Hawlucha and then Ludicolo for sure", self.USED), "A")
+
+    def test_different_clip_is_not(self):
+        self.assertIsNone(edit.duplicate_of("my dad bought a car and we drove all night long to the beach house", self.USED))
+
+    def test_graph_zooms_per_frame_and_denoises(self):
+        g = edit.video_graph((0, 190, 720, 790), (0.5, 0.4), 20, 12, "x.ass", "f")
+        self.assertIn("eval=frame", g)
+        self.assertIn("hqdn3d", g)
+        self.assertNotIn("zoompan", g)
+        self.assertIn("-crf", edit.ENC)
+
+
 if __name__ == "__main__":
     unittest.main()

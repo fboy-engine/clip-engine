@@ -147,17 +147,51 @@ def ass(words, s, e, hook, handle="oxillery"):
 def video_graph(box, face_xy, dur, punch, ass_path, fonts_dir):
     x, y, cw, ch = box
     px, py, pw, ph = pic_box(cw, ch)
-    n, p = max(1, int(dur * FPS)), int(punch * FPS)
-    z = "1+0.05*min(on/%d,1)+0.05*between(on,%d,%d)" % (n, p, p + 18)
+    N, P = max(1, int(dur * FPS)), int(punch * FPS)
+    # one lanczos resample straight from the source pixels (no double scaling), zoom decided per frame, so the push-in is
+    # smooth to the pixel instead of zoompan's integer jumps. The punch zoom eases in and out (triangle) instead of a step.
+    z = "(1+0.05*min(n/%d,1)+0.05*max(0,1-abs(n-%d)/9))" % (N, P + 9)
     crop = "crop=%d:%d:%d:%d" % (cw, ch, x, y)
     return (
         "[0:v]fps=%d,setsar=1,split[a][b];" % FPS +
         "[a]%s,scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,gblur=sigma=40,eq=brightness=-0.25:saturation=0.9[bg];"
         % (crop, W, H, W, H) +
-        "[b]%s,scale=%d:%d:flags=lanczos,zoompan=z='%s':x='iw*%.4f*(1-1/zoom)':y='ih*%.4f*(1-1/zoom)':d=1:s=%dx%d:fps=%d,"
-        "eq=contrast=1.06:saturation=1.12,unsharp=5:5:0.7:5:5:0,vignette=PI/6[fg];"
-        % (crop, pw * 2, ph * 2, z, face_xy[0], face_xy[1], pw, ph, FPS) +
+        # hqdn3d removes the blocky compression noise before the picture is enlarged; a little fine grain afterwards hides
+        # what is left, which is how real colourists hide upscaling
+        "[b]%s,hqdn3d=1.6:1.6:6:6,scale=w='ceil(%d*%s/2)*2':h='ceil(%d*%s/2)*2':eval=frame:flags=lanczos+accurate_rnd,"
+        "crop=%d:%d:'(in_w-out_w)*%.4f':'(in_h-out_h)*%.4f',"
+        "eq=contrast=1.06:saturation=1.12,unsharp=5:5:0.45:5:5:0,noise=c0s=3:c0f=t,vignette=PI/6[fg];"
+        % (crop, pw, z, ph, z, pw, ph, face_xy[0], face_xy[1]) +
         "[bg][fg]overlay=%d:%d,ass=%s:fontsdir=%s,format=yuv420p[v]" % (px, py, ass_path, fonts_dir))
+
+
+ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-tune", "film", "-profile:v", "high",
+       "-maxrate", "14M", "-bufsize", "28M"]
+PREVIEW = ["-vf", "scale=608:1080:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", "25",
+           "-maxrate", "1600k", "-bufsize", "3200k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart"]
+
+
+def words_of(text):
+    return [t for t in re.sub(r"[^a-z0-9' ]", " ", text.lower()).split() if t]
+
+
+def shingles(text, k=4):
+    w = words_of(text)
+    return {" ".join(w[i:i + k]) for i in range(max(1, len(w) - k + 1))}
+
+
+def duplicate_of(text, used):
+    """Code of an already used clip that says the same thing (same words, or a big overlap of 4-word runs), else None.
+    Catches the same moment re-posted by another account under a different reel code."""
+    mine, w = shingles(text), words_of(text)
+    for code, other in used.items():
+        ow = words_of(other)
+        if len(w) >= 8 and w[:8] == ow[:8]:
+            return code
+        theirs = shingles(other)
+        if mine and theirs and len(mine & theirs) / min(len(mine), len(theirs)) >= 0.5:
+            return code
+    return None
 
 
 AUDIO_PRE = "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=200"

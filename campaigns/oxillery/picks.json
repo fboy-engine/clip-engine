@@ -582,5 +582,51 @@
   "fix": [],
   "batch": "3",
   "note": "Not approved: face visible only 79% (automatic gate)."
+ },
+ "DZDV2-np0E9": {
+  "hook": "Is Oxi a LARPer?",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 7,
+  "fix": [
+   [
+    "$15 ,000",
+    "$15,000"
+   ]
+  ],
+  "batch": "4",
+  "bottom": 0.54
+ },
+ "DY2iYfpzFrs": {
+  "hook": "Every anime dub sounds the same",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "Atliye",
+    "Atelier"
+   ]
+  ],
+  "batch": "4",
+  "bottom": 0.58
+ },
+ "DW45aNsD0Kv": {
+  "hook": "Oceans rising? One Piece.",
+  "hook_score": 8,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "4",
+  "bottom": 0.57
+ },
+ "DW2PnmEj-Bf": {
+  "hook": "Touch my Pokemon cards, go to the fire station",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "4",
+  "bottom": 0.57
  }
 }

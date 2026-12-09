@@ -127,7 +127,7 @@ function makeEnv() {
     getProjectTriggers: () => triggers.map((t) => ({ getHandlerFunction: () => t })),
     newTrigger: (fn) => ({ timeBased: () => ({ everyMinutes: () => ({ create() { triggers.push(fn); } }) }) }),
   };
-  const Utilities = { base64Encode: (b) => Buffer.from(b).toString('base64') };
+  const Utilities = { base64Encode: (b) => Buffer.from(b).toString('base64'), newBlob: (bytes, mime, name) => blobOf(name, mime, Array.from(bytes)) };
   const HtmlService = { createHtmlOutputFromFile: () => ({ setTitle() { return this; }, addMetaTag() { return this; } }) };
 
   class FakeDate extends Date {

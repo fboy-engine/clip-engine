@@ -473,7 +473,8 @@
    ]
   ],
   "batch": "3",
-  "bottom": 0.5
+  "bottom": 0.5,
+  "final_ok": true
  },
  "Dbo__DvzVa1": {
   "hook": "Is a horse cheaper than a car?",
@@ -482,7 +483,8 @@
   "edit": 7,
   "fix": [],
   "batch": "3",
-  "bottom": 0.49
+  "bottom": 0.49,
+  "final_ok": true
  },
  "DbwRkopSbwv": {
   "hook": "Clayface is stealing your girl",
@@ -512,7 +514,8 @@
    ]
   ],
   "batch": "3",
-  "bottom": 0.49
+  "bottom": 0.49,
+  "note": "Not approved: a comic-book image replaces her for about 3 s (she must be visible the whole clip)."
  },
  "DbY8RbVSor_": {
   "hook": "Is spring water just toilet water?",
@@ -526,7 +529,8 @@
    ]
   ],
   "batch": "3",
-  "bottom": 0.48
+  "bottom": 0.48,
+  "final_ok": true
  },
  "Dfhv1iBsvvG": {
   "hook": "Shut up, Jerry",
@@ -544,7 +548,8 @@
    ]
   ],
   "batch": "3",
-  "bottom": 0.62
+  "bottom": 0.62,
+  "final_ok": true
  },
  "DbY8DtWBLTP": {
   "hook": "Kuma deserves more love than Ace",
@@ -566,7 +571,8 @@
    ]
   ],
   "batch": "3",
-  "bottom": 0.45
+  "bottom": 0.45,
+  "final_ok": true
  },
  "DcsE2cPuL4d": {
   "hook": "Does my dog have any thoughts?",
@@ -574,6 +580,7 @@
   "fit": 9,
   "edit": 7,
   "fix": [],
-  "batch": "3"
+  "batch": "3",
+  "note": "Not approved: face visible only 79% (automatic gate)."
  }
 }

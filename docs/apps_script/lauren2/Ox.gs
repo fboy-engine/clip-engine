@@ -2,7 +2,7 @@
  *  a row in the "Oxillery" sheet tab; the ox-post workflow posts approved rows and re-checks every rule itself. */
 var OX_TAB = 'Oxillery';
 var OX_ACCOUNTS = ['oxillery.clip', 'oxillery.cilp', 'oxillery.cilps', 'oxillery.clix', 'oxillery.clixs'];
-var OX_GAP = 2 * 3600000, OX_PER_DAY = 3;
+var OX_GAP = 2 * 3600000, OX_PER_DAY = 12;
 var OX_POOL = 'https://github.com/' + REPO + '/releases/download/oxillery-pool/';
 var OX_FOLDER = 'Oxillery';                                   // private Drive folder with the preview, frames and copy of each clip
 var OX_STOP = ['FAILED', 'UNCERTAIN', 'POSTED_ERROR'];

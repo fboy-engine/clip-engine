@@ -472,7 +472,8 @@
     "$30,000"
    ]
   ],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.5
  },
  "Dbo__DvzVa1": {
   "hook": "Is a horse cheaper than a car?",
@@ -480,7 +481,8 @@
   "fit": 8,
   "edit": 7,
   "fix": [],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.49
  },
  "DbwRkopSbwv": {
   "hook": "Clayface is stealing your girl",
@@ -509,7 +511,8 @@
     "because he's Clayface,"
    ]
   ],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.49
  },
  "DbY8RbVSor_": {
   "hook": "Is spring water just toilet water?",
@@ -522,7 +525,8 @@
     "Brita filter"
    ]
   ],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.48
  },
  "Dfhv1iBsvvG": {
   "hook": "Shut up, Jerry",
@@ -539,7 +543,8 @@
     "ruining this"
    ]
   ],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.62
  },
  "DbY8DtWBLTP": {
   "hook": "Kuma deserves more love than Ace",
@@ -560,7 +565,8 @@
     "you should like Kuma more than Ace."
    ]
   ],
-  "batch": "3"
+  "batch": "3",
+  "bottom": 0.45
  },
  "DcsE2cPuL4d": {
   "hook": "Does my dog have any thoughts?",

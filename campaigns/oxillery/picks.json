@@ -632,5 +632,95 @@
   "batch": "4",
   "bottom": 0.57,
   "final_ok": true
+ },
+ "C9yCWUWynLR": {
+  "hook": "Can you commit to One Piece?",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.51
+ },
+ "C91R5SiRBR3": {
+  "hook": "No wedding until you watch One Piece",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.5
+ },
+ "DAAIRWqp4Cq": {
+  "hook": "Hardest part of being Mexican",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "or chata",
+    "or horchata"
+   ]
+  ],
+  "batch": "5",
+  "bottom": 0.57
+ },
+ "C-qRt1vygZe": {
+  "hook": "Can you do the Wartortle sound?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "war tortle",
+    "Wartortle"
+   ],
+   [
+    "War tortle",
+    "Wartortle"
+   ],
+   [
+    "War tortle.",
+    "Wartortle."
+   ]
+  ],
+  "batch": "5",
+  "bottom": 0.5
+ },
+ "DKqIfrXyZDx": {
+  "hook": "Not Mexican if no pans in the oven",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.46
+ },
+ "C-EaDU6vprQ": {
+  "hook": "Why card collecting is a trap",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.56
+ },
+ "C_qqjfXS5bJ": {
+  "hook": "He skipped the poker rap",
+  "hook_score": 9,
+  "fit": 9,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.52
+ },
+ "DFwnfhYxsYN": {
+  "hook": "Why I do not date",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.62
  }
 }

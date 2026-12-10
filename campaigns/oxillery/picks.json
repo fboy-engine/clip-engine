@@ -918,5 +918,50 @@
   "batch": "7",
   "bottom": 0.48,
   "final_ok": true
+ },
+ "DTJ75l9AEIV": {
+  "hook": "Watching JJK dub while eating soup",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "8",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "C9p1lXMvIBM": {
+  "hook": "Did you act like a cat as a kid?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "8",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "C9Lv1Jpvmpr": {
+  "hook": "Does your dog smell too?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "8",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DYKkO4fuOzq": {
+  "hook": "The highlight of my day at 30",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "ascended heroes",
+    "Ascended Heroes"
+   ]
+  ],
+  "batch": "8",
+  "bottom": 0.48,
+  "final_ok": true
  }
 }

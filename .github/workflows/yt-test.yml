@@ -4,5 +4,11 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install -q yt-dlp
-      - run: yt-dlp -f "best[height<=720]" -o /tmp/s.mp4 "https://www.youtube.com/watch?v=9FVQV3i8KCQ" && ls -l /tmp/s.mp4 || echo YTDLP_BLOCKED
+      - run: pip install -q -U yt-dlp
+      - env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          printf '%s' "$YT_COOKIES" > /tmp/c.txt
+          yt-dlp --cookies /tmp/c.txt -f "best[height<=720]/best" -o /tmp/s.mp4 "https://www.youtube.com/watch?v=9FVQV3i8KCQ" 2>&1 | sed 's/cookies.*//' | tail -8
+          ls -l /tmp/s.mp4 && echo YT_OK || echo YT_FAIL
+          rm -f /tmp/c.txt

@@ -2,8 +2,8 @@
 import re
 
 W, H, FPS = 1080, 1920, 30
-PIC_TOP, PIC_MAXH = 300, 1020          # picture band; all text sits outside it, so it can never cover her face
-HOOK_Y, CAP_Y, HANDLE_Y = 170, 1420, 1545   # handle stays above Instagram's bottom overlay
+PIC_TOP, PIC_MAXH = 270, 1100          # picture band; all text sits outside it, so it can never cover her face
+HOOK_Y, CAP_Y, HANDLE_Y = 170, 1450, 1565   # handle stays above Instagram's bottom overlay
 BANNED = re.compile(r"only\s?fans|fansly|\bnsfw\b|\bporn|\bnudes?\b|\bsex(y|ual)?\b|\bboobs?\b|\btits\b|paypig|"
                     r"subscribe to my|link in (my )?bio|exclusive content|custom (video|content)|buy my", re.I)
 FILLER = {"um", "uh", "uhm", "so", "okay", "ok", "like", "and", "well", "yeah", "hmm"}
@@ -158,14 +158,14 @@ def video_graph(box, face_xy, dur, punch, ass_path, fonts_dir):
         % (crop, W, H, W, H) +
         # hqdn3d removes the blocky compression noise before the picture is enlarged; a little fine grain afterwards hides
         # what is left, which is how real colourists hide upscaling
-        "[b]%s,hqdn3d=1.6:1.6:6:6,scale=w='ceil(%d*%s/2)*2':h='ceil(%d*%s/2)*2':eval=frame:flags=lanczos+accurate_rnd,"
+        "[b]%s,hqdn3d=1.2:1.2:4:4,scale=w='ceil(%d*%s/2)*2':h='ceil(%d*%s/2)*2':eval=frame:flags=lanczos+accurate_rnd,"
         "crop=%d:%d:'(in_w-out_w)*%.4f':'(in_h-out_h)*%.4f',"
-        "eq=contrast=1.06:saturation=1.12,unsharp=5:5:0.45:5:5:0,noise=c0s=3:c0f=t,vignette=PI/6[fg];"
+        "eq=contrast=1.06:saturation=1.12,unsharp=5:5:0.8:3:3:0.0,noise=c0s=2:c0f=t,vignette=PI/6[fg];"
         % (crop, pw, z, ph, z, pw, ph, face_xy[0], face_xy[1]) +
         "[bg][fg]overlay=%d:%d,ass=%s:fontsdir=%s,format=yuv420p[v]" % (px, py, ass_path, fonts_dir))
 
 
-ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-tune", "film", "-profile:v", "high",
+ENC = ["-c:v", "libx264", "-preset", "slow", "-crf", "15", "-tune", "film", "-profile:v", "high",
        "-maxrate", "14M", "-bufsize", "28M"]
 PREVIEW = ["-vf", "scale=608:1080:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", "25",
            "-maxrate", "1600k", "-bufsize", "3200k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart"]

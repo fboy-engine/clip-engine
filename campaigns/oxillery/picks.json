@@ -760,5 +760,126 @@
   "batch": "5",
   "bottom": 0.48,
   "final_ok": true
+ },
+ "DDBj1x-xndE": {
+  "hook": "Are you a 10 or a 9?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DKTgjqnx8HP": {
+  "hook": "This game beat God of War for me",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "C-N80jnyqIL": {
+  "hook": "Rate my velociraptor screech",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DBxA8zRuP-Z": {
+  "hook": "Best underrated anime ever?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [
+   [
+    "Tomaki",
+    "Tamaki"
+   ],
+   [
+    "Tha Force",
+    "Fire Force"
+   ],
+   [
+    "animates",
+    "animes"
+   ],
+   [
+    "sole leader",
+    "Soul Eater"
+   ]
+  ],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "C8tDZ0LtkuM": {
+  "hook": "Why we would never date",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "tier three",
+    "number three"
+   ]
+  ],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DEYfVGNSccf": {
+  "hook": "Why are there no sitcoms left?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "signfold",
+    "Seinfeld"
+   ],
+   [
+    "an enemy",
+    "a new one"
+   ]
+  ],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DFjDVKuSTK3": {
+  "hook": "I only like men who game",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "as important things",
+    "a lot of important things"
+   ]
+  ],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DFgVkzhzNaw": {
+  "hook": "Am I wife material?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "white material",
+    "wife material"
+   ]
+  ],
+  "batch": "6",
+  "bottom": 0.48,
+  "final_ok": true
  }
 }

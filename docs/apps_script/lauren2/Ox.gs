@@ -7,7 +7,7 @@ var OX_RESET = Date.parse('2026-12-09T17:20:00Z');          // posts before this
 var OX_POOL = 'https://github.com/' + REPO + '/releases/download/oxillery-pool/';
 var OX_FOLDER = 'Oxillery';                                   // private Drive folder with the preview, frames and copy of each clip
 var OX_STOP = ['FAILED', 'UNCERTAIN', 'POSTED_ERROR'];
-var OX_USED = ['APPROVED', 'POSTING', 'POSTED', 'UNCERTAIN', 'POSTED_ERROR', 'SEEN_UNCERTAIN'];
+var OX_USED = ['APPROVED', 'POSTING', 'POSTED', 'UNCERTAIN', 'POSTED_ERROR', 'SEEN_UNCERTAIN', 'DELETED'];
 
 function oxSheet_() {
   var ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName(OX_TAB);
@@ -46,7 +46,7 @@ function oxState() {
     accounts: OX_ACCOUNTS.map(function (a) { return oxAccount_(a, rows, now); }),
     clips: oxPool_().filter(function (c) { return !used[c.name]; }),
     stop: stop && {account: stop.account, clip: stop.clip, state: stop.state, note: stop.note, link: stop.link},
-    recent: rows.slice(-8).reverse().map(function (r) {
+    recent: rows.filter(function (r) { return r.state !== 'DELETED'; }).slice(-8).reverse().map(function (r) {
       return {clip: r.clip, account: r.account, state: r.state, link: r.link, posted: r.posted, note: r.note, n: r.n, submitted: !!r.submitted};
     })
   };
@@ -71,6 +71,21 @@ function oxClear() {
       if (r.state === 'FAILED') sh.getRange(r.n, 3).setValue('SEEN_FAILED');
       if (r.state === 'UNCERTAIN' || r.state === 'POSTED_ERROR') sh.getRange(r.n, 3).setValue('SEEN_UNCERTAIN');
     });
+    return {ok: true, state: oxState()};
+  });
+}
+/** Delete button: trashes the clip's files (clip, preview, frames) in the Oxillery Drive folder and marks the clip as used,
+ *  so it never comes back. Refused while the clip is being posted or was already posted. */
+function oxDelete(clip) {
+  return withLock_(function () {
+    if (!/^ox-[A-Za-z0-9_-]+\.mp4$/.test(clip)) return {ok: false, message: 'Bad clip name.', state: oxState()};
+    var rows = oxRows_();
+    if (rows.some(function (r) { return r.clip === clip && OX_USED.indexOf(r.state) >= 0 && r.state !== 'DELETED'; }))
+      return {ok: false, message: 'That clip is being posted or was already posted.', state: oxState()};
+    var fo = oxFolder_(), st = oxStem_(clip);
+    ['.mp4', '.pv.mp4', '.jpg'].forEach(function (x) { var it = fo.getFilesByName(st + x); while (it.hasNext()) it.next().setTrashed(true); });
+    oxSheet_().appendRow([clip, '', 'DELETED', '', new Date().toISOString(), '', 'deleted from the page', '']);
+    SpreadsheetApp.flush();
     return {ok: true, state: oxState()};
   });
 }
@@ -119,7 +134,7 @@ function oxSync() {
     var p = props_(), n = 0, log = {t: new Date().toISOString(), added: 0, errors: []};
     try {
       var fo = oxFolder_(), rows = oxRows_(), used = {}, posted = {};
-      rows.forEach(function (r) { if (OX_USED.indexOf(r.state) >= 0) used[oxStem_(r.clip)] = 1; if (r.state === 'POSTED') posted[oxStem_(r.clip)] = 1; });
+      rows.forEach(function (r) { if (OX_USED.indexOf(r.state) >= 0) used[oxStem_(r.clip)] = 1; if (r.state === 'POSTED' || r.state === 'DELETED') posted[oxStem_(r.clip)] = 1; });
       var all = fo.getFiles();
       while (all.hasNext()) { var f = all.next(); if (posted[oxStem_(f.getName())]) f.setTrashed(true); }
       var assets = oxListAssets_(log);

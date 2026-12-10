@@ -1,8 +1,7 @@
 /**
  * Clip review page (Apps Script web app). Drive folder "ClipPool" = clips waiting for your decision.
  * Rounds: clips come into the page only when the timer is open (150 min after the last post).
- * Approve (one per round) -> wait for the link -> Copy link -> the clip is trashed. Keep = hidden until the
- * next round. Delete = trash. New passing clips are copied in from the GitHub release "pool" (public, no secrets).
+ * Approve (one per round) -> wait for the link -> Copy link -> the clip is trashed. Delete = trash (also for new clips that wait for the timer). New passing clips are copied in from the GitHub release "pool" (public, no secrets).
  */
 var SHEET_ID = '1VYtK6mm40NXyB6ixLRoMtsc5yDxFXX9u_FUCcLGLvh8';
 var POOL_NAME = 'Lauren';
@@ -186,11 +185,12 @@ function getState() {
 function decide(id, action) {
   return withLock_(function () {
     var p = props_(), st = getState();
-    if (st.phase !== 'list') return {ok: false, message: 'Nothing to decide right now.', state: st};
-    var f = inPool_(id);
-    if (f.getDescription() !== 'shown') return {ok: false, message: 'That clip already has a decision.', state: getState()};
-    if (action === 'delete') { trashPv_(f); f.setTrashed(true); }
-    else if (action === 'keep') f.setDescription('held:' + Date.now());
+    if (action !== 'delete' && st.phase !== 'list') return {ok: false, message: 'Nothing to decide right now.', state: st};
+    var f = inPool_(id), d = f.getDescription();
+    if (action === 'delete') {                          // works on listed clips and on new clips that are still waiting for the timer
+      if (d === 'approved') return {ok: false, message: 'That clip is being posted.', state: st};
+      trashPv_(f); f.setTrashed(true);
+    } else if (d !== 'shown') return {ok: false, message: 'That clip already has a decision.', state: getState()};
     else if (action === 'approve') {
       if (!st.open) return {ok: false, message: 'Approve is not open yet.', state: st};
       p.setProperty('APPROVED_ID', id); p.setProperty('APPROVED_AT', String(Date.now()));

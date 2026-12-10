@@ -1,0 +1,8 @@
+name: yt-test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q yt-dlp
+      - run: yt-dlp -f "best[height<=720]" -o /tmp/s.mp4 "https://www.youtube.com/watch?v=9FVQV3i8KCQ" && ls -l /tmp/s.mp4 || echo YTDLP_BLOCKED

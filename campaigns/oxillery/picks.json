@@ -640,7 +640,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.51
+  "bottom": 0.51,
+  "final_ok": true
  },
  "C91R5SiRBR3": {
   "hook": "No wedding until you watch One Piece",
@@ -649,7 +650,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.5
+  "bottom": 0.5,
+  "final_ok": true
  },
  "DAAIRWqp4Cq": {
   "hook": "Hardest part of being Mexican",
@@ -663,7 +665,8 @@
    ]
   ],
   "batch": "5",
-  "bottom": 0.57
+  "bottom": 0.57,
+  "final_ok": true
  },
  "C-qRt1vygZe": {
   "hook": "Can you do the Wartortle sound?",
@@ -685,7 +688,8 @@
    ]
   ],
   "batch": "5",
-  "bottom": 0.5
+  "bottom": 0.5,
+  "note": "Not approved: cutaway frames where she is not on screen."
  },
  "DKqIfrXyZDx": {
   "hook": "Not Mexican if no pans in the oven",
@@ -694,7 +698,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.46
+  "bottom": 0.46,
+  "final_ok": true
  },
  "C-EaDU6vprQ": {
   "hook": "Why card collecting is a trap",
@@ -703,7 +708,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.56
+  "bottom": 0.56,
+  "final_ok": true
  },
  "C_qqjfXS5bJ": {
   "hook": "He skipped the poker rap",
@@ -712,7 +718,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.52
+  "bottom": 0.52,
+  "final_ok": true
  },
  "DFwnfhYxsYN": {
   "hook": "Why I do not date",
@@ -721,7 +728,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.62
+  "bottom": 0.62,
+  "note": "Not approved: crop zooms to eyes only."
  },
  "DK3C9LOSdRT": {
   "hook": "Is this a tax write-off?",
@@ -730,7 +738,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.41
+  "bottom": 0.41,
+  "final_ok": true
  },
  "DKp-g21BlB0": {
   "hook": "How stinky is too stinky?",
@@ -739,7 +748,8 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.48
+  "bottom": 0.48,
+  "note": "Not approved: crop cuts the face."
  },
  "DSWHRxADxv3": {
   "hook": "He sent me a crusty first edition Lugia",
@@ -748,6 +758,7 @@
   "edit": 7,
   "fix": [],
   "batch": "5",
-  "bottom": 0.48
+  "bottom": 0.48,
+  "final_ok": true
  }
 }

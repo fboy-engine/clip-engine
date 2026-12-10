@@ -881,5 +881,42 @@
   "batch": "6",
   "bottom": 0.48,
   "final_ok": true
+ },
+ "DGeJNv8y-hi": {
+  "hook": "Do I look like I go outside?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "7",
+  "bottom": 0.48,
+  "final_ok": true
+ },
+ "DRA_vugk08K": {
+  "hook": "My most expensive Pokémon box",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "Pancho",
+    "Poncho"
+   ],
+   [
+    "$22 ,000",
+    "$22,000"
+   ],
+   [
+    "$12 ,000",
+    "$12,000"
+   ],
+   [
+    "$25 ,000",
+    "$25,000"
+   ]
+  ],
+  "batch": "7",
+  "bottom": 0.48,
+  "final_ok": true
  }
 }

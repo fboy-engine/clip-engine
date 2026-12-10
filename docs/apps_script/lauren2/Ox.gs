@@ -24,9 +24,22 @@ function oxRows_() {
             approved: Date.parse(String(r[4])) || 0, posted: Date.parse(String(r[5])) || 0, note: String(r[6]), submitted: String(r[7])};
   });
 }
-function oxPool_() {
-  var r = UrlFetchApp.fetch(OX_POOL + 'index.json', {muteHttpExceptions: true, followRedirects: true});
-  return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : [];
+function oxPool_() {                                          // GitHub sometimes does not answer for a moment: retry, then fall back to the last good list
+  var cache = CacheService.getScriptCache(), last = null;
+  for (var i = 0; i < 3; i++) {
+    try {
+      var r = UrlFetchApp.fetch(OX_POOL + 'index.json', {muteHttpExceptions: true, followRedirects: true});
+      if (r.getResponseCode() === 200) {
+        var t = r.getContentText();
+        try { cache.put('OX_POOL_LAST', t, 21600); } catch (e) {}
+        return JSON.parse(t);
+      }
+    } catch (e) { last = e; }
+    Utilities.sleep(800);
+  }
+  var c = cache.get('OX_POOL_LAST');
+  if (c) return JSON.parse(c);
+  throw last || new Error('The clip list is not reachable right now.');
 }
 function oxAccount_(name, rows, now) {
   var mine = rows.filter(function (r) { return r.account === name && OX_USED.indexOf(r.state) >= 0; });

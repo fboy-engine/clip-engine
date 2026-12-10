@@ -722,5 +722,32 @@
   "fix": [],
   "batch": "5",
   "bottom": 0.62
+ },
+ "DK3C9LOSdRT": {
+  "hook": "Is this a tax write-off?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.41
+ },
+ "DKp-g21BlB0": {
+  "hook": "How stinky is too stinky?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.48
+ },
+ "DSWHRxADxv3": {
+  "hook": "He sent me a crusty first edition Lugia",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "5",
+  "bottom": 0.48
  }
 }

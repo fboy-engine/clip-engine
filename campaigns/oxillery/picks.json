@@ -1155,5 +1155,74 @@
   "bottom": 0.63,
   "final_ok": false,
   "note": "face cropped to eyes"
+ },
+ "DUbvXO_EgF5": {
+  "hook": "Sanji needed this one change",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "Sange",
+    "Sanji"
+   ],
+   [
+    "Sora",
+    "Zoro"
+   ]
+  ],
+  "bottom": 0.54,
+  "batch": "11",
+  "final_ok": false,
+  "note": "batch 11 awaiting frame review"
+ },
+ "DDQsqlpM9jq": {
+  "hook": "Is this horchata any good?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "Marachata",
+    "Horchata"
+   ],
+   [
+    "chata",
+    "horchata"
+   ]
+  ],
+  "bottom": 0.53,
+  "batch": "11",
+  "final_ok": false,
+  "note": "batch 11 awaiting frame review"
+ },
+ "C__u49fS6ge": {
+  "hook": "My only skill is Pokemon",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [
+   [
+    "poker wrap",
+    "Pokerap"
+   ]
+  ],
+  "bottom": 0.54,
+  "batch": "11",
+  "final_ok": false,
+  "note": "batch 11 awaiting frame review"
+ },
+ "DJiZlLxJVzW": {
+  "hook": "Your mom sold these Pokemon cards?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "bottom": 0.46,
+  "start": 0.0,
+  "end": 19.0,
+  "batch": "11",
+  "final_ok": false,
+  "note": "batch 11 awaiting frame review"
  }
 }

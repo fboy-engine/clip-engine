@@ -4,7 +4,8 @@ Repo: fboy-engine/clip-engine, branch main. Last updated: 2026-11-25 ~18:00 Kara
 Every Claude: read this whole file, do the next undone item, tick it, commit after EVERY change (small commits, CI must stay green), and keep this file true. Trust `git log` over HANDOFF.md (stale). Other docs: docs/CAMPAIGN_HANDOFF.md (Part B).
 
 ## OXILLERY CLIPS STATE (2026-12-11, Claude Sonnet 5.5)
-- Pool (release oxillery-pool): 58 clips, no duplicate names/hooks. Batch 11: 1 of 4 passed frame review. Batch 12: 3 of 8 passed. Rejections: cutaways, other people, garbled transcripts, face gate.
+- Pool (release oxillery-pool): 63 clips, no duplicate names/hooks. Batch 13 (long-reel windows from scans 797/987): 5 of 5 passed frame review. NOTE: reels from scan-987 are NOT in sources.json; render fails with KeyError until you add the entry with a fresh video link (GETANYAPI_GET_INSTAGRAM_POST, max_cost_usd 0.01). 4 were added this way. About 55 other scan-987 codes still lack entries.
+- Earlier line: pool was 58 after batch 12. Batch 11: 1 of 4 passed frame review. Batch 12: 3 of 8 passed. Rejections: cutaways, other people, garbled transcripts, face gate.
 - Scans done: 797 (190), 987 (64), 0 (165, file scan-00.json). All scanned codes are in seen.json (1048). 3 reels in scan-00 errored 403 (expired links): refresh and rescan.
 - Not done: most long reels (see scan-987: 49 long passes) have not been windowed or picked (use pick start/end; helper idea: sentence-aligned windows where ft all 1 and mt all 0). Re-check scan-797 passes not picked.
 - The fix pairs in picks.json did not always apply (case/whole-token). Check edit.py before relying on them.

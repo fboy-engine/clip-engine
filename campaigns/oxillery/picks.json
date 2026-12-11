@@ -1174,7 +1174,7 @@
   "bottom": 0.54,
   "batch": "11",
   "final_ok": false,
-  "note": "batch 11 awaiting frame review"
+  "note": "rejected: different-looking red-haired person, character names mis-transcribed"
  },
  "DDQsqlpM9jq": {
   "hook": "Is this horchata any good?",
@@ -1194,7 +1194,7 @@
   "bottom": 0.53,
   "batch": "11",
   "final_ok": false,
-  "note": "batch 11 awaiting frame review"
+  "note": "rejected: transcript garbled (horchata/gaiitos) and fix pairs not applied"
  },
  "C__u49fS6ge": {
   "hook": "My only skill is Pokemon",
@@ -1209,8 +1209,8 @@
   ],
   "bottom": 0.54,
   "batch": "11",
-  "final_ok": false,
-  "note": "batch 11 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok: face full, single person, clean captions; subtitle says \"wrap\" for Pokerap (ASR)"
  },
  "DJiZlLxJVzW": {
   "hook": "Your mom sold these Pokemon cards?",
@@ -1223,6 +1223,6 @@
   "end": 19.0,
   "batch": "11",
   "final_ok": false,
-  "note": "batch 11 awaiting frame review"
+  "note": "rejected: scene cut at ~6s to outdoor shot with another person/cutaway"
  }
 }

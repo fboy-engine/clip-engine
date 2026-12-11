@@ -3,6 +3,14 @@
 Repo: fboy-engine/clip-engine, branch main. Last updated: 2026-11-25 ~18:00 Karachi (12:40Z) by Claude session 4.
 Every Claude: read this whole file, do the next undone item, tick it, commit after EVERY change (small commits, CI must stay green), and keep this file true. Trust `git log` over HANDOFF.md (stale). Other docs: docs/CAMPAIGN_HANDOFF.md (Part B).
 
+## OXILLERY CLIPS STATE (2026-12-11, Claude Sonnet 5.5)
+- Pool (release oxillery-pool): 58 clips, no duplicate names/hooks. Batch 11: 1 of 4 passed frame review. Batch 12: 3 of 8 passed. Rejections: cutaways, other people, garbled transcripts, face gate.
+- Scans done: 797 (190), 987 (64), 0 (165, file scan-00.json). All scanned codes are in seen.json (1048). 3 reels in scan-00 errored 403 (expired links): refresh and rescan.
+- Not done: most long reels (see scan-987: 49 long passes) have not been windowed or picked (use pick start/end; helper idea: sentence-aligned windows where ft all 1 and mt all 0). Re-check scan-797 passes not picked.
+- The fix pairs in picks.json did not always apply (case/whole-token). Check edit.py before relying on them.
+- Tests: unit-tests fixed (Keep removed on purpose; picture band starts at PIC_TOP=270).
+- Her feed is mostly profane or has other people, so expect a low pass rate (about 1 in 3 of picked clips).
+
 ## BATCH (2026-11-27 ~12:05 Karachi, Claude Sonnet 5.5) - READ THE RESULTS, DO NOT RE-DISPATCH BLINDLY
 - Built (1659d19, unit-tests green run 45955447463): `.github/workflows/batch.yml` + `clip_engine/batch.py` + `tests/test_batch.py`; clip.yml is now also callable (`workflow_call`, extra input `tag`; manual runs unchanged); `find` writes an empty candidates.json when there is nothing to rank.
 - What it does: find on 8 stream sections and 8 short clips -> every stream candidate padded 14 s (min 54 s window), dense; each clip's top window plain AND dense; plus the regression window (2100-2700, render 365-419, dense), which must pass. Max 6 at once. A rejection never stops the others. No gate changed.

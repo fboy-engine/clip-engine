@@ -1224,5 +1224,93 @@
   "batch": "11",
   "final_ok": false,
   "note": "rejected: scene cut at ~6s to outdoor shot with another person/cutaway"
+ },
+ "DcrLsPgvjDH": {
+  "hook": "Our taxi in Venice is a boat",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.53,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "DWFB7DOgTNI": {
+  "hook": "This Pokemon figure can flex",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.5,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "DQFSQyTkjnU": {
+  "hook": "This looks exactly like my dog",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.7,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "DAoTkcJyK-W": {
+  "hook": "Underrated anime you need to watch",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.6,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "DXwPc77JVWj": {
+  "hook": "Pokemon 30th anniversary is so cute",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.7,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "Db837mSvyBN": {
+  "hook": "Dragon Ball Z shoes are insane",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.47,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "DWrpFUvgZ0D": {
+  "hook": "Am I a fake Mexican?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.7,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
+ },
+ "Dfhw7kbBYPA": {
+  "hook": "Do Mexicans need a truck?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "12",
+  "bottom": 0.67,
+  "final_ok": false,
+  "note": "batch 12 awaiting frame review"
  }
 }

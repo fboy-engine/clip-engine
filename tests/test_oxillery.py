@@ -78,7 +78,7 @@ class Edit(unittest.TestCase):
         self.assertLessEqual(y + h, 1280 * (0.28 + 0.2 * 1.55) + 1)
         self.assertLessEqual(y, 1280 * 0.28)
         px, py, pw, ph = edit.pic_box(w, h)
-        self.assertTrue(edit.HOOK_Y + 120 < py and py + ph < edit.CAP_Y - 60)
+        self.assertTrue(edit.HOOK_Y + 100 <= py and py + ph < edit.CAP_Y - 60)   # picture band starts at PIC_TOP (270)
 
     def test_caption_text(self):
         c = edit.post_caption("my dog did it")

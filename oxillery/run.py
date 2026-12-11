@@ -108,28 +108,32 @@ def analyse(model, src):
     path = download(src["video"], os.path.join(OUT, src["code"] + ".src.mp4"))
     w, h, dur, audio = probe(path)
     words = transcribe(model, path) if audio else []
-    samples, found, many = [], [], 0
+    samples, found, many, ft, mt = [], [], 0, [], []
     for _, f in frames(path, 0.5, dur):
         samples.append(f)
         fs = faces(f)
         if fs:
             found.append(max(fs, key=lambda b: b[2] * b[3]))
-        many += sum(b[2] * b[3] > 0.01 for b in fs) > 1
+        mflag = sum(b[2] * b[3] > 0.01 for b in fs) > 1
+        many += mflag
+        ft.append(1 if fs else 0)
+        mt.append(1 if mflag else 0)
     face = [round(float(v), 4) for v in np.median(np.array(found), axis=0)] if found else None
     rec = {"code": src["code"], "w": w, "h": h, "dur": round(dur, 2), "words": words, "face": face,
-           "face_ratio": round(len(found) / max(1, len(samples)), 2), "multi_ratio": round(many / max(1, len(samples)), 2)}
+           "face_ratio": round(len(found) / max(1, len(samples)), 2), "multi_ratio": round(many / max(1, len(samples)), 2),
+           "ft": ft, "mt": mt, "long": dur > 35.5}      # ft/mt: per half-second face / more-than-one-person flags, so a clean window can be chosen later
     rec["content"] = content_rows(samples, face) if face else (0.0, 1.0)
     text = " ".join(x["w"] for x in words) + " " + src.get("caption", "")
     why = []
-    if not 10 <= dur <= 35.5:
+    if not 10 <= dur <= 130:                          # a long reel is allowed: a clean 12-35 s window is cut out of it with pick start/end
         why.append("length")
     if not edit.speech_ok(words, dur):
         why.append("no clear English speech")
     if edit.BANNED.search(text):
         why.append("banned words")
-    if rec["face_ratio"] < 0.85:
+    if rec["face_ratio"] < 0.85 and not rec["long"]:
         why.append("face not visible throughout")
-    if rec["multi_ratio"] > 0.25:
+    if rec["multi_ratio"] > 0.25 and not rec["long"]:
         why.append("more than one person")
     rec["reject"] = why
     return rec, samples

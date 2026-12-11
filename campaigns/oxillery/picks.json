@@ -1387,7 +1387,7 @@
   "batch": "14",
   "bottom": 0.53,
   "final_ok": false,
-  "note": "batch 14 awaiting frame review"
+  "note": "rejected: cutaway to event photo with other people at ~6s; transcript garbled"
  },
  "DgoAWbFO3Tt": {
   "hook": "Pokemon cards or a house?",
@@ -1397,8 +1397,8 @@
   "fix": [],
   "batch": "14",
   "bottom": 0.54,
-  "final_ok": false,
-  "note": "batch 14 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok at 1s and 6s: single person, clean captions"
  },
  "DfhxTflSTqy": {
   "hook": "If you are not subbed, who are you?",
@@ -1409,7 +1409,7 @@
   "batch": "14",
   "bottom": 0.55,
   "final_ok": false,
-  "note": "batch 14 awaiting frame review"
+  "note": "rejected: face cropped too tight (forehead cut)"
  },
  "C_9idP1p115": {
   "hook": "I fought karaoke until 2 a.m.",
@@ -1420,7 +1420,7 @@
   "batch": "14",
   "bottom": 0.53,
   "final_ok": false,
-  "note": "batch 14 awaiting frame review"
+  "note": "rejected: transcript garbled in subtitles (\"open cars and go out\")"
  },
  "DVuMZi2j5RP": {
   "hook": "The gift I got that is too big",
@@ -1431,6 +1431,6 @@
   "batch": "14",
   "bottom": 0.52,
   "final_ok": false,
-  "note": "batch 14 awaiting frame review"
+  "note": "rejected: face gate 89%"
  }
 }

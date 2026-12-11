@@ -1432,5 +1432,83 @@
   "bottom": 0.52,
   "final_ok": false,
   "note": "rejected: face gate 89%"
+ },
+ "CszA10MpKU1": {
+  "hook": "This Dragon Ball moment is so cute",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.64,
+  "start": 8.0,
+  "end": 21.1,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
+ },
+ "Cy65WLSvkhV": {
+  "hook": "Is Goku impressed by a kid's flip?",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.7,
+  "start": 11.4,
+  "end": 28.4,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
+ },
+ "Cry7QhqAfY2": {
+  "hook": "Nimbus, where have you been?",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.69,
+  "start": 0.8,
+  "end": 18.7,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
+ },
+ "DPtvjnTjjkE": {
+  "hook": "Is this Pokemon pack worth opening?",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.51,
+  "start": 16.1,
+  "end": 34.2,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
+ },
+ "DdcbhcgybfH": {
+  "hook": "I got this Pokemon set for $75",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.5,
+  "start": 5.7,
+  "end": 37.3,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
+ },
+ "CrO3PQ2LNNN": {
+  "hook": "This anime fight is insane",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "15",
+  "bottom": 0.7,
+  "start": 0.0,
+  "end": 16.6,
+  "final_ok": false,
+  "note": "batch 15 long-reel window, awaiting frame review"
  }
 }

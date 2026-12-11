@@ -1377,5 +1377,60 @@
   "end": 59.1,
   "final_ok": true,
   "note": "frames ok at 1s and 6s: single person (cosplay wig), clean captions, face fully visible"
+ },
+ "Df5ExmBhe8W": {
+  "hook": "People think my stories are lies",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "14",
+  "bottom": 0.53,
+  "final_ok": false,
+  "note": "batch 14 awaiting frame review"
+ },
+ "DgoAWbFO3Tt": {
+  "hook": "Pokemon cards or a house?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "14",
+  "bottom": 0.54,
+  "final_ok": false,
+  "note": "batch 14 awaiting frame review"
+ },
+ "DfhxTflSTqy": {
+  "hook": "If you are not subbed, who are you?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "14",
+  "bottom": 0.55,
+  "final_ok": false,
+  "note": "batch 14 awaiting frame review"
+ },
+ "C_9idP1p115": {
+  "hook": "I fought karaoke until 2 a.m.",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "14",
+  "bottom": 0.53,
+  "final_ok": false,
+  "note": "batch 14 awaiting frame review"
+ },
+ "DVuMZi2j5RP": {
+  "hook": "The gift I got that is too big",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "14",
+  "bottom": 0.52,
+  "final_ok": false,
+  "note": "batch 14 awaiting frame review"
  }
 }

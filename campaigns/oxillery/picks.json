@@ -1390,7 +1390,7 @@
   "note": "rejected: cutaway to event photo with other people at ~6s; transcript garbled"
  },
  "DgoAWbFO3Tt": {
-  "hook": "Pokemon cards or a house?",
+  "hook": "My Pokemon cards are worth $800,000",
   "hook_score": 7,
   "fit": 8,
   "edit": 7,
@@ -1398,7 +1398,7 @@
   "batch": "14",
   "bottom": 0.54,
   "final_ok": true,
-  "note": "frames ok at 1s and 6s: single person, clean captions"
+  "note": "frames ok at 1s and 6s: single person, clean captions | hook renamed to avoid duplicate hook with De96a0FvLyn"
  },
  "DfhxTflSTqy": {
   "hook": "If you are not subbed, who are you?",

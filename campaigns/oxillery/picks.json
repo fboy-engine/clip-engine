@@ -1234,7 +1234,7 @@
   "batch": "12",
   "bottom": 0.53,
   "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "note": "rejected: transcript garbled (\"us to cases\"), travel cutaway"
  },
  "DWFB7DOgTNI": {
   "hook": "This Pokemon figure can flex",
@@ -1244,8 +1244,8 @@
   "fix": [],
   "batch": "12",
   "bottom": 0.5,
-  "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok; at ~6s she holds a plush up so her hair is slightly cut at the top, face still visible"
  },
  "DQFSQyTkjnU": {
   "hook": "This looks exactly like my dog",
@@ -1256,7 +1256,7 @@
   "batch": "12",
   "bottom": 0.7,
   "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "note": "rejected: top half is a game-cover cutaway, she is small at the bottom"
  },
  "DAoTkcJyK-W": {
   "hook": "Underrated anime you need to watch",
@@ -1266,8 +1266,8 @@
   "fix": [],
   "batch": "12",
   "bottom": 0.6,
-  "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok: single person, clean captions"
  },
  "DXwPc77JVWj": {
   "hook": "Pokemon 30th anniversary is so cute",
@@ -1278,7 +1278,7 @@
   "batch": "12",
   "bottom": 0.7,
   "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "note": "rejected: product-image cutaway with old burned-in captions"
  },
  "Db837mSvyBN": {
   "hook": "Dragon Ball Z shoes are insane",
@@ -1289,7 +1289,7 @@
   "batch": "12",
   "bottom": 0.47,
   "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "note": "rejected: face gate 85%"
  },
  "DWrpFUvgZ0D": {
   "hook": "Am I a fake Mexican?",
@@ -1300,7 +1300,7 @@
   "batch": "12",
   "bottom": 0.7,
   "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "note": "rejected: face gate 58%, slide cutaway"
  },
  "Dfhw7kbBYPA": {
   "hook": "Do Mexicans need a truck?",
@@ -1310,7 +1310,7 @@
   "fix": [],
   "batch": "12",
   "bottom": 0.67,
-  "final_ok": false,
-  "note": "batch 12 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok: single person, clean captions"
  }
 }

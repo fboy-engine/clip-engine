@@ -1312,5 +1312,70 @@
   "bottom": 0.67,
   "final_ok": true,
   "note": "frames ok: single person, clean captions"
+ },
+ "DYNtrLjBsPC": {
+  "hook": "Baby 5 was wasted potential",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "13",
+  "bottom": 0.59,
+  "start": 0.0,
+  "end": 22.0,
+  "final_ok": false,
+  "note": "batch 13 long-reel window, awaiting frame review"
+ },
+ "DX5Ux9EP2NZ": {
+  "hook": "Sanji got nerfed in his designs",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "13",
+  "bottom": 0.55,
+  "start": 0.0,
+  "end": 15.2,
+  "final_ok": false,
+  "note": "batch 13 long-reel window, awaiting frame review"
+ },
+ "DRKoGyqErMS": {
+  "hook": "Should I eat his face first?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "13",
+  "bottom": 0.58,
+  "start": 9.8,
+  "end": 23.9,
+  "final_ok": false,
+  "note": "batch 13 long-reel window, awaiting frame review"
+ },
+ "C95UEHfyG-Z": {
+  "hook": "One Piece donut taste test",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "13",
+  "bottom": 0.49,
+  "start": 35.1,
+  "end": 50.4,
+  "final_ok": false,
+  "note": "batch 13 long-reel window, awaiting frame review"
+ },
+ "C7UhxnAPgAa": {
+  "hook": "Which Pokemon donut is cutest?",
+  "hook_score": 7,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "13",
+  "bottom": 0.42,
+  "start": 37.1,
+  "end": 59.1,
+  "final_ok": false,
+  "note": "batch 13 long-reel window, awaiting frame review"
  }
 }

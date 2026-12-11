@@ -85,12 +85,14 @@ test('Lauren page flow after the rename: list, approve, posted link, cleanup', (
   assert.deepEqual(env.live(env.made[0]), ['clip-2.mp4', 'clip-2.pv.mp4']);
 });
 
-test('keep and delete still work', () => {
+test('delete still works and keep was removed on purpose', () => {
   const env = lauren(['Lauren']);
   seed(env, env.made[0]);
   const st = env.json(env.call('getState'));
   const [a, b] = st.clips;
-  assert.equal(env.json(env.call('decide', a.id, 'keep')).ok, true);
+  const kept = env.json(env.call('decide', a.id, 'keep'));       // the page has no Keep button any more
+  assert.equal(kept.ok, false);
+  assert.match(kept.message, /Unknown action/);
   assert.equal(env.json(env.call('decide', b.id, 'delete')).ok, true);
   assert.deepEqual(env.trashed.sort(), [b.name + '.mp4', b.name + '.pv.mp4']);
 });

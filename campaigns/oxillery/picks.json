@@ -1533,85 +1533,1034 @@
   "final_ok": true,
   "note": "frames ok: single person, clean captions (minor ASR fragments)"
  },
- "DEQ6hVSyDy-": {
-  "hook": "Do the pterodactyl for me",
-  "hook_score": 8,
-  "fit": 8,
+ "DUbccXFEhtR": {
+  "hook": "I got it through this one piece booster",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.33
+  "batch": "32",
+  "bottom": 0.39,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DPbzPyEEacS": {
-  "hook": "Anime pose challenge: who wins?",
-  "hook_score": 8,
-  "fit": 8,
+ "DWZsufYEvqC": {
+  "hook": "The money did Denji receive for eating a",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.33
+  "batch": "32",
+  "bottom": 0.42,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DPg5wDUEa4-": {
-  "hook": "Goku pose battle",
-  "hook_score": 8,
-  "fit": 8,
+ "DTqOUqKjLn_": {
+  "hook": "Uvio is a better trading card game than",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.4
+  "batch": "32",
+  "bottom": 0.39,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DPUHsqsEeDu": {
-  "hook": "Can you copy this pose?",
-  "hook_score": 8,
-  "fit": 8,
+ "DWW9YZLD9Gy": {
+  "hook": "You're more Mexican than me.",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.36
+  "batch": "32",
+  "bottom": 0.62,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DPmKWpEkW9s": {
-  "hook": "Guess the anime character pose",
-  "hook_score": 8,
-  "fit": 8,
+ "DW11j74jyGJ": {
+  "hook": "Do Japanese people have different fart cultures?",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.29
+  "batch": "32",
+  "bottom": 0.59,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DbBmp6dtd_M": {
-  "hook": "Guess who I am",
-  "hook_score": 8,
-  "fit": 8,
+ "DGARBB-R1ft": {
+  "hook": "Audience is 90 % male, so like dating",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.43
+  "batch": "32",
+  "bottom": 0.59,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
- "DbEOaZ_PPw0": {
-  "hook": "Guess the character: am I hot?",
-  "hook_score": 8,
-  "fit": 8,
+ "DI7q7MFJ3jT": {
+  "hook": "I'm in LAX.",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.45
+  "batch": "32",
+  "bottom": 0.5,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DJP1HNkhtvZ": {
+  "hook": "What if he uses a coupon when he",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.49,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DGzUquipjZI": {
+  "hook": "I have a lot of things that are",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DHsEwsuRMku": {
+  "hook": "Back in those days, I didn't really know",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.45,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DGOiuYYSamI": {
+  "hook": "Why are you single?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.57,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DH8OZVDxxo1": {
+  "hook": "We're fucking done right now!",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DIfpIantI7B": {
+  "hook": "My grandma was like that dog.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.52,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DEtgcGCxLMb": {
+  "hook": "I'm addicted to TikTok shop and I hate",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.48,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DEP-6dcptn2": {
+  "hook": "What in the chat if you don't have",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DGRVKaky0SC": {
+  "hook": "Boobie Milk is free, yes, but you have",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DHROAUmPMH2": {
+  "hook": "Double.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.57,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DGeDZGPT_c5": {
+  "hook": "I like the things you can't buy you",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.56,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DEvgLppyzEH": {
+  "hook": "know why but she always smells like hot",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.41,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFZOZ6_JwHU": {
+  "hook": "I have a fucking hot -ass husband and",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.57,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DTyN1a5j3T3": {
+  "hook": "Exciting it's only watch is the big three",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.6,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DACrqj9PdSJ": {
+  "hook": "Oh, I hope you haven't had a long",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.52,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "C-jYIliplRg": {
+  "hook": "Love to marry someone in Laos.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.52,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DGgibMYyYTI": {
+  "hook": "Yeah, so one piece was the first anime",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.56,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFEVYmDSM2V": {
+  "hook": "Have you guys ever used how Bonaiga?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.58,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DHMk385SCgZ": {
+  "hook": "You know what's funny?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "32",
+  "bottom": 0.52,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DBbyfnGJcha": {
+  "hook": "Like one time I went to a club",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DAO4Ph7y989": {
+  "hook": "I'm sad and I'm stressed and you guys",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DSlUc-8En7v": {
+  "hook": "That's a hot take though that one piece",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "C_bSw8eykjq": {
+  "hook": "Do you guys know how in Santa Monica",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.52,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFOplP3yea_": {
+  "hook": "Obviously, every new anime has a banger intro",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.58,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DCzmN9pTPk2": {
+  "hook": "If I die, I just want you guys",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.57,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DF9GrltPf_x": {
+  "hook": "I don't want fucking kids, I have two",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.59,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFyjDtAyHv4": {
+  "hook": "Deadpool's annoying.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFt4eSkpnix": {
+  "hook": "I fucking wish I was able to like",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DBISMCOJRhp": {
+  "hook": "full on spanking, like really hard.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.56,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DG9_nAQuh9D": {
+  "hook": "Family is everything and I know you know",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.58,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFltcGKSpad": {
+  "hook": "How many of you guys enjoy going to",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.6,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DDKvd-ZyPsV": {
+  "hook": "This is what I invest my money in.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DDOUhrbxyZs": {
+  "hook": "So good like you know the salt is",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DHWIB2GzxYF": {
+  "hook": "You got banned because you said one piece",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.57,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DDV2KWwMYrM": {
+  "hook": "I don't know why, but like for me",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DJDRTLnTGmS": {
+  "hook": "Oh, weenies.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.43,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DgqMtKkh0Mr": {
+  "hook": "And Oxie has bed bugs.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFzD9v9xbDs": {
+  "hook": "Your hot tech is eating booty isn't bad",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.62,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DQnPTh2EsKI": {
+  "hook": "Holding $5 ,000 in my hands as we",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.5,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "C-eGnfKPvAK": {
+  "hook": "I think a lot of people were shitting",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DFoRLMzSeB3": {
+  "hook": "When I was a kid, I mourned so",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.56,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DAETGkEyVxu": {
+  "hook": "Are you trying to communicate right now?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.49,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DTwKEQkgVp6": {
+  "hook": "Is this plushie a dead sperm cell?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DAg0db5J1__": {
+  "hook": "papaya berry and arkaludah arkulodah arkulodah i'm just",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.41,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DAhk0oBP9_Y": {
+  "hook": "Yeah, my room is hot as fuck it",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "33",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DWCgKckkhdv": {
+  "hook": "If family guys listening to this, please have",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "C_rUinKSjIn": {
+  "hook": "All right, we're going straight down the middle.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.44,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DSYy_A_lhOW": {
+  "hook": "I got you guys' wettest dream.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.47,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "C-BD5s9y5dm": {
+  "hook": "Look at these cards.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.51,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DIecWcrJyRr": {
+  "hook": "about the green one, the red one, the",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.51,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DCvCPd2yr_2": {
+  "hook": "Key lime pie, I love anything on a",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.56,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DVKF6dwEucA": {
+  "hook": "How do I install a bidet?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.54,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DKXuSx2JugF": {
+  "hook": "You're here for my best friend.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.36,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DD5OJjRzjDv": {
+  "hook": "I just feel like really nervous because I",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.43,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DP2YyrggQBO": {
+  "hook": "My hot take.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.33,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DHlvei4BZpJ": {
+  "hook": "What is the weirdest thing you've ever eaten",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.48,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DD-OZ5KyZOs": {
+  "hook": "I do a really good war turtle impression.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.34,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DWFBkD9Aam_": {
+  "hook": "In my defense, the border crossed me.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.38,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DbHAJ4zSi-X": {
+  "hook": "Would you smash?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.36,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DTNfgKAjuPl": {
+  "hook": "You really fought me over mine.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.35,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
  "DEeMxWjxO2T": {
-  "hook": "The worst lie to tell your partner",
-  "hook_score": 8,
-  "fit": 8,
+  "hook": "Oxy was the worst lie you have told",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.39
+  "batch": "34",
+  "bottom": 0.39,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DKK6edrzy8F": {
+  "hook": "If you're a Pokemon, what Pokemon would you",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.35,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DZawifXysyq": {
+  "hook": "I love sewing the armpits.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.37,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DEQ6hVSyDy-": {
+  "hook": "Do the tear -dactyl.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.33,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DSDRdNxDyl5": {
+  "hook": "In a world where women have all the",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.55,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DSDdKQZEren": {
+  "hook": "Well I don't know but I've been told",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.33,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DKIjS9Yy3jk": {
+  "hook": "Have you ever kind of noodles with one",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.36,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DDgfymNx5L7": {
+  "hook": "What would you guys do to get my",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.35,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DKkPnF6RQ5D": {
+  "hook": "I was like, hanging out with X's or",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.38,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DS1Wb1LgRw9": {
+  "hook": "Gregory, I think you deserve a reward.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.47,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DZIDcCcqdU5": {
+  "hook": "She's flirting cheating if she's flirting.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "34",
+  "bottom": 0.37,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DEF7K3hJgzz": {
+  "hook": "Okay, so I feel like every Chihuahua in",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DZGUCpUSZv-": {
+  "hook": "Girls definitely cheat more than just better at",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.37,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPmKWpEkW9s": {
+  "hook": "Gimme Captain Ginniw.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.29,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DbQ_NAvhI4G": {
+  "hook": "Once you go kudosaki, return for bleach, 1",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.49,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DZxwjhlqDnm": {
+  "hook": "monogamy is a scam.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.41,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DRDKMHrkWXY": {
+  "hook": "Do you talk about having a biochemistry and",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.45,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DG1VczCS8-t": {
+  "hook": "It's this cute little mini -sy vid.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.48,
+  "note": "crude-ok: user allowed swearing/crude talk"
  },
  "DZIk0OSqScb": {
-  "hook": "Who cheats more?",
-  "hook_score": 8,
-  "fit": 8,
+  "hook": "You who cheats more, guys are girls.",
+  "hook_score": 7,
+  "fit": 7,
   "edit": 7,
   "fix": [],
-  "batch": "31",
-  "bottom": 0.43
+  "batch": "35",
+  "bottom": 0.43,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DNDvKdTMYB3": {
+  "hook": "Okay, so sometimes when I poop, in my",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.42,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DbEOaZ_PPw0": {
+  "hook": "Am I evil?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.45,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPUHsqsEeDu": {
+  "hook": "Give me L's sit.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.36,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DTWqkkkAUtd": {
+  "hook": "Kuma see, Kuma see, the risky brother should",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.43,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DDTBVYes4QQ": {
+  "hook": "Have the Shack Gummies at 7 -Eleven!",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.61,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPbzPyEEacS": {
+  "hook": "Dengie and Powers dance from season one intro.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.33,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPo6mogEY1K": {
+  "hook": "What is the name of the legendary sword",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.38,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPg5wDUEa4-": {
+  "hook": "Goku turning Super Saiyan That's a point for",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.4,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPed4yJETF2": {
+  "hook": "All right, give me Aaron triggering his transformation.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.3,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "Dc6gIVaMv4q": {
+  "hook": "Hi, we're up in the mountains and we",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.58,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPW4G_1D-W5": {
+  "hook": "Give me Shibi Gojo Frolicking.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.27,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DPH0aBLktqS": {
+  "hook": "go to the LA hard show.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.49,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DeffrjWvKv0": {
+  "hook": "What anime is this?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.32,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DbBmp6dtd_M": {
+  "hook": "Do I have a black hair?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.43,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DTbNlJ-kub_": {
+  "hook": "People kept telling me don't go for it.",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.7,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "Da6XuRBBvWA": {
+  "hook": "Am I a girl?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.38,
+  "note": "crude-ok: user allowed swearing/crude talk"
+ },
+ "DILnlOkxqot": {
+  "hook": "Do you even know the Pokemon names?",
+  "hook_score": 7,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "35",
+  "bottom": 0.53,
+  "note": "crude-ok: user allowed swearing/crude talk"
  }
 }

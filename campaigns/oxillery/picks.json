@@ -1532,5 +1532,52 @@
   "bottom": 0.47,
   "final_ok": true,
   "note": "frames ok: single person, clean captions (minor ASR fragments)"
+ },
+ "DEF7K3hJgzz": {
+  "hook": "Every Chihuahua understands Spanish",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "30",
+  "bottom": 0.53
+ },
+ "DPH0aBLktqS": {
+  "hook": "Come see me at the LA card show",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "30",
+  "bottom": 0.49
+ },
+ "Dc6gIVaMv4q": {
+  "hook": "We need to be rescued",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "30",
+  "bottom": 0.58
+ },
+ "DUbCoq6FB7D": {
+  "hook": "Who should have been the main character?",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "30",
+  "bottom": 0.38
+ },
+ "DM670ozOyGn": {
+  "hook": "Yu-Gi-Oh is better than Pokemon",
+  "hook_score": 8,
+  "fit": 8,
+  "edit": 7,
+  "fix": [],
+  "batch": "30",
+  "bottom": 0.3,
+  "start": 0,
+  "end": 18.9
  }
 }

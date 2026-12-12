@@ -1811,7 +1811,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.54,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DAO4Ph7y989": {
   "hook": "Chat Keeps Flirting While I\u2019m Stressed",
@@ -1831,7 +1832,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.54,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "C_bSw8eykjq": {
   "hook": "Why So Many Santa Monica Shops Are Empty",
@@ -1841,7 +1843,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.52,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DFOplP3yea_": {
   "hook": "Hunter x Hunter\u2019s Intro Set the Bar",
@@ -1891,7 +1894,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.55,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DBISMCOJRhp": {
   "hook": "That Massage Got Surprisingly Intense",
@@ -1901,7 +1905,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.56,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DG9_nAQuh9D": {
   "hook": "Family Isn\u2019t Everything for Everyone",
@@ -1931,7 +1936,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.54,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "old caption / slur / explicit",
+  "final_ok": false
  },
  "DDOUhrbxyZs": {
   "hook": "This Salt Is So Good I\u2019d Drink It",
@@ -1961,7 +1967,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.55,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "old caption / slur / explicit",
+  "final_ok": false
  },
  "DJDRTLnTGmS": {
   "hook": "The Mexican Candy I Loved as a Kid",
@@ -1981,7 +1988,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.55,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DFzD9v9xbDs": {
   "hook": "Can Any Context Make This Okay?",
@@ -1991,7 +1999,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.62,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "old caption / slur / explicit",
+  "final_ok": false
  },
  "DQnPTh2EsKI": {
   "hook": "I\u2019m Holding Five Thousand in Cards",
@@ -2011,7 +2020,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.53,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DFoRLMzSeB3": {
   "hook": "Steve Irwin\u2019s Death Felt Impossible",
@@ -2051,7 +2061,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.41,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DAhk0oBP9_Y": {
   "hook": "My Room and Dog Destroy Everything",
@@ -2061,7 +2072,8 @@
   "fix": [],
   "batch": "33",
   "bottom": 0.53,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DWCgKckkhdv": {
   "hook": "Big Bird gets a wild showdown",

@@ -2083,7 +2083,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.55,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "C_rUinKSjIn": {
   "hook": "The strangest rubbing experiment",
@@ -2093,7 +2094,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.44,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DSYy_A_lhOW": {
   "hook": "My dog destroyed the collector booster",
@@ -2103,7 +2105,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.47,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "C-BD5s9y5dm": {
   "hook": "Can you identify these mystery cards?",
@@ -2113,7 +2116,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.51,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DIecWcrJyRr": {
   "hook": "I just can't quit Pikachu",
@@ -2123,7 +2127,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.51,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DCvCPd2yr_2": {
   "hook": "Cream pies, but keep it family-friendly",
@@ -2133,7 +2138,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.56,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DVKF6dwEucA": {
   "hook": "Can I install a bidet?",
@@ -2143,7 +2149,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.54,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DKXuSx2JugF": {
   "hook": "An unexpected guest changes everything",
@@ -2173,7 +2180,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.33,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DHlvei4BZpJ": {
   "hook": "The strangest thing eaten off someone",
@@ -2183,7 +2191,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.48,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DD-OZ5KyZOs": {
   "hook": "A War Turtle impression gets weird",
@@ -2213,7 +2222,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.36,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DTNfgKAjuPl": {
   "hook": "How to deliver a hot take",
@@ -2244,7 +2254,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.35,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DZawifXysyq": {
   "hook": "Why smell armpits on a first date?",
@@ -2275,7 +2286,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.55,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DSDdKQZEren": {
   "hook": "A song nobody can quite finish",
@@ -2315,7 +2327,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.38,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DS1Wb1LgRw9": {
   "hook": "A reward turns into a scare",
@@ -2325,7 +2338,8 @@
   "fix": [],
   "batch": "34",
   "bottom": 0.47,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people on screen",
+  "final_ok": false
  },
  "DZIDcCcqdU5": {
   "hook": "Does flirting count as cheating?",

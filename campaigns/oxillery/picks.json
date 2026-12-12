@@ -1519,8 +1519,8 @@
   "fix": [],
   "batch": "16",
   "bottom": 0.55,
-  "final_ok": false,
-  "note": "batch 16 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok: single person, clean captions (minor ASR fragments)"
  },
  "DSmurSGDP73": {
   "hook": "I showed my cousin my One Piece merch",
@@ -1530,7 +1530,7 @@
   "fix": [],
   "batch": "16",
   "bottom": 0.47,
-  "final_ok": false,
-  "note": "batch 16 awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok: single person, clean captions (minor ASR fragments)"
  }
 }

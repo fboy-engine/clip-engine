@@ -1444,7 +1444,7 @@
   "start": 8.0,
   "end": 21.1,
   "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "note": "rejected: anime cutaway + old captions"
  },
  "Cy65WLSvkhV": {
   "hook": "Is Goku impressed by a kid's flip?",
@@ -1457,7 +1457,7 @@
   "start": 11.4,
   "end": 28.4,
   "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "note": "rejected: anime cutaway, eye-only crop"
  },
  "Cry7QhqAfY2": {
   "hook": "Nimbus, where have you been?",
@@ -1470,7 +1470,7 @@
   "start": 0.8,
   "end": 18.7,
   "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "note": "rejected: anime cutaway + old captions"
  },
  "DPtvjnTjjkE": {
   "hook": "Is this Pokemon pack worth opening?",
@@ -1483,7 +1483,7 @@
   "start": 16.1,
   "end": 34.2,
   "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "note": "rejected: face cropped in frame"
  },
  "DdcbhcgybfH": {
   "hook": "I got this Pokemon set for $75",
@@ -1495,8 +1495,8 @@
   "bottom": 0.5,
   "start": 5.7,
   "end": 37.3,
-  "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "final_ok": true,
+  "note": "frames ok, single person, clean captions"
  },
  "CrO3PQ2LNNN": {
   "hook": "This anime fight is insane",
@@ -1509,6 +1509,28 @@
   "start": 0.0,
   "end": 16.6,
   "final_ok": false,
-  "note": "batch 15 long-reel window, awaiting frame review"
+  "note": "rejected: anime cutaway (suggestive)"
+ },
+ "DFG4W7ty2MV": {
+  "hook": "Fairy Tail is so underrated",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "16",
+  "bottom": 0.55,
+  "final_ok": false,
+  "note": "batch 16 awaiting frame review"
+ },
+ "DSmurSGDP73": {
+  "hook": "I showed my cousin my One Piece merch",
+  "hook_score": 6,
+  "fit": 7,
+  "edit": 7,
+  "fix": [],
+  "batch": "16",
+  "bottom": 0.47,
+  "final_ok": false,
+  "note": "batch 16 awaiting frame review"
  }
 }

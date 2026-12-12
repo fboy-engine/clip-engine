@@ -2391,7 +2391,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.49,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DZxwjhlqDnm": {
   "hook": "Polyamory gets a surprising definition",
@@ -2401,7 +2402,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.41,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DRDKMHrkWXY": {
   "hook": "Is streaming harder than medicine?",
@@ -2411,7 +2413,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.45,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DG1VczCS8-t": {
   "hook": "This tiny toy looks flammable",
@@ -2421,7 +2424,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.48,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "crude-ok: user allowed swearing/crude talk",
+  "final_ok": true
  },
  "DZIk0OSqScb": {
   "hook": "Both grandfathers had secret families",
@@ -2442,7 +2446,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.42,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DbEOaZ_PPw0": {
   "hook": "Guessing Goku takes a strange turn",
@@ -2484,7 +2489,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.61,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DPbzPyEEacS": {
   "hook": "Naruto dance moves get judged",
@@ -2505,7 +2511,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.38,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DPg5wDUEa4-": {
   "hook": "The Super Saiyan pose showdown",
@@ -2599,7 +2606,8 @@
   "fix": [],
   "batch": "35",
   "bottom": 0.38,
-  "note": "crude-ok: user allowed swearing/crude talk"
+  "note": "other people / unsure content",
+  "final_ok": false
  },
  "DILnlOkxqot": {
   "hook": "A Pok\u00e9mon quiz gets heated",

@@ -1,0 +1,48 @@
+name: ox-yt
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: list or get
+        default: list
+      urls:
+        description: space separated video urls/ids (get mode)
+        default: ''
+      height:
+        description: max height
+        default: '1080'
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -q -U "yt-dlp[default]"
+      - env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+          URLS: ${{ inputs.urls }}
+          H: ${{ inputs.height }}
+        run: |
+          printf '%s' "$YT_COOKIES" > /tmp/c.txt
+          Y="yt-dlp --cookies /tmp/c.txt --js-runtimes node --remote-components ejs:github"
+          gh release view oxillery-yt >/dev/null 2>&1 || gh release create oxillery-yt --title oxillery-yt --notes yt
+          mkdir -p /tmp/o
+          if [ "$MODE" = list ]; then
+            for t in videos shorts streams; do
+              $Y --flat-playlist --print "$t|%(id)s|%(duration)s|%(view_count)s|%(title)s" "https://www.youtube.com/@OxilleryYT/$t" 2>/dev/null | tee -a /tmp/o/list.txt
+            done
+            gh release upload oxillery-yt /tmp/o/list.txt --clobber
+          else
+            for u in $URLS; do
+              $Y -f "bv*[height<=$H]+ba/b[height<=$H]/b" --merge-output-format mp4 -o "/tmp/o/%(id)s.mp4" "$u" 2>&1 | tail -3
+            done
+            ls -l /tmp/o
+            gh release upload oxillery-yt /tmp/o/*.mp4 --clobber
+          fi
+          rm -f /tmp/c.txt

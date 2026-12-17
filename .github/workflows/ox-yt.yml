@@ -21,7 +21,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: pip install -q -U "yt-dlp[default]"
+      - run: |
+          pip install -q -U "yt-dlp[default]"
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           GH_TOKEN: ${{ github.token }}
@@ -31,7 +33,7 @@ jobs:
           H: ${{ inputs.height }}
         run: |
           printf '%s' "$YT_COOKIES" > /tmp/c.txt
-          Y="yt-dlp --cookies /tmp/c.txt --js-runtimes node --remote-components ejs:github"
+          Y="yt-dlp -q --no-progress --cookies /tmp/c.txt --js-runtimes node --remote-components ejs:github"
           gh release view oxillery-yt >/dev/null 2>&1 || gh release create oxillery-yt --title oxillery-yt --notes yt
           mkdir -p /tmp/o
           if [ "$MODE" = list ]; then

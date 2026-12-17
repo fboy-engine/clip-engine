@@ -4,11 +4,14 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install -q -U yt-dlp
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -q -U "yt-dlp[default]"
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           printf '%s' "$YT_COOKIES" > /tmp/c.txt
-          yt-dlp --cookies /tmp/c.txt -f "best[height<=720]/best" -o /tmp/s.mp4 "https://www.youtube.com/watch?v=9FVQV3i8KCQ" 2>&1 | sed 's/cookies.*//' | tail -8
+          yt-dlp --cookies /tmp/c.txt --js-runtimes node --remote-components ejs:github -f "best[height<=720]/bv*[height<=720]+ba/best" -o /tmp/s.mp4 "https://www.youtube.com/watch?v=9FVQV3i8KCQ" 2>&1 | sed 's/cookies.*//' | tail -12
           ls -l /tmp/s.mp4 && echo YT_OK || echo YT_FAIL
           rm -f /tmp/c.txt

@@ -25,6 +25,7 @@ jobs:
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           MODE: ${{ inputs.mode }}
           URLS: ${{ inputs.urls }}
           H: ${{ inputs.height }}
@@ -35,7 +36,7 @@ jobs:
           mkdir -p /tmp/o
           if [ "$MODE" = list ]; then
             for t in videos shorts streams; do
-              $Y --flat-playlist --print "$t|%(id)s|%(duration)s|%(view_count)s|%(title)s" "https://www.youtube.com/@OxilleryYT/$t" 2>/dev/null | tee -a /tmp/o/list.txt
+              $Y --flat-playlist --print "$t|%(id)s|%(duration)s|%(view_count)s|%(title)s" "https://www.youtube.com/@OxilleryYT/$t" 2>/dev/null | tee -a /tmp/o/list.txt || true
             done
             gh release upload oxillery-yt /tmp/o/list.txt --clobber
           else

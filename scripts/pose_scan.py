@@ -12,13 +12,14 @@ for n,i in enumerate(ids):
     subprocess.run(["yt-dlp","-q","--no-progress","--cookies","/tmp/c.txt","--js-runtimes","node","--remote-components","ejs:github","-f","bv*[height<=480]+ba/b[height<=480]/b","--merge-output-format","mp4","-o","/tmp/v/%(id)s.%(ext)s",f"https://www.youtube.com/watch?v={i}"],capture_output=True,text=True)
     fs=glob.glob("/tmp/v/*")
     if not fs: print("dl fail",i,flush=True);continue
-    cap=cv2.VideoCapture(fs[0]);fps=cap.get(5) or 30;k=0;hits=0
+    cap=cv2.VideoCapture(fs[0]);fps=cap.get(5) or 30;k=0;hits=0;npz=0
     while True:
         ok,fr=cap.read()
         if not ok:break
         if k%4==0:
             rgb=cv2.cvtColor(fr,cv2.COLOR_BGR2RGB)
             res=pose.process(rgb)
+            if res.pose_landmarks: npz+=1
             if res.pose_landmarks:
                 L=res.pose_landmarks.landmark
                 if min(L[j].visibility for j in (0,11,12))>0.5:
@@ -41,7 +42,7 @@ for n,i in enumerate(ids):
                             cv2.putText(t,f"{i[:6]} {k/fps:.1f} m{mo:.2f}",(2,12),cv2.FONT_HERSHEY_SIMPLEX,0.4,(0,255,255),1)
                             thumbs.append(t)
         k+=1
-    print(n,i,"hits",hits,flush=True)
+    print(n,i,"hits",hits,"frames",k,"poses",npz,flush=True)
 json.dump(rows,open(f"/tmp/pose_{start}.json","w"))
 if thumbs:
     H=max(t.shape[0] for t in thumbs);cols=10

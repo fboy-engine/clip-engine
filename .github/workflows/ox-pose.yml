@@ -1,0 +1,33 @@
+name: ox-pose
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        default: '0'
+      count:
+        default: '100'
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          pip install -q -U "yt-dlp[default]" opencv-python-headless "mediapipe==0.10.14" "numpy<2"
+      - env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          START: ${{ inputs.start }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          printf '%s' "$YT_COOKIES" > /tmp/c.txt
+          gh release download oxillery-yt -p list.txt -D /tmp --clobber
+          python scripts/pose_scan.py
+          gh release upload oxillery-yt /tmp/pose_${START}.json /tmp/pose_${START}.jpg --clobber || true
+          rm -f /tmp/c.txt

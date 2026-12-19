@@ -9,9 +9,9 @@ rows=[];thumbs=[]
 os.makedirs("/tmp/v",exist_ok=True)
 for n,i in enumerate(ids):
     for f in glob.glob("/tmp/v/*"): os.remove(f)
-    r=subprocess.run(["yt-dlp","-q","--no-progress","--cookies","/tmp/c.txt","--js-runtimes","node","--remote-components","ejs:github","-f","bv*[height<=480]/b[height<=480]/w","-o","/tmp/v/%(id)s.%(ext)s",f"https://www.youtube.com/shorts/{i}"],capture_output=True,text=True)
+    r=subprocess.run(["yt-dlp","-q","--no-progress","--cookies","/tmp/c.txt","--js-runtimes","node","--remote-components","ejs:github","-f","bv*[height<=480]+ba/b[height<=480]/b","--merge-output-format","mp4","-o","/tmp/v/%(id)s.%(ext)s",f"https://www.youtube.com/watch?v={i}"],capture_output=True,text=True)
     fs=glob.glob("/tmp/v/*")
-    if not fs: print("dl fail",i,r.stderr[-120:],flush=True);continue
+    if not fs: print("dl fail",i,r.stderr[-200:],flush=True);continue
     cap=cv2.VideoCapture(fs[0]);fps=cap.get(5) or 30;k=0;hits=0
     while True:
         ok,fr=cap.read()

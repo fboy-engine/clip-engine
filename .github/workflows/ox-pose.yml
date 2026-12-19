@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '20'
       - run: |
-          pip install -q -U "yt-dlp[default]" opencv-python-headless "mediapipe==0.10.14" "numpy<2"
+          pip install -q -U "yt-dlp[default]" opencv-python-headless "mediapipe==0.10.21" "numpy<2"
       - env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           GH_TOKEN: ${{ github.token }}
